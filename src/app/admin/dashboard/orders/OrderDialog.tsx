@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { Select } from "@/components/dropdown";
 import { paymentLabel, type OrderStatus } from "@/lib/orders";
 import { money } from "@/lib/products";
+import { openWhatsApp } from "@/lib/whatsapp";
 import { createClient } from "@/utils/supabase/client";
 import { STATUSES, statusName } from "./orderStatuses";
+import { ORDER_MESSAGES } from "./orderMessages";
 import { OrderPoints } from "./OrderPoints";
 import { formatDate } from "./OrdersTable";
 import type { AdminOrder } from "./useOrderList";
@@ -60,6 +62,15 @@ export function OrderDialog({ order, onClose, onChanged }: { order: AdminOrder; 
           {order.points_used > 0 && <div><dt>Loyalty points</dt><dd>−{money(order.points_used)}</dd></div>}
           <div><dt>Total</dt><dd>{money(order.total)}</dd></div>
         </dl>
+      </section>
+
+      <section className="product-form-group">
+        <h3 className="admin-subtitle">WhatsApp</h3>
+        <p>Opens WhatsApp with a ready message to {order.customer_name}. Check it, then press send.</p>
+        <div className="order-wa">
+          {ORDER_MESSAGES.map(item => <button key={item.id} type="button" className="button button-outline" onClick={() => openWhatsApp(order.customer_phone, item.text(order, window.location.origin))}>{item.label}</button>)}
+          <button type="button" className="button button-outline" onClick={() => openWhatsApp(order.customer_phone)}>Open chat</button>
+        </div>
       </section>
 
       <OrderPoints order={order} onChanged={onChanged} />

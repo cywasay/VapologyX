@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { counterApi, type Closing, type CounterState, type Reply } from "./counterApi";
 import { maxPointsFor, pointsFor } from "@/lib/loyalty";
-import type { Bottle, CashOut, CounterItem, Expense, ExpenseKind, Member, Pay, Sale } from "./types";
+import type { Bottle, CashOut, CounterItem, Expense, ExpenseKind, Member, MemberMatch, Pay, Sale } from "./types";
 
 export const earnedFrom = (bottle: Bottle) => bottle.entries.reduce((sum, amount) => sum + amount, 0);
 
@@ -24,6 +24,10 @@ export function useCounter() {
   const [member, setMember] = useState<Member | null>(null);
   const [pointsText, setPointsText] = useState("");
   const [lookingUp, setLookingUp] = useState(false);
+  // Members found by name or last digits (null = nothing searched yet). Only the newest search or lookup may update the screen.
+  const [matches, setMatches] = useState<MemberMatch[] | null>(null);
+  const lookupId = useRef(0);
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [bottles, setBottles] = useState<Bottle[]>([]);
   const [sales, setSales] = useState<Sale[]>([]);
   const [receipt, setReceipt] = useState<Sale | null>(null);
@@ -122,18 +126,37 @@ export function useCounter() {
   // Points this bill will earn: none when the bill is discounted.
   const pointsToEarn = adjustment < 0 ? 0 : pointsFor(fullPrice - pointsUsed);
 
-  // Looks the customer up once a full mobile number is typed.
+  // A full mobile number looks the customer up straight away. A name, or 3+ digits of a mobile (like the last 4),
+  // searches members after a short pause so staff can pick a regular without asking for the whole number.
   async function setPhone(text: string) {
     setPhoneText(text);
     setMember(null);
     setPointsText("");
-    const digits = text.replace(/\D/g, "");
-    if (!/^(0|92)?3\d{9}$/.test(digits)) return;
-    setLookingUp(true);
-    const reply = await counterApi.lookup(text);
+    setMatches(null);
+    clearTimeout(searchTimer.current);
+    const ask = ++lookupId.current;
+    const query = text.trim();
+    const byName = /\p{L}/u.test(query);
+    const digits = query.replace(/\D/g, "");
+    if (!byName && /^(0|92)?3\d{9}$/.test(digits)) {
+      setLookingUp(true);
+      const reply = await counterApi.lookup(query);
+      if (ask !== lookupId.current) return;
+      setLookingUp(false);
+      if (reply.ok) { setMember(reply.data); if (reply.data.found) setMemberName(reply.data.name); }
+      return;
+    }
     setLookingUp(false);
-    if (reply.ok) { setMember(reply.data); if (reply.data.found) setMemberName(reply.data.name); }
+    if (byName ? query.length < 2 : digits.length < 3) return;
+    setLookingUp(true);
+    searchTimer.current = setTimeout(async () => {
+      const reply = await counterApi.search(query);
+      if (ask !== lookupId.current) return;
+      setLookingUp(false);
+      setMatches(reply.ok ? reply.data : []);
+    }, 250);
   }
+  useEffect(() => () => clearTimeout(searchTimer.current), []);
   const setPoints = (text: string) => { setPointsText(text); setWarned(""); };
   const setReceived = (text: string) => { setReceivedText(text); setWarned(""); };
 
@@ -170,6 +193,10 @@ export function useCounter() {
     setMemberName("");
     setMember(null);
     setPointsText("");
+    setMatches(null);
+    clearTimeout(searchTimer.current);
+    lookupId.current++;
+    setLookingUp(false);
   }
 
   async function completeSale() {
@@ -177,7 +204,7 @@ export function useCounter() {
     if (total === 0) return setNote("Tap an item to start a sale.");
     if (!receivedValid) return setNote("Type the amount received as a whole number.");
     if (!pointsValid) return setNote(pointsMax === 0 ? "This customer can't use points on this bill yet." : `Use between 0 and ${pointsMax.toLocaleString("en-US")} points.`);
-    if (phone.trim() !== "" && !member && !lookingUp) return setNote("Check the customer's mobile number, or clear it to sell without points.");
+    if (phone.trim() !== "" && !member && !lookingUp) return setNote(matches ? "Pick the customer from the list, type their full mobile, or clear the box to sell without points." : "Check the customer's mobile number, or clear it to sell without points.");
     const bought = lines.map(({ item, quantity }) => ({ productId: item.id, quantity }));
     // A discount below what the goods cost only warns. Pressing Complete sale again sells anyway.
     const key = `${receivedAmount}:${JSON.stringify(bought)}`;
@@ -272,7 +299,7 @@ export function useCounter() {
   return {
     status, reload: load, refresh, problem, dismissProblem: () => setProblem(""), busy,
     items, lines, total, pay, setPay, received, setReceived, adjustment, add, scan, setQuantity, completeSale, clearSale, note,
-    phone, setPhone, memberName, setMemberName, member, lookingUp, pointsText, setPoints, pointsMax, pointsUsed, pointsValid, payable, pointsToEarn,
+    phone, setPhone, matches, memberName, setMemberName, member, lookingUp, pointsText, setPoints, pointsMax, pointsUsed, pointsValid, payable, pointsToEarn,
     sales, salesToday, byPay, voidSale, receipt, closeReceipt: () => setReceipt(null), openReceipt: setReceipt,
     bottles, refillsToday, refillsAll, openBottle, addRefill, undoRefill, finishBottle,
     opening, setOpening, saveOpening, cashOuts, addCashOut, removeCashOut, cashOutTotal, expenses, expensesTotal, drawerExpensesTotal, addExpense, removeExpense, expectedCash,

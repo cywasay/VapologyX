@@ -17,6 +17,8 @@ export type Sale = {
 
 // A Loyalty Club member found by mobile number while ringing up a sale.
 export type Member = { phone: string; found: boolean; name: string; shop: number; online: number };
+// A member found by name or the last digits of their mobile, before the full lookup.
+export type MemberMatch = { phone: string; name: string; shop: number };
 
 export type CashOut = { id: string; amount: number; note: string };
 

@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/client";
-import type { Bottle, CashOut, CounterItem, Expense, ExpenseKind, Member, Pay, Sale } from "./types";
+import type { Bottle, CashOut, CounterItem, Expense, ExpenseKind, Member, MemberMatch, Pay, Sale } from "./types";
 
 // Everything the counter screen needs when it opens.
 export type CounterState = {
@@ -57,6 +57,7 @@ export const counterApi = {
   sell: (pay: Pay, received: number | null, lines: { productId: string; quantity: number }[], loyalty: { phone: string; name: string; points: number }) =>
     call<Sale>("counter_sell_points", { draft: { pay, received: received === null ? null : String(received), lines, phone: loyalty.phone, name: loyalty.name, points: String(loyalty.points) } }),
   lookup: (phone: string) => call<Member>("loyalty_lookup", { p_phone: phone }),
+  search: (query: string) => call<MemberMatch[]>("loyalty_search", { p_query: query }),
   belowCost: (received: number, lines: { productId: string; quantity: number }[]) => call<boolean>("counter_below_cost", { draft: { received: String(received), lines } }),
   lockDay: () => call<{ locked: boolean }>("counter_lock_day"),
   voidSale: (id: string) => call<Sale>("counter_void", { p_sale: id, p_reason: "" }),

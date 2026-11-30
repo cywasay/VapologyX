@@ -1,12 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/utils/supabase/client";
 import { EmptyState } from "../../_shared/EmptyState";
 import { Icon } from "../../_shared/Icon";
 import { Pager } from "../../_shared/Pager";
 import { Pills } from "../../_shared/Pills";
 import { TableSkeleton } from "../../_shared/TableSkeleton";
+import { useNotifications } from "../_data/Notifications";
 import { useOrderStats } from "../_data/useOrderStats";
 import { OrderDialog } from "./OrderDialog";
 import { orderOptions, orderStatuses, statusName } from "./orderStatuses";
@@ -14,17 +16,43 @@ import { OrdersTable } from "./OrdersTable";
 import { ORDERS_PAGE_SIZE, useOrderList, type AdminOrder } from "./useOrderList";
 
 export function OrdersView() {
-  const asked = useSearchParams().get("status");
+  const params = useSearchParams();
+  const asked = params.get("status");
+  // ?open=ORDER-NUMBER (from the bell or a new-order toast) opens that order straight away.
+  const wanted = params.get("open");
   const status = orderStatuses.find(item => item === asked) ?? "all";
   const [open, setOpen] = useState<AdminOrder | null>(null);
   const [notice, setNotice] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const { count, refresh } = useOrderStats();
-  const list = useOrderList(status, refreshKey);
+  const { orderArrivals, refresh: refreshAlerts } = useNotifications();
+  // A new order arriving reloads the list and the counts. Both numbers only go up, so their sum changes whenever either does.
+  const list = useOrderList(status, refreshKey + orderArrivals);
+  useEffect(() => { if (orderArrivals) refresh(); }, [orderArrivals, refresh]);
+
+  useEffect(() => {
+    if (!wanted) return;
+    let stale = false;
+    Promise.resolve(createClient().from("orders").select("*").eq("number", wanted).maybeSingle()).then(({ data }) => {
+      if (!stale && data) setOpen(data as AdminOrder);
+    });
+    return () => { stale = true; };
+  }, [wanted]);
+
+  // Closing the order window drops ?open from the address, so a reload doesn't open it again.
+  function close() {
+    setOpen(null);
+    if (wanted) {
+      const next = new URLSearchParams(params.toString());
+      next.delete("open");
+      window.history.replaceState(null, "", next.size ? `?${next}` : window.location.pathname);
+    }
+  }
   const { results } = list;
 
   function changed(message: string) {
-    setOpen(null);
+    close();
+    refreshAlerts();
     setNotice(message);
     setRefreshKey(key => key + 1);
     refresh();
@@ -47,6 +75,6 @@ export function OrdersView() {
       <OrdersTable items={results.items} onOpen={order => { setNotice(""); setOpen(order); }} />
       <Pager page={list.page} pageSize={ORDERS_PAGE_SIZE} shown={results.items.length} total={results.total} onPage={list.setPage} />
     </>}
-    {open && <OrderDialog order={open} onClose={() => setOpen(null)} onChanged={changed} />}
+    {open && <OrderDialog key={open.id} order={open} onClose={close} onChanged={changed} />}
   </>;
 }

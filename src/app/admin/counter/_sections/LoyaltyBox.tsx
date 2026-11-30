@@ -2,14 +2,20 @@ import { LOYALTY, points } from "@/lib/loyalty";
 import { money } from "@/lib/products";
 import type { Counter } from "../useCounter";
 
-// Loyalty Club at the till. Optional: staff ask "Do you want to collect points?" and type the customer's mobile.
+// Loyalty Club at the till. Optional: staff type the customer's mobile, or for a regular just their name or the last 4 digits and pick them.
 // A known number shows the name and shop balance, and points can be used (1,000+ needed, at most 20% of the bill).
 export function LoyaltyBox({ counter }: { counter: Counter }) {
   const { member } = counter;
   return <div className="ct-loyalty">
     <div className="ct-loyalty-head"><b>{LOYALTY.name}</b>{counter.phone && <button className="ct-link" onClick={() => counter.setPhone("")}>Remove</button>}</div>
-    <input inputMode="tel" placeholder="Customer mobile (optional)" aria-label="Customer mobile for loyalty points" value={counter.phone} onChange={event => counter.setPhone(event.target.value)} maxLength={16} />
+    <input placeholder="Mobile, name or last 4 digits" aria-label="Customer mobile, name or last 4 digits of their mobile" autoComplete="off" value={counter.phone} onChange={event => counter.setPhone(event.target.value)} maxLength={40} />
     {counter.lookingUp && <p className="ct-loyalty-note">Looking up…</p>}
+    {counter.matches && counter.matches.length > 0 && <ul className="ct-loyalty-matches" aria-label="Matching members">
+      {counter.matches.map(match => <li key={match.phone}><button onClick={() => counter.setPhone(match.phone)}>
+        <strong>{match.name || "Member"}</strong><span>…{match.phone.slice(-4)}</span><span>{points(match.shop)}</span>
+      </button></li>)}
+    </ul>}
+    {counter.matches && counter.matches.length === 0 && <p className="ct-loyalty-note">No member found. Type the full mobile to add a new member.</p>}
     {member && !member.found && <>
       <p className="ct-loyalty-note">New member. Points start with this sale.</p>
       <input placeholder="Name (optional)" aria-label="New member name" value={counter.memberName} onChange={event => counter.setMemberName(event.target.value)} maxLength={120} />
