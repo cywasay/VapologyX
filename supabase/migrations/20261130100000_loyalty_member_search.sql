@@ -10,7 +10,6 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_text text := btrim(coalesce(p_query, ''));
   v_digits text := regexp_replace(coalesce(p_query, ''), '[^0-9]', '', 'g');
   v_name text := replace(replace(replace(btrim(coalesce(p_query, '')), '\', ''), '%', ''), '_', '');
   v_by_name boolean := btrim(coalesce(p_query, '')) ~ '[[:alpha:]]';

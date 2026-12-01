@@ -26,19 +26,19 @@ Type-check and lint pass with no errors (29 Nov).
 
 | # | Problem | Where | Who decides |
 |---|---|---|---|
-| 1 | **"Send on WhatsApp" on the receipt does nothing**: it says "not connected yet in this mock" | Counter → receipt | Build now |
-| 2 | **Admin "Forgot password" does nothing**: it only says "ask the owner" | `/admin/forgot-password` | Build now |
+| 1 | ~~"Send on WhatsApp" on the receipt does nothing~~ ✅ Fixed 30 Nov (1.3) | Counter → receipt | Done |
+| 2 | ~~Admin "Forgot password" does nothing~~ ✅ Fixed 30 Nov (1.4); needs step 2.5 to work end to end | `/admin/forgot-password` | Done |
 | 3 | **Customer "Log in" leads nowhere useful.** Customers can register, but there's no account page, no order history and no password reset. Orders don't need an account anyway. | Shop header → Log in | **You / owner**: hide it (recommended) or build accounts |
-| 4 | **No alert for new online orders.** The bell only covers contact messages, so an order can sit unseen. | Admin | Build now |
+| 4 | ~~No alert for new online orders~~ ✅ Fixed 30 Nov (1.2) | Admin + counter | Done |
 | 5 | **Email alerts are off**: no Resend key in Supabase Vault yet | Messages (and orders later) | **You**: add the key |
 | 6 | **81 of 83 products have no photo** (they show the drawn picture) | Shop | **Owner**: send photos |
 | 7 | **Inventory is still mock** (83 test products, mock prices) | Everywhere | **Owner**: send the real Excel |
-| 8 | **Terms page heading still says "Sample layout only… must be reviewed by a lawyer"** | `/terms` | **Owner**: confirm terms are final |
+| 8 | ~~Terms page heading said "Sample layout only…"~~ Fixed 1 Dec. The terms text itself is the owner's; whether a lawyer checks it is his call. | `/terms` | **Owner**: confirm terms are final |
 | 9 | **Demo notice** in the top bar, footer and site description, and search engines are told to stay away | Whole shop | At launch (owner said: once products and prices are final) |
 | 10 | **Test data in the live database**: 4 orders, 2 sales, 8 messages, and **November locked** in monthly closing | Database | **You**: OK to wipe before launch |
 | 11 | **The site isn't online anywhere yet** (no Vercel project, no domain) | – | **You / owner**: plans and domain |
 | 12 | **GitHub is still being tampered with** (4 times; fake commits appear minutes after each push) | GitHub | **You**: must be fixed **before** Vercel is connected, or Vercel would build the attacker's code |
-| 13 | Loyalty: staff must ask for the full mobile every visit | Counter | Build now (you said yes) |
+| 13 | ~~Loyalty: staff must ask for the full mobile every visit~~ ✅ Fixed 30 Nov (1.1) | Counter | Done |
 
 ---
 
@@ -46,10 +46,10 @@ Type-check and lint pass with no errors (29 Nov).
 
 | Module | Effort | Status |
 |---|---|---|
-| **Find a loyalty member by name or last 4 digits** at the counter | 0.5 day | Approved, build now |
-| **New-order alert**: bell + toast + sound in admin, like messages | 1 day | Build now |
-| **WhatsApp buttons (free, no API)**: receipt to customer; order dialog "Message customer" with a ready text | 1 day | Build now (text wording: owner) |
-| **Admin password reset by email** | 0.5 day | Build now (works better once Resend is set up) |
+| **Find a loyalty member by name or last 4 digits** at the counter | 0.5 day | ✅ Done 30 Nov |
+| **New-order alert**: bell + toast + sound in admin, like messages | 1 day | ✅ Done 30 Nov |
+| **WhatsApp buttons (free, no API)**: receipt to customer; order dialog "Message customer" with a ready text | 1 day | ✅ Done 30 Nov (wording: owner may change) |
+| **Admin password reset by email** | 0.5 day | ✅ Done 30 Nov (needs step 2.5; better with Resend) |
 | **Email alert for new orders** (same as messages) | 0.5 day | After the Resend key |
 | **Owner vs staff login**: staff use the counter only, can't see cost, profit or closing | 1.5 days | **Owner decides** |
 | **Courier + tracking number** on an order, shown on Track order | 1 day | **Owner decides** |
@@ -66,22 +66,23 @@ Type-check and lint pass with no errors (29 Nov).
 
 Each phase starts only on what it waits for. **Phase 1 waits on nobody**, so it runs first. Phases 2 and 3 run alongside it as soon as you and the owner can answer.
 
-### Phase 1 – Claude builds alone (30 Nov – 4 Dec) · waits on nobody
+### Phase 1 – Claude builds alone (30 Nov – 4 Dec) · waits on nobody · ✅ complete 1 Dec
 | # | Task | Effort | Status |
 |---|---|---|---|
 | 1.1 | Loyalty: find a member by **name or last 4 digits** at the counter | 0.5 day | ✅ Done 30 Nov |
 | 1.2 | **New-order alert** in admin: bell + toast + sound, like messages | 1 day | ✅ Done 30 Nov |
 | 1.3 | **WhatsApp buttons (free, no API)**: receipt to customer, "Message customer" on an order. Simple default text the owner can change later. | 1 day | ✅ Done 30 Nov |
-| 1.4 | **Admin password reset** by email (Supabase's built-in email; better once Resend is set up) | 0.5 day | – |
-| 1.5 | Tidy-up: Terms heading wording made neutral, the loyalty migration files matched to the live database, `HANDOFF.md` updated | 0.5 day | – |
+| 1.4 | **Admin password reset** by email (Supabase's built-in email; better once Resend is set up) | 0.5 day | ✅ Done 30 Nov |
+| 1.5 | Tidy-up: Terms heading wording made neutral, the loyalty migration files matched to the live database, `HANDOFF.md` updated | 0.5 day | ✅ Done 1 Dec |
 
 ### Phase 2 – Needs you (start any time, in parallel)
 | # | Task | Unblocks |
 |---|---|---|
 | 2.1 | **Secure GitHub** (tokens, SSH and deploy keys, GitHub Apps, Actions, collaborators, branch protection) | Phase 5 (go-live) |
 | 2.2 | **Admin click-through** with the real login: counter, orders, closing, loyalty. Send me what breaks. | Bug fixes |
-| 2.3 | Resend account + key in Supabase Vault (`resend_api_key`, `alert_email_to`) | Email alerts for messages + orders (Claude: 0.5 day) |
+| 2.3 | Resend account + key in Supabase Vault (`resend_api_key`, `alert_email_to`); also set Resend as Supabase's email sender (Authentication → SMTP) so reset emails reach anyone | Email alerts for messages + orders (Claude: 0.5 day), reliable reset emails |
 | 2.4 | Send the owner the questions in section 5 | Phase 3 |
+| 2.5 | Supabase → Authentication → URL Configuration: add `http://localhost:3000/auth/callback` to Redirect URLs, then try "Forgot password" with your admin email | Password reset works |
 
 ### Phase 3 – Needs the owner's answers (about 4–6 Dec)
 | # | Task | Effort |

@@ -1,7 +1,7 @@
 # VapologyX shop – handoff notes
 
-Read this first in any new Claude session ("Read HANDOFF.md first, then continue").
-Last updated: 2026-11-17.
+Read this first in any new Claude session ("Read HANDOFF.md first, then continue"). What is left to do, in phases: `PLAN.md`.
+Last updated: 2026-12-01.
 
 ## 1. Who / what
 - Freelancer (git user `cywasay`) builds a custom web shop + admin for **VapologyX**, a vape shop in Pakistan (flagship store). Brand names (Oxva, Vaporesso, Uwell…) are authorized. Site is in testing.
@@ -31,6 +31,7 @@ Last updated: 2026-11-17.
 - Shop day = Asia/Karachi (`shop_day()`, `day_start()`).
 - Every stock change writes `stock_moves` (trigger `log_stock_move`, reason via `set_config('app.stock_reason')`, unit cost snapshot).
 - Shop pages use `"use cache"` + `cacheTag("products")`; admin saves call `refreshShop()`. A DB change made by SQL only shows in the shop after an admin saves a product or the dev server restarts.
+- **Migrations:** files in `supabase/migrations/` hold every database function as it is live (checked 2026-12-01: all 69 functions are in a file, and the newest file version of each matches the live one, comments aside). They are applied through the Supabase connector (`apply_migration`), which records its own version numbers and names, so the live migration list does **not** match the file names (e.g. the live list has `loyalty_club_closing` and `loyalty_club_sell_fix`, both folded into `20261126100000_loyalty_club.sql`). So **never run `supabase db push`** against this project: it would try to re-run every file. Add new changes as a new file and apply that one file.
 - Claude cannot log into admin. Testing trick: temporary ungated pages under `src/app/admin/zz-*` with mocked fetch, and SQL tests inside `DO` blocks that end with `raise exception 'ROLLBACK-REPORT'` after `set_config('request.jwt.claims', '{"app_metadata":{"role":"admin"}}', true)`. Delete temp pages afterwards.
 - Dev server runs in the user's own terminal (`npm run dev`); if pages look stale, ask them to restart it.
 
@@ -143,9 +144,8 @@ How the month figures are worked out (from the sheet, plus the user's answers):
 - Interpretation to confirm with owner: "minimum 1,000 points" = customer needs 1,000+ balance to use any. Orders placed before launch earn nothing (no `points_base`). Checked with fake data only, not a real admin login.
 
 ## 9. Still open
-- Before real customers: Supabase Pro + Vercel Pro.
-- Coil fits missing for 5 devices – ignore until the real inventory is uploaded.
-- Commit the work when the user asks; push only after section 3 is cleared.
+See `PLAN.md` for everything left, split into phases (Claude alone / needs the user / needs the owner / real data / go-live / handover).
+- Commit the work when the user asks. Before any push, fetch and compare origin/main (section 3).
 
 ### 8i. New-order alert (2026-11-30)
 - Migration `20261130120000_orders_realtime.sql` (applied): `orders` added to the live feed (realtime). Row security still applies, so only signed-in admins receive orders.
@@ -161,3 +161,10 @@ How the month figures are worked out (from the sheet, plus the user's answers):
 - Counter receipt → "Send on WhatsApp": a Loyalty Club sale goes straight to the member's number; otherwise staff type the customer's mobile (bad numbers refused). Text = the slip (items, discount, points used, total, pay method, points earned and balance). Wording: `counter/receiptText.ts`.
 - Order window → "WhatsApp" section: Confirm order (items, delivery, total, payment, address; bank transfer says "we'll send you our bank details here"), On its way / ready (delivery: Track order link; pickup: shop address and hours), Thank you (+ points earned), Open chat. Wording: `dashboard/orders/orderMessages.ts`. **Owner can ask for wording changes; bank details are not in any message yet (Phase 3.3).**
 - Checked with fake data (links and texts captured, phone layout). Not yet tried on a real phone/WhatsApp.
+
+### 8k. Admin password reset (2026-11-30)
+- `/admin/forgot-password` now sends a Supabase reset email (`resetPasswordForEmail`, return link `/auth/callback?next=/admin/reset-password`). The reply is the same whether or not the email has an account. Rate-limit errors get their own message.
+- `/auth/callback` only forwards to pages in its `NEXT_PAGES` list (now just `/admin/reset-password`); anything else goes home, so the link can't redirect to another site.
+- `/admin/reset-password` (`ResetPasswordForm.tsx`): new password + confirm (8+ characters), then logs out other devices and goes to the dashboard (or home for a non-admin). Without a valid link it shows "This link has expired" with "Send a new link". The login gate (`utils/supabase/middleware.ts`) lets this page through for a logged-in admin.
+- **Needs from the user:** (1) Supabase → Authentication → URL Configuration → Redirect URLs must include `http://localhost:3000/auth/callback` (and the real domain at go-live), otherwise the link lands on the home page and does nothing. (2) Supabase's built-in email only sends a few emails an hour and only to the project team's own addresses; setting Resend as the SMTP sender (Authentication → SMTP Settings) makes it reach any admin.
+- Tested: request reaches Supabase (200, right return link), success text, expired view, redirect guard. **Not tested end-to-end with a real email**.
