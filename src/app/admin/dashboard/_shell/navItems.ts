@@ -8,7 +8,9 @@ export const navItems: { name: string; href: string; icon: IconName }[] = [
   { name: "Products", href: `${DASHBOARD}/products`, icon: "products" },
   { name: "Closing", href: `${DASHBOARD}/closing`, icon: "revenue" },
   { name: "Customers", href: `${DASHBOARD}/customers`, icon: "customers" },
+  { name: "Suppliers", href: `${DASHBOARD}/suppliers`, icon: "supplier" },
   { name: "Messages", href: `${DASHBOARD}/messages`, icon: "messages" },
+  { name: "Site text", href: `${DASHBOARD}/content`, icon: "edit" },
   { name: "Settings", href: `${DASHBOARD}/settings`, icon: "settings" },
 ];
 

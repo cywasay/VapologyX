@@ -5,7 +5,7 @@ import { Loader } from "@/components/loader/Loader";
 import { createClient } from "@/utils/supabase/client";
 import { ADMIN_PAGE_SIZE, Pager } from "../../../_shared/Pager";
 
-type Move = { id: number; product_name: string; change: number; stock_after: number; reason: string; note: string; created_at: string };
+type Move = { id: number; product_name: string; change: number; stock_after: number; reason: string; note: string; supplier_name: string; created_at: string };
 
 const REASONS: Record<string, string> = {
   import: "Import", sale: "Sale", void: "Sale voided", order: "Online order", order_cancel: "Order cancelled",
@@ -29,7 +29,7 @@ export function StockHistory({ onBack }: { onBack: () => void }) {
 
   useEffect(() => {
     let stale = false;
-    let request = createClient().from("stock_moves").select("id,product_name,change,stock_after,reason,note,created_at", { count: "exact" })
+    let request = createClient().from("stock_moves").select("id,product_name,change,stock_after,reason,note,supplier_name,created_at", { count: "exact" })
       .order("created_at", { ascending: false }).order("id", { ascending: false }).range(page * ADMIN_PAGE_SIZE, (page + 1) * ADMIN_PAGE_SIZE - 1);
     if (query) request = request.ilike("product_name", `%${query.replace(/[\\%_]/g, "\\$&")}%`);
     request.then(({ data, count, error }) => {
@@ -55,7 +55,7 @@ export function StockHistory({ onBack }: { onBack: () => void }) {
           <td>{move.product_name}</td>
           <td className={move.change > 0 ? "is-up" : "is-down"}>{move.change > 0 ? `+${move.change}` : move.change}</td>
           <td>{move.stock_after}</td>
-          <td>{REASONS[move.reason] ?? move.reason}{move.note && <small>{move.note}</small>}</td>
+          <td>{REASONS[move.reason] ?? move.reason}{move.supplier_name && <small>From {move.supplier_name}</small>}{move.note && <small>{move.note}</small>}</td>
         </tr>)}</tbody>
       </table>
     </div>}

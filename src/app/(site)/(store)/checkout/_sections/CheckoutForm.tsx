@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useAccount } from "@/components/store/account-context";
 import { useDelivery } from "@/components/store/delivery-context";
 import { useStore } from "@/components/store/store-context";
+import { addAddress, getAddresses, getProfile, preferredAddress, saveProfile, type Address } from "@/lib/account";
 import { lineUnitPrice, type CartLine } from "@/lib/cart-store";
 import { usePhoneLayout } from "@/lib/phone-layout";
 import { isStockProblem, normalizePhone, orderTotals, placeOrder, type DeliveryMethod } from "@/lib/orders";
@@ -22,6 +24,9 @@ export function CheckoutForm({ lines, locked, onPlaced }: { lines: CartLine[]; l
   const { clear } = useStore();
   const phone = usePhoneLayout();
   const rules = useDelivery();
+  const { user } = useAccount();
+  const customer = user && !user.admin ? user : null;
+  const [addresses, setAddresses] = useState<Address[]>([]);
   const [values, setValues] = useState<Values>(readDraft);
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
@@ -39,6 +44,41 @@ export function CheckoutForm({ lines, locked, onPlaced }: { lines: CartLine[]; l
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ name, phone, email, address, city, method, payment }));
     } catch {}
   }, [values]);
+
+  // A logged-in customer's saved details fill any empty field. Nothing they have typed is replaced.
+  useEffect(() => {
+    if (!customer) return;
+    let live = true;
+    Promise.all([getProfile(customer.id), getAddresses()]).then(([profile, saved]) => {
+      if (!live) return;
+      setAddresses(saved);
+      const address = preferredAddress(saved);
+      setValues(current => ({
+        ...current,
+        name: current.name || profile?.name || customer.name,
+        phone: current.phone || profile?.phone || "",
+        email: current.email || customer.email,
+        address: current.address || address?.address || "",
+        city: current.city || address?.city || "",
+      }));
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [customer]);
+
+  function pickAddress(address: Address) {
+    set("address", address.address);
+    set("city", address.city);
+  }
+
+  // After the first order, the account keeps the name, mobile and address for next time (only what is missing).
+  async function rememberDetails() {
+    if (!customer) return;
+    try {
+      const profile = await getProfile(customer.id);
+      if (!profile?.phone || !profile.name) await saveProfile(customer.id, { name: profile?.name || values.name.trim(), phone: profile?.phone || normalizePhone(values.phone) });
+      if (!pickup && addresses.length === 0) await addAddress({ label: "Home", address: values.address.trim(), city: values.city.trim(), is_default: true });
+    } catch {}
+  }
 
   const set: SetValue = (key, value) => {
     setValues(current => ({ ...current, [key]: value }));
@@ -71,6 +111,7 @@ export function CheckoutForm({ lines, locked, onPlaced }: { lines: CartLine[]; l
         payment: values.payment,
         lines: lines.map(toOrderLine),
       });
+      await rememberDetails();
       onPlaced(lines);
       clear();
       router.push(`/order/${order.number}`);
@@ -81,8 +122,8 @@ export function CheckoutForm({ lines, locked, onPlaced }: { lines: CartLine[]; l
     }
   }
 
-  const details = <DetailsCard key="contact" values={values} errors={errors} set={set} />;
-  const delivery = <DeliveryCard key="delivery" values={values} errors={errors} set={set} deliveryFree={deliveryFree} onMethod={chooseMethod} />;
+  const details = <DetailsCard key="contact" values={values} errors={errors} set={set} loggedOut={user === null} />;
+  const delivery = <DeliveryCard key="delivery" values={values} errors={errors} set={set} deliveryFree={deliveryFree} onMethod={chooseMethod} addresses={addresses} onAddress={pickAddress} />;
   const summary = <CheckoutSummary key="summary" lines={lines} subtotal={subtotal} totals={totals} pickup={pickup} deliveryFree={deliveryFree} phone={phone} />;
   const error = formError && <p className="flow-error" role="alert">{formError}</p>;
 

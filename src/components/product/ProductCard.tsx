@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ProductArt } from "@/components/art";
 import { useStore } from "@/components/store/store-context";
+import { WishButton } from "./WishButton";
 import { fewLeft, isSoldOut, money, productHref, saleTag, shelfOf, type Product } from "@/lib/products";
 
 function cardSummary(item: Product) {
@@ -28,6 +29,7 @@ export function ProductCard({ item, meta, style }: { item: Product; meta?: strin
       {soldOut ? <span className="badge is-sold">Sold out</span> : saleTag(item) ? <span className="badge is-sale">{saleTag(item)}</span> : item.badge && <span className="badge">{item.badge}</span>}
       <ProductArt item={item} phoneSizes="calc(38vw - 27px)" />
     </Link>
+    <WishButton productId={item.id} name={item.name} />
     <span className="product-meta">{meta ?? (item.type || shelfOf(item.category).singular)}</span>
     <h3><Link href={href}>{item.name}</Link></h3>
     <p className="product-specs">{cardSummary(item)}</p>

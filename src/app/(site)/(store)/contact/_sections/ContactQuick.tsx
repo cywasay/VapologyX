@@ -1,11 +1,14 @@
-import { STORE } from "@/lib/store-info";
+import { storeLinks } from "@/lib/site-content";
+import { getSiteContent } from "@/lib/site-content-server";
 
 // The fastest ways to reach the shop, as big tappable cards. WhatsApp first, because the owner confirms orders there.
-export function ContactQuick() {
+export async function ContactQuick() {
+  const { store } = await getSiteContent();
+  const links = storeLinks(store);
   const cards = [
-    { label: "WhatsApp", value: STORE.phone, note: "Quickest reply", href: STORE.whatsappLink, external: true, tone: "is-lime" },
-    { label: "Call us", value: STORE.phone, note: "During opening hours", href: STORE.phoneLink, external: false, tone: "is-dark" },
-    { label: "Visit", value: "Atrium Plaza, Zaraj", note: "Open in Google Maps", href: STORE.mapLink, external: true, tone: "is-light" },
+    ...(links.whatsappLink ? [{ label: "WhatsApp", value: store.phone, note: "Quickest reply", href: links.whatsappLink, external: true, tone: "is-lime" }] : []),
+    { label: "Call us", value: store.phone, note: "During opening hours", href: links.phoneLink, external: false, tone: "is-dark" },
+    { label: "Visit", value: store.shortAddress, note: "Open in Google Maps", href: store.mapLink, external: true, tone: "is-light" },
   ];
   return <section className="shell contact-quick" aria-label="Ways to reach us">
     {cards.map(card => <a key={card.label} href={card.href} className={`contact-card ${card.tone}`} {...(card.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -15,8 +18,8 @@ export function ContactQuick() {
     </a>)}
     <div className="contact-card is-hours">
       <span className="contact-card-label">Hours</span>
-      <strong>7 days a week</strong>
-      <small>About 11:00 AM to 11:00 PM</small>
+      <strong>{store.hoursDays}</strong>
+      <small>{store.hoursTime}</small>
     </div>
   </section>;
 }

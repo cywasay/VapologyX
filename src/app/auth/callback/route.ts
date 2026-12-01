@@ -4,7 +4,7 @@ import { createClient } from "../../../utils/supabase/server";
 
 // Pages an email link may send someone on to. Anything else goes to the home page, so the link can't be bent
 // into a redirect to another site.
-const NEXT_PAGES = ["/admin/reset-password"];
+const NEXT_PAGES = ["/admin/reset-password", "/account"];
 
 // The links in a new customer's confirmation email and in a password reset email land here.
 export async function GET(request: NextRequest) {

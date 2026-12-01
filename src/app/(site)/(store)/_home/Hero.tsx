@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { SearchGlyph } from "@/components/art";
 import { BRAND, MINIMUM_AGE, shelves } from "@/lib/products";
+import { getSiteContent } from "@/lib/site-content-server";
 import { CountUp } from "./CountUp";
 import { getShelfCounts } from "./getShelfCounts";
 import { HeroStage } from "./HeroStage";
 
 export async function Hero() {
-  const counts = await getShelfCounts();
+  const [counts, { home }] = await Promise.all([getShelfCounts(), getSiteContent()]);
+  const [first, second, third] = home.heroLines;
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
   return <section className="shell home-hero" aria-labelledby="hero-title">
     <div className="home-hero-panel">
       <div className="home-hero-copy">
         <span className="home-chip"><i aria-hidden="true" />The {BRAND} flagship store</span>
-        <h1 id="hero-title" className="home-title"><span><span>Every device.</span></span><span><span>Every coil.</span></span><span><span><em>Every flavor.</em></span></span></h1>
-        <p>Your trusted destination for quality vaping devices, pods, coils and a wide variety of flavours. Find everything you need under one roof.</p>
+        <h1 id="hero-title" className="home-title"><span><span>{first}</span></span><span><span>{second}</span></span><span><span><em>{third}</em></span></span></h1>
+        <p>{home.heroText}</p>
         <div className="hero-actions">
           <Link className="button button-lime" href="/devices">Shop devices</Link>
           <Link className="button button-outline" href="/contact">Visit the store</Link>

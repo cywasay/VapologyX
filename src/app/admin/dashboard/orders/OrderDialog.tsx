@@ -6,6 +6,7 @@ import { paymentLabel, type OrderStatus } from "@/lib/orders";
 import { money } from "@/lib/products";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { createClient } from "@/utils/supabase/client";
+import { useStoreText } from "../../_shared/useStoreText";
 import { STATUSES, statusName } from "./orderStatuses";
 import { ORDER_MESSAGES } from "./orderMessages";
 import { OrderPoints } from "./OrderPoints";
@@ -18,6 +19,7 @@ export function OrderDialog({ order, onClose, onChanged }: { order: AdminOrder; 
   const [status, setStatus] = useState<OrderStatus>(order.status);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const store = useStoreText();
 
   useEffect(() => { dialog.current?.showModal(); }, []);
 
@@ -68,7 +70,7 @@ export function OrderDialog({ order, onClose, onChanged }: { order: AdminOrder; 
         <h3 className="admin-subtitle">WhatsApp</h3>
         <p>Opens WhatsApp with a ready message to {order.customer_name}. Check it, then press send.</p>
         <div className="order-wa">
-          {ORDER_MESSAGES.map(item => <button key={item.id} type="button" className="button button-outline" onClick={() => openWhatsApp(order.customer_phone, item.text(order, window.location.origin))}>{item.label}</button>)}
+          {ORDER_MESSAGES.map(item => <button key={item.id} type="button" className="button button-outline" onClick={() => openWhatsApp(order.customer_phone, item.text(order, window.location.origin, store))}>{item.label}</button>)}
           <button type="button" className="button button-outline" onClick={() => openWhatsApp(order.customer_phone)}>Open chat</button>
         </div>
       </section>

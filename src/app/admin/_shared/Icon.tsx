@@ -16,6 +16,7 @@ const icons = {
   plus: "M12 5v14M5 12h14",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM21 21l-5-5",
   edit: "M4 20h4L19 9l-4-4L4 16ZM13.5 6.5l4 4",
+  supplier: "M3 6h11v10H3ZM14 10h4l3 3v3h-7ZM7 20.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 20.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
 };
 
 export type IconName = keyof typeof icons;

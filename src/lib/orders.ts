@@ -1,3 +1,4 @@
+import { createClient } from "@/utils/supabase/client";
 import { publicClient } from "@/utils/supabase/public";
 import type { Category } from "./products";
 
@@ -109,8 +110,9 @@ function remember(order: Order) {
 export const isStockProblem = (error: unknown) => /out_of_stock|unavailable/.test(String((error as { message?: unknown } | null)?.message ?? ""));
 
 // Sends the order to the database. The server works out the prices, delivery fee and stock itself; only what was bought is sent.
+// It goes with the browser login, so an order placed while logged in shows up in that customer's account.
 export async function placeOrder(draft: OrderDraft): Promise<Order> {
-  const { data, error } = await publicClient().rpc("place_order", {
+  const { data, error } = await createClient().rpc("place_order", {
     draft: {
       customer: draft.customer,
       delivery: draft.delivery,

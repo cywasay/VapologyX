@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AddToCart } from "@/components/product/AddToCart";
+import { WishButton } from "@/components/product/WishButton";
 import { fewLeft, isSoldOut, money, shelfOf, varietyPrice, type Product, type Variety } from "@/lib/products";
 import { DetailCoils } from "./DetailCoils";
 import { DetailFacts } from "./DetailFacts";
@@ -25,6 +26,7 @@ export function DetailInfo({ item, slug, variety, onVariety, coils, phone }: { i
       : few ? <p className="stock-note">Only {few} left in stock</p> : phone && <p className="stock-note">In stock</p>}
     <strong>{money(varietyPrice(item, variety))}{item.compare_price && !variety?.price ? <s className="price-was"><span className="sr-only">, was </span>{money(item.compare_price)}</s> : null}</strong>
     {!phone && <AddToCart item={item} variety={variety} />}
+    <WishButton productId={item.id} name={item.name} wide />
   </div>;
   const fits = <DetailCoils key="coils" slug={slug} coils={coils} />;
   const facts = <DetailFacts key="facts" price={varietyPrice(item, variety)} />;

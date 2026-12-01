@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { safeNext } from "@/lib/safe-next";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -28,10 +29,10 @@ export const updateSession = async (request: NextRequest) => {
   const isAdmin = claims?.app_metadata?.role === "admin";
   const { pathname } = request.nextUrl;
 
-  const redirectTo = (path: string) => {
+  const redirectTo = (path: string, next?: string) => {
     const url = request.nextUrl.clone();
     url.pathname = path;
-    url.search = "";
+    url.search = next ? `?next=${encodeURIComponent(next)}` : "";
     const response = NextResponse.redirect(url);
     supabaseResponse.cookies.getAll().forEach(cookie => response.cookies.set(cookie));
     CACHE_HEADERS.forEach(name => {
@@ -48,6 +49,11 @@ export const updateSession = async (request: NextRequest) => {
   // The reset-password page is open to everyone: the reset link has just logged the person in, and they still need to choose a password.
   const resetting = pathname === "/admin/reset-password";
   if (isAdmin && !resetting && (pathname === "/login" || (pathname.startsWith("/admin/") && !inDashboard))) return redirectTo("/admin/dashboard");
+
+  // My account needs a customer login. A logged-in customer who opens Log in goes on to where they were heading.
+  const inAccount = pathname === "/account" || pathname.startsWith("/account/");
+  if (inAccount && !claims) return redirectTo("/login", pathname);
+  if (claims && !isAdmin && pathname === "/login") return redirectTo(safeNext(request.nextUrl.searchParams.get("next")));
 
   return supabaseResponse;
 };

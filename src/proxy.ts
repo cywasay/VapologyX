@@ -7,5 +7,5 @@ export function proxy(request: NextRequest) {
 
 // Only pages that use logins. The storefront stays static and never sends login cookies.
 export const config = {
-  matcher: ["/admin/:path*", "/login"],
+  matcher: ["/admin/:path*", "/login", "/account/:path*"],
 };

@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/utils/supabase/client";
 import { LoginSide } from "./LoginSide";
 
 type Status = { kind: "error" | "info"; text: string };
+
+// Read when the form is sent, so the page itself can stay static.
+const nextPage = () => safeNext(new URLSearchParams(window.location.search).get("next"));
 
 // Log in and register for shop customers. Admins have their own door at /admin/login.
 export function LoginForm() {
@@ -24,14 +28,14 @@ export function LoginForm() {
     const { data, error } = await createClient().auth.signUp({
       email,
       password,
-      options: { data: { name }, emailRedirectTo: `${window.location.origin}/auth/callback` },
+      options: { data: { name }, emailRedirectTo: `${window.location.origin}/auth/callback?next=/account` },
     });
     if (error) {
       setStatus({ kind: "error", text: error.message });
       return;
     }
     form.reset();
-    if (data.session) window.location.replace("/");
+    if (data.session) window.location.replace(nextPage());
     else setStatus({ kind: "info", text: "Check your email to confirm your account." });
   }
 
@@ -46,7 +50,7 @@ export function LoginForm() {
     }
     form.reset();
     // A full page load so the server sees the new login straight away.
-    window.location.replace(data.user.app_metadata.role === "admin" ? "/admin/dashboard" : "/");
+    window.location.replace(data.user.app_metadata.role === "admin" ? "/admin/dashboard" : nextPage());
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {

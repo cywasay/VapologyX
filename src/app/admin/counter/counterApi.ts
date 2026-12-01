@@ -70,7 +70,7 @@ export const counterApi = {
   removeCashOut: (id: string) => call<null>("counter_remove_cash_out", { p_id: id }),
   addExpense: (kind: ExpenseKind, amount: number, note: string, fromDrawer: boolean) => call<Expense>("counter_add_expense", { p_kind: kind, p_amount: amount, p_note: note, p_from_drawer: fromDrawer }),
   removeExpense: (id: string) => call<null>("counter_remove_expense", { p_id: id }),
-  restock: (productId: string, quantity: number, note: string) => call<number>("counter_restock", { p_product: productId, p_quantity: quantity, p_note: note }),
+  restock: (productId: string, quantity: number, note: string, supplierId: string | null) => call<number>("counter_restock", { p_product: productId, p_quantity: quantity, p_note: note, p_supplier: supplierId }),
   writeOff: (productId: string, quantity: number, note: string) => call<number>("counter_write_off", { p_product: productId, p_quantity: quantity, p_note: note }),
   closeDay: (counted: number) => call<Closing>("counter_close_day", { p_counted: counted }),
 };

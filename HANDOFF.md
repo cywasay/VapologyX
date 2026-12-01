@@ -168,3 +168,34 @@ See `PLAN.md` for everything left, split into phases (Claude alone / needs the u
 - `/admin/reset-password` (`ResetPasswordForm.tsx`): new password + confirm (8+ characters), then logs out other devices and goes to the dashboard (or home for a non-admin). Without a valid link it shows "This link has expired" with "Send a new link". The login gate (`utils/supabase/middleware.ts`) lets this page through for a logged-in admin.
 - **Needs from the user:** (1) Supabase → Authentication → URL Configuration → Redirect URLs must include `http://localhost:3000/auth/callback` (and the real domain at go-live), otherwise the link lands on the home page and does nothing. (2) Supabase's built-in email only sends a few emails an hour and only to the project team's own addresses; setting Resend as the SMTP sender (Authentication → SMTP Settings) makes it reach any admin.
 - Tested: request reaches Supabase (200, right return link), success text, expired view, redirect guard. **Not tested end-to-end with a real email**.
+
+### 8l. Customer accounts (2026-12-01)
+- `/account` (My account): Orders (details, Buy again), Wishlist, Loyalty points, My details (name, mobile, saved addresses). Header and phone menu show **My account** when logged in (**Admin** for the owner).
+- Database `supabase/migrations/20261201100000_customer_accounts.sql`: `orders.user_id` (set by `place_order` from the login; null for guests), tables `customer_profiles`, `customer_addresses` (max 10, one default), `wishlist` (max 200), each limited to the customer's own rows by RLS. RPCs `my_orders()`, `my_points()`.
+- `placeOrder` now uses the browser login client (`src/lib/orders.ts`), so orders placed while logged in land in the account.
+- Points: shown only after this account has placed an order with the profile's mobile (the mobile isn't verified). Staff notes on adjustments are hidden.
+- Checkout fills empty fields from the profile and default address, offers saved addresses, and after the first order saves the mobile and address.
+- Proxy now also covers `/account` (logged out → `/login?next=/account`); `/login` with a customer logged in → `next` or `/account` (`src/lib/safe-next.ts`, never admin or another site).
+- Tested 1 Dec: rolled-back SQL with two fake customers (each sees only their own rows; guests' orders stay unlinked; logged-out blocked) and a temporary sample-data page (deleted). Not tested with a real customer login yet.
+- Not built: customer password reset (not picked), card payments (owner needs a gateway).
+
+### 8m. Suppliers (2026-12-01)
+- Admin → **Suppliers** (`src/app/admin/dashboard/suppliers/`): add, edit, remove (name up to 80, phone optional, notes up to 500); shows deliveries, units and last delivery per supplier, with call and WhatsApp links.
+- Counter → Restock → Add stock has an optional **Supplier** picker (kept after saving, for several items from one delivery). Stock history shows "From <supplier>".
+- Database `supabase/migrations/20261201120000_suppliers.sql` (live as `suppliers` + `suppliers_list_definer`): table `suppliers` (admin-only RLS, unique name ignoring case), `stock_moves.supplier_id` + `supplier_name` (name copied, so history keeps it after a supplier is removed), `counter_restock(p_product, p_quantity, p_note, p_supplier)` (old 3-argument version dropped), `admin_suppliers()`.
+- Tested 1 Dec: rolled-back SQL (admin add/duplicate/bad phone/restock with and without supplier/remove; customer and logged-out blocked) and a temporary sample-data page (deleted). Not tested with a real admin login.
+
+### 8n. Website accounts in admin (2026-12-01)
+- Admin → Customers has a third tab, **Website accounts** (`AccountsList.tsx`, `AccountDialog.tsx`, `accountsApi.ts` in `src/app/admin/dashboard/customers/`): everyone who registered (admins left out), search by email, name or mobile; opening one shows email, mobile, joined, last log in, wishlist count, saved addresses and orders (each links to `/admin/dashboard/orders?open=NUMBER`). Read only.
+- Why it was needed: the Shop and Online tabs list Loyalty Club members (by mobile), so a newly registered account with no delivered order isn't there.
+- Database `supabase/migrations/20261201140000_admin_accounts.sql` (live as `admin_accounts`): `admin_accounts(p_search, p_offset, p_limit)`, `admin_account(p_user)`, both security definer with `require_admin`.
+- Tested 1 Dec: rolled-back SQL (admin sees the 1 real test account; customer and logged-out blocked) and a temporary sample-data page (deleted). Not built: deleting an account from admin (needs the service key; can be done in the Supabase dashboard → Authentication).
+
+### 8o. Site text editable from admin (2026-12-01)
+- Admin → **Site text** (`src/app/admin/dashboard/content/`): tabs Store details, Home, About, FAQ, Shipping, Terms, Privacy, Contact. Lists (FAQ, story, values, policy sections) can be added to, reordered and removed. Each part saves on its own; "Use the original text" deletes the saved row. Unsaved parts show a dot, and leaving the page warns.
+- Defaults (the launch text) and the merge live in `src/lib/site-content.ts`. A saved row only replaces a field when it's valid (filled in, within limits; map link must be https; lists must be complete), otherwise the original text shows, so a bad row never blanks a page. Tokens: `{phone}`, `{age}`, `{products}` (About story); `[words](/page)` becomes an internal link (`src/components/RichText.tsx`, only links starting with a single `/`).
+- Shop reads it through `getSiteContent()` (`src/lib/site-content-server.ts`, `"use cache"`, tag `content`); saving calls `refreshContent()` (`src/lib/content-actions.ts`, admin only). Store details reach browser components through `StoreTextProvider` in the shop layout (`useShopDetails()`); admin WhatsApp order messages use `useStoreText()` (`src/app/admin/_shared/useStoreText.ts`). `src/lib/store-info.ts` now only holds `MAP_EMBED` (the map's coordinates). `terms/_sections/TermsList.tsx` was removed (Terms uses `PolicyList`).
+- Privacy gained a "Your account" section describing what customer accounts store.
+- Not editable on purpose: the demo notice in the footer (stays until products and prices are final), product data, delivery prices (Settings), page titles in the dark banners, the footer link lists.
+- Database `supabase/migrations/20261201160000_site_content.sql` (live as `site_content` + `site_content_no_author`): table `site_content(key, value, updated_at)`, keys limited to the 8 parts, value an object up to 40 KB; everyone reads, only admins write.
+- Tested 1 Dec: rolled-back SQL (admin add/change/remove; bad key, non-object and oversized blocked; customers and logged-out can read but not change), every shop page shows the same text as before, a temporary editor page with sample data (deleted), and `next build` passes. Not tested with a real admin login.
