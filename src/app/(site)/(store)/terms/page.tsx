@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Terms & conditions" };
 
 export default function TermsPage() {
   return <>
-    <PageHead eyebrow="Legal" title="Terms & conditions" text="Sample layout only. This text is not legal advice and must be replaced with terms reviewed by a lawyer before launch." />
+    <PageHead eyebrow="Legal" title="Terms & conditions" text="The rules for buying from VapologyX, in the shop and online." />
     <TermsList />
   </>;
 }

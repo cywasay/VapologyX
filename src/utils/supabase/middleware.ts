@@ -45,7 +45,9 @@ export const updateSession = async (request: NextRequest) => {
   const inDashboard = ["/admin/dashboard", "/admin/counter"].some(base => pathname === base || pathname.startsWith(`${base}/`));
   if (pathname === "/admin" || pathname === "/admin/") return redirectTo(isAdmin ? "/admin/dashboard" : "/admin/login");
   if (inDashboard && !isAdmin) return redirectTo(claims ? "/" : "/admin/login");
-  if (isAdmin && (pathname === "/login" || (pathname.startsWith("/admin/") && !inDashboard))) return redirectTo("/admin/dashboard");
+  // The reset-password page is open to everyone: the reset link has just logged the person in, and they still need to choose a password.
+  const resetting = pathname === "/admin/reset-password";
+  if (isAdmin && !resetting && (pathname === "/login" || (pathname.startsWith("/admin/") && !inDashboard))) return redirectTo("/admin/dashboard");
 
   return supabaseResponse;
 };
