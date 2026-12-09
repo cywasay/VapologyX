@@ -8,7 +8,7 @@ import { useStore } from "@/components/store/store-context";
 import { addAddress, getAddresses, getProfile, preferredAddress, saveProfile, type Address } from "@/lib/account";
 import { lineUnitPrice, type CartLine } from "@/lib/cart-store";
 import { usePhoneLayout } from "@/lib/phone-layout";
-import { isStockProblem, normalizePhone, orderTotals, placeOrder, type DeliveryMethod } from "@/lib/orders";
+import { isStockProblem, isTooManyOrders, normalizePhone, orderTotals, placeOrder, type DeliveryMethod } from "@/lib/orders";
 import { CheckoutSummary } from "./CheckoutSummary";
 import { DRAFT_KEY, FIELD_ORDER, readDraft, toOrderLine, validate, without, type Errors, type Field, type SetValue, type Values } from "./checkoutDraft";
 import { ConfirmCard } from "./ConfirmCard";
@@ -116,7 +116,9 @@ export function CheckoutForm({ lines, locked, onPlaced }: { lines: CartLine[]; l
       clear();
       router.push(`/order/${order.number}`);
     } catch (error) {
-      setFormError(isStockProblem(error) ? "Something in your cart just sold out or changed. Please check your cart and try again." : "We couldn't place your order. Please try again.");
+      setFormError(isStockProblem(error) ? "Something in your cart just sold out or changed. Please check your cart and try again."
+        : isTooManyOrders(error) ? "You already have a few orders waiting for us to confirm. We'll call you about them soon. To add something, message us on WhatsApp."
+        : "We couldn't place your order. Please try again.");
       sending.current = false;
       setBusy(false);
     }

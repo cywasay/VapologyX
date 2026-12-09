@@ -15,6 +15,8 @@ export function MobileMenu() {
     <nav aria-label="More pages">
       <NavLink href="/about">About</NavLink>
       <NavLink href="/contact">Contact</NavLink>
+      <NavLink href="/deals">Deals & new</NavLink>
+      <NavLink href="/loyalty">Loyalty Club</NavLink>
       <NavLink href="/track">Track order</NavLink>
       <NavLink href={account.href}>{account.label}</NavLink>
     </nav>

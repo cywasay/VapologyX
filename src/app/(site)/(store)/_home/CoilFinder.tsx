@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Glass } from "@/components/Glass";
 import type { Product } from "@/lib/products";
 import { FinderDeviceList } from "./FinderDeviceList";
 import { FinderTrack } from "./FinderTrack";
@@ -41,7 +42,7 @@ export function CoilFinder({ devices, coils, totalDevices }: { devices: Product[
     }
   }
 
-  return <div ref={ref} className="finder">
+  return <Glass ref={ref} kind="finder" className="finder">
     <div className="finder-side">
       <div className="finder-head">
         <span className="eyebrow">Coil finder</span>
@@ -56,5 +57,5 @@ export function CoilFinder({ devices, coils, totalDevices }: { devices: Product[
       <FinderTrack key={phone ? device.id : undefined} device={device} coils={coils[device.id] ?? []} round={round} seen={seen} leaving={!phone && leaving} />
       <Link className="finder-all" href={`/coils?fits=${device.id}`} prefetch={false}>See every coil for {device.name} <i aria-hidden="true">→</i></Link>
     </div>
-  </div>;
+  </Glass>;
 }

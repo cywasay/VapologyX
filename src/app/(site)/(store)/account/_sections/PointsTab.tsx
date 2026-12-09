@@ -30,7 +30,7 @@ export function PointsTab({ onDetails }: { onDetails: () => void }) {
 
   if (result.state !== "member") {
     const text = result.state === "no_phone" ? "Add your mobile number in My details to see your points."
-      : result.state === "no_order" ? `Your points will show here once you've placed an order from this account with ${result.phone}. This keeps anyone else from seeing them.`
+      : result.state === "no_order" ? `Your points will show here once we've confirmed an order from this account with ${result.phone}. We call that number to confirm, which keeps anyone else from seeing your points.`
       : `${result.phone} has no points yet. Points are added when a shop sale or an online order is complete.`;
     return <div className="panel-light checkout-card account-points-empty">
       <h2>{LOYALTY.name}</h2>

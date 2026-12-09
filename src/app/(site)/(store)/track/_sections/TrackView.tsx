@@ -2,13 +2,21 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { findOrder, normalizePhone, type Order } from "@/lib/orders";
+import { InfoHero } from "@/components/InfoHero";
+import { findOrder, normalizePhone, statusLabel, statusNote, type Order } from "@/lib/orders";
 import { TrackForm, type TrackErrors } from "./TrackForm";
+import { TrackGuide, TrackLooking } from "./TrackStates";
 import { TrackResult } from "./TrackResult";
 
 type Result = { state: "idle" } | { state: "looking" } | { state: "missing" } | { state: "failed" } | { state: "found"; order: Order };
 
+const PROBLEMS: Partial<Record<Result["state"], string>> = {
+  missing: "We couldn't find an order with that number and mobile number. Check them and try again.",
+  failed: "We couldn't look up your order just now. Please try again.",
+};
+
 // "Track my order": the order number and the mobile number it was placed with.
+// The form sits in the dark opening panel; under it, the steps explained, the lookup in progress, or the order itself.
 export function TrackView() {
   const params = useSearchParams();
   const fromLink = (params.get("number") ?? "").toUpperCase();
@@ -46,19 +54,21 @@ export function TrackView() {
     }
   }
 
-  return <section className="shell flow" aria-labelledby="track-title">
-    <div className="flow-head">
-      <h1 id="track-title">Track your order</h1>
-      <p>Enter your order number and the mobile number you ordered with.</p>
-    </div>
+  // Read out by screen readers as the lookup starts and finishes. A failed lookup is announced by its own alert.
+  const spoken = result.state === "looking" ? "Looking up your order…"
+    : result.state === "found" ? `Order ${result.order.number}: ${statusLabel(result.order.status, result.order.delivery.method)}. ${statusNote(result.order.status, result.order.delivery.method)}`
+      : "";
 
-    <TrackForm number={number} phone={phone} errors={errors} looking={result.state === "looking"}
-      onNumber={value => { setNumber(value); setErrors(current => ({ ...current, number: undefined })); }}
-      onPhone={value => { setPhone(value); setErrors(current => ({ ...current, phone: undefined })); }}
-      onSubmit={submit} />
-
-    {result.state === "missing" && <p className="flow-error track-missing" role="alert">We couldn&apos;t find an order with that number and mobile number. Check them and try again.</p>}
-    {result.state === "failed" && <p className="flow-error track-missing" role="alert">We couldn&apos;t look up your order just now. Please try again.</p>}
-    {result.state === "found" && <TrackResult order={result.order} />}
-  </section>;
+  return <>
+    <InfoHero id="track-title" eyebrow="Order tracking" title="Track your order." text="Enter your order number and the mobile number you ordered with.">
+      <TrackForm number={number} phone={phone} errors={errors} looking={result.state === "looking"} problem={PROBLEMS[result.state]}
+        onNumber={value => { setNumber(value); setErrors(current => ({ ...current, number: undefined })); }}
+        onPhone={value => { setPhone(value); setErrors(current => ({ ...current, phone: undefined })); }}
+        onSubmit={submit} />
+    </InfoHero>
+    <p className="track-sr" aria-live="polite">{spoken}</p>
+    {result.state === "found" ? <TrackResult order={result.order} />
+      : result.state === "looking" ? <TrackLooking />
+        : <TrackGuide />}
+  </>;
 }

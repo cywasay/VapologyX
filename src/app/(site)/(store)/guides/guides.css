@@ -1,0 +1,157 @@
+/* ==========================================================================================================
+   GUIDES PAGE: the dark opening panel (components/info-hero.css), then three numbered parts.
+   01 the featured guide on one white panel, 02 the other guides as an index of rows with fine lines,
+   03 the four shelves side by side on one white panel. The top plays once on load; the rest follows the scroll.
+   ========================================================================================================== */
+
+/* The round link under the opening text, like About's "Our story". */
+.guides-next { display: inline-flex; flex: none; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.guides-next i { display: grid; place-items: center; width: 52px; height: 52px; font-style: normal; font-size: 18px; color: var(--ink); background: var(--accent); border-radius: 50%; transition: translate var(--motion), background var(--motion); }
+.guides-next:hover i { translate: 0 4px; background: var(--accent-hover); }
+
+
+/* SHARED --------------------------------------------------------------------------------------------------- */
+.guides-part { padding-top: 120px; }
+.info-hero + .guides-part { padding-top: var(--space-inner); }
+.guides-pill, .guides-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.guides-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.guides-topic { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.guides [id] { scroll-margin-top: 120px; }
+
+
+/* 01 THE FEATURED GUIDE ------------------------------------------------------------------------------------- */
+.guides-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; padding: 12px; background: var(--white); border-radius: var(--radius-panel); }
+/* The dark tile matches the footer: a lime glow in one corner and faint upright lines. */
+.guides-feature-art { position: relative; z-index: 0; isolation: isolate; display: grid; place-items: center; min-height: 380px; padding: 40px; overflow: clip; background: var(--ink); border-radius: var(--radius-card); }
+.guides-feature-art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(24rem 18rem at 50% 110%, #e8f78b33, #e8f78b00 70%), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 56px); }
+.guides-feature-art .art { width: auto; height: 260px; }
+.guides-feature-copy { display: grid; align-content: center; justify-items: start; gap: 20px; padding: 48px 44px; }
+.guides-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.guides-feature h2 { font-size: clamp(34px, 4vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.guides-feature p { max-width: 32rem; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.guides-feature-link { margin-top: 8px; }
+.guides-feature-link i { font-style: normal; transition: translate var(--motion); }
+.guides-feature-link:hover i { translate: 3px 0; }
+
+/* Near the top, so it plays once on load: the panel rises, then the coil lifts in. */
+.guides-feature { animation: guides-rise 1000ms cubic-bezier(.2, .8, .2, 1) 450ms both; }
+.guides-feature-art .art { animation: guides-pop 1100ms cubic-bezier(.2, .8, .2, 1) 700ms both; }
+.guides-feature-copy > * { animation: guides-rise 800ms cubic-bezier(.2, .8, .2, 1) calc(650ms + var(--d, 0) * 80ms) both; }
+.guides-feature-copy > :nth-child(2) { --d: 1; }
+.guides-feature-copy > :nth-child(3) { --d: 2; }
+.guides-feature-copy > :nth-child(4) { --d: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  /* A slow, small float once it has landed. */
+  .guides-feature-art .art { animation: guides-pop 1100ms cubic-bezier(.2, .8, .2, 1) 700ms both, guides-float 6s ease-in-out 1.8s infinite; }
+}
+
+
+/* 02 THE INDEX ---------------------------------------------------------------------------------------------- */
+.guides-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 48px; }
+.guides-split .guides-head { position: sticky; top: 120px; }
+.guides-rows { margin: 0; padding: 0; list-style: none; }
+.guides-rows > li { position: relative; }
+.guides-rows > li::before, .guides-rows > li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
+.guides-rows > li:last-child::after { inset: auto 0 0; }
+
+.guides-row { position: relative; z-index: 0; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 52px; align-items: center; gap: 28px; padding: 32px 20px 32px 0; border-radius: var(--radius-card); transition: color 300ms ease, padding 400ms cubic-bezier(.2, .8, .2, 1); }
+/* The dark fill that rises on hover, like About's shelf rows. */
+.guides-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; scale: 1 0; transform-origin: 50% 100%; transition: scale 420ms cubic-bezier(.2, .8, .2, 1); }
+.guides-row-num { font-family: var(--font-display); font-size: clamp(44px, 5vw, 68px); font-weight: 800; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color 300ms ease, -webkit-text-stroke-color 300ms ease; }
+.guides-row-copy { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.guides-row h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; }
+.guides-row-text { max-width: 32rem; font-size: 15px; line-height: 1.55; color: var(--muted); transition: color 300ms ease; }
+.guides-row-cta { margin-top: 4px; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.guides-row .guides-topic { transition: color 300ms ease; }
+.guides-row-go { display: grid; place-items: center; width: 52px; height: 52px; font-size: 18px; border: 1.5px solid currentColor; border-radius: 50%; rotate: -45deg; transition: color 300ms ease, background 300ms ease, border-color 300ms ease, rotate 420ms cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) {
+  .guides-row:hover { padding-left: 20px; color: var(--on-dark); }
+  .guides-row:hover::before { scale: 1 1; }
+  .guides-row:hover .guides-row-num { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+  .guides-row:hover .guides-row-text, .guides-row:hover .guides-topic { color: var(--muted-on-dark); }
+  .guides-row:hover .guides-row-go { rotate: 0deg; color: var(--ink); background: var(--accent); border-color: var(--accent); }
+}
+.guides-row:focus-visible { outline-offset: 4px; }
+
+
+/* 03 THE SHELVES -------------------------------------------------------------------------------------------- */
+.guides-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 40px; }
+.guides-head-row p { max-width: 24rem; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.guides-shelves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 12px; list-style: none; background: var(--white); border-radius: var(--radius-panel); }
+.guides-shelves > li { display: grid; }
+.guides-shelves > li + li { border-left: 1px solid var(--line); }
+.guides-shelf { display: grid; align-content: start; gap: 8px; margin: 0 6px; padding: 16px 16px 24px; border-radius: var(--radius-card); transition: background 300ms ease; }
+.guides-shelves > li:first-child .guides-shelf { margin-left: 0; }
+.guides-shelves > li:last-child .guides-shelf { margin-right: 0; }
+.guides-shelf-art { display: grid; place-items: center; height: 168px; margin-bottom: 12px; }
+.guides-shelf-art .art { width: auto; height: 100%; transition: rotate 420ms cubic-bezier(.2, .8, .2, 1), scale 420ms cubic-bezier(.2, .8, .2, 1); }
+.guides-shelf-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+.guides-shelf-name i { display: grid; place-items: center; flex: none; width: 40px; height: 40px; font-size: 15px; font-style: normal; border: 1.5px solid currentColor; border-radius: 50%; rotate: -45deg; transition: rotate 420ms cubic-bezier(.2, .8, .2, 1), background 300ms ease, border-color 300ms ease; }
+.guides-shelf-text { font-size: 15px; line-height: 1.5; color: var(--muted); }
+@media (hover: hover) {
+  .guides-shelf:hover { background: var(--background); }
+  .guides-shelf:hover .art { rotate: -8deg; scale: 1.06; }
+  .guides-shelf:hover i { rotate: 0deg; background: var(--accent); border-color: var(--accent); }
+}
+
+
+/* MOTION: tied to the scroll -------------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  .guides .guides-head { animation: guides-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .guides .guides-rows > li::before, .guides .guides-rows > li:last-child::after { animation: guides-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+  .guides .guides-row { animation: guides-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+  /* The shelf panel opens out, then each drawing lifts in a little after the one before. */
+  .guides .guides-shelves { animation: guides-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .guides .guides-shelf-art { animation: guides-pop linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--k) * 10%) entry calc(80% + var(--k) * 10%); }
+}
+@keyframes guides-rise { from { opacity: 0; translate: 0 32px; } }
+@keyframes guides-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes guides-draw { from { scale: 0 1; } }
+@keyframes guides-open { from { clip-path: inset(0 4% round var(--radius-panel)); translate: 0 60px; } }
+@keyframes guides-pop { from { opacity: 0; translate: 0 30px; rotate: 10deg; } }
+@keyframes guides-float { 50% { translate: 0 -10px; } }
+
+
+/* SMALLER SCREENS ------------------------------------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .guides-split { gap: 32px; }
+  .guides-feature-copy { padding: 40px 32px; }
+  .guides-shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guides-shelves > li:nth-child(3) { border-left: 0; }
+  .guides-shelves > li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .guides-shelf, .guides-shelves > li:first-child .guides-shelf, .guides-shelves > li:last-child .guides-shelf { margin: 6px; }
+}
+@media (max-width: 860px) {
+  .guides-part { padding-top: 88px; }
+  .guides-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .guides-split .guides-head { position: static; }
+  .guides-feature { grid-template-columns: minmax(0, 1fr); }
+  .guides-feature-art { min-height: 280px; }
+  .guides-feature-art .art { height: 200px; }
+}
+@media (max-width: 600px) {
+  .guides-part { padding-top: 64px; }
+  .guides-head h2 { margin-top: 14px; font-size: 34px; }
+  .guides-feature { padding: 8px; border-radius: 24px; }
+  .guides-feature-art { min-height: 220px; padding: 24px; }
+  .guides-feature-art .art { height: 160px; }
+  .guides-feature-copy { gap: 16px; padding: 24px 16px 20px; }
+  .guides-feature h2 { font-size: 32px; }
+  .guides-feature p { font-size: 16px; }
+  .guides-row { grid-template-columns: 3rem minmax(0, 1fr) 40px; align-items: start; gap: 14px; padding: 24px 0; }
+  .guides-row-num { font-size: 36px; }
+  .guides-row h3 { font-size: 23px; }
+  .guides-row-text { font-size: 14px; }
+  .guides-row-go { width: 40px; height: 40px; font-size: 15px; }
+  .guides-head-row { margin-bottom: 24px; }
+  .guides-head-row p { font-size: 16px; }
+  .guides-shelves { grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 24px; }
+  .guides-shelves > li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .guides-shelf, .guides-shelves > li:first-child .guides-shelf, .guides-shelves > li:last-child .guides-shelf { grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 4px 16px; margin: 4px; padding: 12px; }
+  .guides-shelf-art { grid-row: 1 / span 2; height: 84px; margin: 0; }
+  .guides-shelf-name { font-size: 22px; }
+  .guides-shelf-name i { width: 34px; height: 34px; }
+  .guides-shelf-text { font-size: 14px; }
+  /* Clipping a big panel repaints on every scroll step, so phones skip it and keep the small drawing lifts. */
+  .guides .guides-shelves { animation: none; }
+}

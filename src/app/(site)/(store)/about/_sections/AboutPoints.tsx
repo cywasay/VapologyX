@@ -1,28 +1,32 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { BottleArt, CoilArt, DeviceArt } from "@/components/art";
 import { GRAPHITE, LIME, SILVER } from "@/lib/products";
 import { getSiteContent } from "@/lib/site-content-server";
 import { getShelfCounts } from "../../_home/getShelfCounts";
 
-// The range, in the owner's words, as tiles that lead to each shelf with a live count.
+// The range, in the owner's words: one row per shelf with a live count. On hover the row turns dark and its drawing rises in.
 export async function AboutPoints() {
   const [counts, { about }] = await Promise.all([getShelfCounts(), getSiteContent()]);
-  const points: { title: string; text: string; href: string; count: string; art: ReactNode; tone: string }[] = [
-    { title: "Every device", text: about.devicesText, href: "/devices", count: `${counts.device + counts.disposable} devices`, art: <DeviceArt kind="pod" color={LIME} />, tone: "is-dark" },
-    { title: "Every coil", text: about.coilsText, href: "/coils", count: `${counts.coil} coils`, art: <CoilArt color={SILVER} />, tone: "is-light" },
-    { title: "Every flavour", text: about.bottlesText, href: "/bottles", count: `${counts.bottle} bottles`, art: <BottleArt color={GRAPHITE} />, tone: "is-lime" },
+  const shelves: { title: string; text: string; href: string; count: string; art: ReactNode }[] = [
+    { title: "Every device", text: about.devicesText, href: "/devices", count: `${counts.device + counts.disposable} devices`, art: <DeviceArt kind="pod" color={LIME} /> },
+    { title: "Every coil", text: about.coilsText, href: "/coils", count: `${counts.coil} coils`, art: <CoilArt color={SILVER} /> },
+    { title: "Every flavour", text: about.bottlesText, href: "/bottles", count: `${counts.bottle} bottles`, art: <BottleArt color={GRAPHITE} /> },
   ];
-  return <section className="shell section" aria-labelledby="about-range-title">
-    <div className="section-heading"><h2 id="about-range-title">What we stock</h2></div>
-    <div className="about-range">
-      {points.map(point => <Link key={point.title} href={point.href} className={`about-range-card ${point.tone}`}>
-        <span className="about-range-art" aria-hidden="true">{point.art}</span>
-        <span className="about-range-count">{point.count}</span>
-        <h3>{point.title}</h3>
-        <p>{point.text}</p>
-        <em>Shop now <i aria-hidden="true">→</i></em>
-      </Link>)}
-    </div>
+  return <section className="shell about-part about-split" aria-labelledby="about-range-title">
+    <div className="about-head"><span className="about-num">03</span><h2 id="about-range-title">What we stock</h2></div>
+    <ul className="about-rows about-shelves">
+      {shelves.map((shelf, index) => <li key={shelf.title} style={{ "--k": index } as CSSProperties}>
+        <Link href={shelf.href} className="about-shelf">
+          <span className="about-shelf-art" aria-hidden="true">{shelf.art}</span>
+          <span className="about-shelf-copy">
+            <h3>{shelf.title}</h3>
+            <span>{shelf.text}</span>
+          </span>
+          <span className="about-shelf-count">{shelf.count}</span>
+          <span className="about-shelf-go" aria-hidden="true">→</span>
+        </Link>
+      </li>)}
+    </ul>
   </section>;
 }

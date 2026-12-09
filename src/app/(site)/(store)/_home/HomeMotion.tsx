@@ -3,6 +3,9 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useAgeVerified } from "@/components/age-gate";
 import { usePhoneLayout } from "@/lib/phone-layout";
+import { CursorCompanion } from "./CursorCompanion";
+// All of the landing page's scroll motion lives in this one file, section by section, so any part can be taken out.
+import "./home-motion.css";
 
 type Phase = "waiting" | "intro" | "settled";
 
@@ -24,5 +27,5 @@ export function HomeMotion({ children }: { children: ReactNode }) {
   }, [phone, verified, settled]);
 
   const phase: Phase = phone || settled ? "settled" : verified ? "intro" : "waiting";
-  return <PhaseContext value={phase}><div className={`home motion is-${phase}`}>{children}</div></PhaseContext>;
+  return <PhaseContext value={phase}><div className={`home motion is-${phase}`}>{children}<CursorCompanion /></div></PhaseContext>;
 }

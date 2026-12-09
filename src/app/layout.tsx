@@ -26,8 +26,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // data-scroll-behavior: links inside a page still scroll smoothly, but moving to another page jumps straight to its top.
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${instrumentSans.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>

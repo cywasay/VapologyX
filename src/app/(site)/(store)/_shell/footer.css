@@ -1,0 +1,200 @@
+/* ==========================================================================================================
+   FOOTER: a dark panel (help, links, visiting) stacked on a lime one (giant wordmark, legal line).
+
+   On wide screens the lime panel waits under the dark one at the bottom of the screen, and the dark panel lifts
+   off it at the very end of the page. Only the lime panel does this, because it is short enough to always fit
+   on screen; the dark panel scrolls normally, so every part of it can be read on any screen height.
+   Motion is tied to the scroll and uses transforms and opacity only. The little loops (typing dots, the map pin)
+   run only for visitors who have not asked for less motion.
+   ========================================================================================================== */
+
+/* On phones with a home bar the bottom gap grows to clear it; with the shop bottom bar, globals.css adds its height. */
+.site-footer { position: relative; z-index: 0; display: grid; gap: 8px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+
+
+/* 1. THE DARK PANEL ------------------------------------------------------------------------------------------ */
+.footer-body { position: relative; z-index: 1; isolation: isolate; overflow: clip; color: var(--on-dark); background: var(--ink); border-radius: var(--radius-panel); }
+/* A lime glow in the top corner and faint upright lines, like the glass panels on the home page. */
+.footer-body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42rem 26rem at 92% -6%, #e8f78b24, #e8f78b00 70%), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 72px); mask-image: linear-gradient(#000 0 40%, #0000 85%); }
+
+
+/* 2. HELP: the big question, the buttons and a small chat. ---------------------------------------------------- */
+.footer-help { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: var(--space-group); padding: 56px 56px 52px; border-bottom: 1px solid var(--line-dark); }
+.footer-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; font-size: 13px; font-weight: 600; background: var(--ink-raised); border-radius: var(--radius-pill); }
+.footer-chip i { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.footer-help h2 { margin-top: 20px; font-size: clamp(40px, 5.6vw, 78px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+.footer-help h2 > span { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
+.footer-help h2 > span > span { display: inline-block; }
+.footer-help h2 em { position: relative; z-index: 0; display: inline-block; padding-inline: .14em; font-style: normal; color: var(--ink); }
+.footer-help h2 em::before { content: ""; position: absolute; inset: .1em 0 .04em; z-index: -1; background: var(--accent); border-radius: var(--radius-pill); }
+.footer-help-copy > p { max-width: 28rem; margin-top: 18px; font-size: 17px; line-height: 1.5; color: var(--muted-on-dark); }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.footer-actions i { font-style: normal; }
+.footer-actions .button-outline { color: var(--on-dark); border-color: #f6f7f366; }
+
+.footer-chat { display: grid; grid-template-areas: "head" "them" "us"; gap: 10px; justify-self: end; width: min(100%, 360px); padding: 16px 16px 18px; background: #1c1d21; border: 1px solid var(--line-dark); border-radius: 24px; box-shadow: 0 40px 70px -40px #000; rotate: 2.5deg; }
+.chat-head { grid-area: head; display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line-dark); }
+.chat-avatar { display: grid; flex: none; place-items: center; width: 36px; height: 36px; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--ink); background: var(--accent); border-radius: 50%; }
+.chat-head b { display: block; font-size: 14px; }
+.chat-head small { display: block; font-size: 12px; color: var(--muted-on-dark); }
+.chat-msg { max-width: 84%; padding: 10px 14px; font-size: 14px; line-height: 1.4; border-radius: 18px; }
+.chat-msg.is-them { grid-area: them; justify-self: start; background: var(--ink-raised); border-bottom-left-radius: 6px; transform-origin: 0 100%; }
+.chat-msg.is-us { grid-area: us; justify-self: end; color: var(--ink); background: var(--accent); border-bottom-right-radius: 6px; transform-origin: 100% 100%; }
+.chat-msg small { margin-left: 8px; font-size: 11px; letter-spacing: -.12em; opacity: .55; }
+/* The typing dots sit in the same place as the reply, and only show in browsers that play the chat. */
+.chat-typing { grid-area: us; display: none; align-self: end; justify-self: end; gap: 4px; padding: 13px 14px; background: var(--accent); border-radius: 18px 18px 6px 18px; transform-origin: 100% 100%; }
+.chat-typing i { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; opacity: .45; }
+
+
+/* 3. LOGO, LINKS AND THE STORE ------------------------------------------------------------------------------- */
+.footer-main { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.4fr); gap: var(--space-group); padding: 48px 56px 56px; }
+.footer-logo { justify-self: start; }
+.footer-logo .wordmark { font-size: 30px; }
+.footer-tagline { max-width: 15rem; margin-top: 14px; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.footer-promises { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; list-style: none; }
+.footer-promises li { padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--muted-on-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-pill); }
+
+.footer-col h3 { margin-bottom: 12px; font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.footer-col ul { display: grid; justify-items: start; gap: 2px; list-style: none; }
+/* A lime line draws under a link on hover. */
+.footer-col a { display: inline-block; padding-block: 5px; font-size: 15px; color: var(--muted-on-dark); background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 2px) / 0 1.5px no-repeat; transition: color var(--motion), background-size 320ms cubic-bezier(.2, .8, .2, 1); }
+.footer-col a:hover { color: var(--on-dark); background-size: 100% 1.5px; }
+
+.footer-visit { display: grid; align-content: start; gap: 16px; padding: 12px 12px 20px; background: var(--ink-raised); border-radius: var(--radius-card); }
+.footer-visit-text { display: grid; justify-items: start; gap: 6px; padding-inline: 8px; }
+.footer-visit h3 { font-size: 19px; }
+.footer-visit p { font-size: 14px; line-height: 1.5; color: var(--muted-on-dark); }
+.footer-hours b { display: block; font-weight: 600; color: var(--on-dark); }
+.footer-directions { display: inline-flex; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 320ms cubic-bezier(.2, .8, .2, 1); }
+.footer-directions:hover { background-size: 100% 1.5px; }
+.footer-directions i { font-style: normal; transition: translate var(--motion); }
+.footer-directions:hover i { translate: 2px -2px; }
+/* A drawn street map, not a real one: blocks, two roads, a park and the pin. */
+.footer-map { position: relative; height: 118px; overflow: clip; border-radius: 14px; background:
+  radial-gradient(circle 30px at 84% 26%, #3b4a2a 97%, transparent 100%),
+  linear-gradient(112deg, transparent 47%, #46474d 47% 53%, transparent 53%),
+  linear-gradient(0deg, transparent 60%, #3f4046 60% 66%, transparent 66%),
+  linear-gradient(90deg, transparent 28%, #3a3b41 28% 31%, transparent 31%),
+  repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 20px),
+  repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 20px),
+  #202125; }
+.map-pin { position: absolute; top: 34%; left: 58%; width: 26px; height: 26px; background: var(--accent); border: 2px solid var(--ink); border-radius: 50% 50% 50% 0; rotate: -45deg; translate: -50% -50%; box-shadow: -4px 4px 10px #00000066; }
+.map-pin i { position: absolute; inset: 7px; background: var(--ink); border-radius: 50%; }
+/* The ring the pin sends out. It sits under the pin, on the ground. */
+.map-pin::before { content: ""; position: absolute; top: 100%; left: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; }
+
+
+/* 4. THE LIME PANEL: the giant wordmark, the legal line and back to top. ------------------------------------ */
+.footer-base { position: relative; z-index: 0; container-type: inline-size; overflow: clip; color: var(--ink); background: var(--accent); border-radius: var(--radius-panel); }
+@media (min-width: 700px) and (min-height: 560px) {
+  .footer-base { position: sticky; bottom: 12px; }
+}
+/* The font size is the panel width shared out over the word (about 4.7 letter widths), so it always fills the panel. */
+.footer-giant { display: flex; align-items: flex-start; justify-content: space-between; overflow: clip; padding: 22px 32px 0; font-family: var(--font-display); font-size: clamp(54px, 15.4vw, 232px); --f: calc((100cqi - 64px) / 4.9); --from: 16px; font-size: var(--f); font-weight: 800; line-height: .76; letter-spacing: -.05em; user-select: none; }
+/* Where the lime panel waits at the bottom of the screen it is uncovered from the bottom up, so the letters wait
+   until the legal line below them has shown. */
+@media (min-width: 700px) and (min-height: 560px) {
+  .footer-giant { --from: 100px; }
+}
+.footer-giant span { display: inline-block; }
+.giant-x { margin-left: .04em; }
+.giant-x b { display: inline-block; padding: .06em .15em .02em; line-height: .76; color: var(--accent); background: var(--ink); border-radius: .14em; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-inline: 32px; padding-block: 16px 18px; font-size: 12px; line-height: 1.5; border-top: 1.5px solid var(--ink); }
+.footer-legal p { flex: 1 1 26rem; max-width: 46rem; color: #141518b8; }
+.footer-legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.footer-legal-links a { font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 320ms cubic-bezier(.2, .8, .2, 1); }
+.footer-legal-links a:hover { background-size: 100% 1.5px; }
+.footer-age { padding: 4px 12px; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); }
+.footer-up { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 2px 16px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); transition: color var(--motion), background var(--motion); }
+.footer-up i { font-style: normal; transition: translate var(--motion); }
+.footer-up:hover { color: var(--ink); background: var(--white); }
+.footer-up:hover i { translate: 0 -3px; }
+.site-footer .footer-base :focus-visible { outline-color: var(--ink); }
+
+
+/* 5. MOTION ---------------------------------------------------------------------------------------------------
+   The dark panel's parts move as they scroll in. The lime panel's letters follow the dark panel's bottom edge
+   (--lid): they start rising the moment it passes the bottom of the screen. */
+@supports (animation-timeline: view()) {
+  .site-footer { timeline-scope: --lid; }
+  .footer-body { view-timeline: --lid; }
+
+  .footer-help { view-timeline: --ask; }
+  .footer-chip { animation: foot-pop linear both; animation-timeline: --ask; animation-range: cover 4% cover 16%; }
+  .footer-help h2 > span > span { animation: foot-line linear both; animation-timeline: --ask; animation-range: cover 6% cover 22%; }
+  .footer-help h2 > span + span > span { animation-range: cover 10% cover 26%; }
+  .footer-help h2 em::before { transform-origin: 0 50%; animation: foot-swipe linear both; animation-timeline: --ask; animation-range: cover 20% cover 32%; }
+  .footer-help-copy > :is(p, .footer-actions) { animation: foot-up linear both; animation-timeline: --ask; animation-range: cover 14% cover 28%; }
+  .footer-help-copy > .footer-actions { animation-range: cover 18% cover 32%; }
+  /* The chat: the card swings up, the question pops in, the shop types for a moment, then the reply pops in. */
+  .footer-chat { animation: chat-in linear both; animation-timeline: --ask; animation-range: cover 6% cover 26%; }
+  .chat-msg.is-them { animation: bubble linear both; animation-timeline: --ask; animation-range: cover 18% cover 25%; }
+  .chat-typing { display: flex; animation: typing-show linear both; animation-timeline: --ask; animation-range: cover 24% cover 40%; }
+  .chat-msg.is-us { animation: bubble linear both; animation-timeline: --ask; animation-range: cover 37% cover 44%; }
+
+  /* --c staggers the columns, from the markup: 1 to 3 for the link groups, 4 for the store card. */
+  .footer-brand, .footer-col, .footer-visit { animation: foot-up linear both; animation-timeline: view(); animation-range: entry calc(var(--c, 0) * 8%) entry calc(70% + var(--c, 0) * 8%); }
+  .footer-visit { --c: 4; }
+  .footer-visit { view-timeline: --visit; }
+  .map-pin { animation: footer-pin-drop linear both; animation-timeline: --visit; animation-range: cover 14% cover 30%; }
+
+  /* The giant letters rise out of the lime one after another, and the X turns as it lands. They start once the
+     dark panel has lifted past them (--from) and take a share of the letter size (--f), so the last one has landed
+     before the page runs out, at every width. */
+  .footer-giant span { animation: giant-rise linear both; animation-timeline: --lid; animation-range: entry-crossing calc(100% + var(--from) + var(--i) * var(--f) * .04) entry-crossing calc(100% + var(--from) + var(--i) * var(--f) * .04 + var(--f) * .42); }
+  .footer-giant .giant-x { animation-name: giant-x; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-chip i { animation: chip-ping 2.4s ease-out infinite; }
+  .chat-typing i { animation: dot-bounce 1.1s ease-in-out infinite; }
+  .chat-typing i:nth-child(2) { animation-delay: 150ms; }
+  .chat-typing i:nth-child(3) { animation-delay: 300ms; }
+  .map-pin::before { animation: pin-ring 2.6s ease-out infinite; }
+}
+@keyframes foot-pop { 0% { opacity: 0; scale: .4; } 70% { opacity: 1; scale: 1.08; } 100% { scale: 1; } }
+@keyframes foot-line { from { translate: 0 110%; rotate: 5deg; } }
+@keyframes foot-swipe { from { scale: 0 1; } }
+@keyframes foot-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes chat-in { from { opacity: 0; translate: 0 70px; rotate: 10deg; } }
+@keyframes bubble { 0% { opacity: 0; scale: .2; } 65% { opacity: 1; scale: 1.06; } 100% { scale: 1; } }
+@keyframes typing-show { 0% { opacity: 0; scale: .3; } 20%, 72% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .5; } }
+@keyframes footer-pin-drop { 0% { opacity: 0; translate: -50% -260%; } 55% { opacity: 1; translate: -50% -38%; } 75% { translate: -50% -62%; } 100% { translate: -50% -50%; } }
+@keyframes giant-rise { from { translate: 0 105%; } }
+@keyframes giant-x { from { translate: 0 105%; rotate: -24deg; } }
+@keyframes chip-ping { 0% { box-shadow: 0 0 0 0 #e8f78bb3; } 70%, 100% { box-shadow: 0 0 0 9px #e8f78b00; } }
+@keyframes dot-bounce { 0%, 60%, 100% { translate: 0 0; opacity: .45; } 30% { translate: 0 -4px; opacity: 1; } }
+@keyframes pin-ring { 0% { opacity: .9; scale: .3; } 100% { opacity: 0; scale: 2.6; } }
+
+
+/* 6. NARROWER SCREENS ---------------------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 40px 40px 44px; }
+  .footer-brand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .footer-tagline, .footer-promises { margin-top: 0; }
+  .footer-tagline { max-width: none; }
+  .footer-promises { margin-left: auto; }
+  .footer-visit { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+  .footer-map { height: 100%; min-height: 140px; }
+  .footer-brand, .footer-col, .footer-visit { --c: 0; }
+}
+@media (max-width: 900px) {
+  .footer-help { grid-template-columns: minmax(0, 1fr); padding: 44px 40px 40px; }
+  .footer-chat { justify-self: start; rotate: -1.5deg; }
+}
+@media (max-width: 600px) {
+  .footer-body, .footer-base { border-radius: 24px; }
+  .footer-help { padding: 32px 22px 30px; }
+  .footer-help h2 { font-size: 42px; }
+  .footer-help-copy > p { font-size: 16px; }
+  .footer-actions { display: grid; }
+  .footer-chat { display: none; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding: 30px 22px 24px; }
+  .footer-promises { margin-left: 0; }
+  .footer-col a { font-size: 15px; }
+  .footer-visit { grid-template-columns: minmax(0, 1fr); }
+  .footer-map { height: 110px; min-height: 0; }
+  /* The display face draws slightly wider letters at small sizes, so the word gets a little more room here. */
+  .footer-giant { --f: calc((100cqi - 36px) / 5.15); padding: 18px 18px 0; }
+  .footer-legal { margin-inline: 18px; }
+  .footer-up { margin-left: auto; }
+}

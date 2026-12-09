@@ -1,0 +1,163 @@
+/* ==========================================================================================================
+   PAYMENT PAGE: the dark opening panel (components/info-hero.css), then three numbered parts.
+   01 Ways to pay: two black glass cards (the home page's payment glass) that turn over to show the steps.
+   02 What delivery costs: the one lime panel. 03 Good to know: plain rows with fine lines.
+   Part 01 sits near the top, so it plays once on load; the rest follows the scroll and only moves or clips.
+   ========================================================================================================== */
+
+/* overflow-x: clip keeps a card's edge from pushing the page sideways while it turns (clip does not break sticky). */
+.payment { overflow-x: clip; }
+
+/* The round "See both ways" link under the opening text. */
+.payment-next { display: inline-flex; flex: none; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.payment-next i { display: grid; place-items: center; width: 52px; height: 52px; font-style: normal; font-size: 18px; color: var(--ink); background: var(--accent); border-radius: 50%; transition: translate var(--motion), background var(--motion); }
+.payment-next:hover i { translate: 0 4px; background: var(--accent-hover); }
+
+
+/* PARTS ------------------------------------------------------------------------------------------------------ */
+.payment-part { padding-top: 120px; }
+.payment-ways { padding-top: 96px; scroll-margin-top: 24px; }
+.payment-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.payment-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+
+
+/* 01 WAYS TO PAY ------------------------------------------------------------------------------------------- */
+.payment-ways-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 40px; }
+.payment-ways-head > p { max-width: 22rem; font-size: 16px; line-height: 1.5; color: var(--muted); }
+
+.payment-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-inner); margin: 0; padding: 0; list-style: none; }
+.payment-card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%; perspective: 2000px; }
+.payment-card-tilt { height: 100%; transform-style: preserve-3d; transition: transform 500ms cubic-bezier(.2, .8, .2, 1); }
+/* Both sides sit in the same grid cell, so the card is as tall as its taller side and never jumps when it turns. */
+.payment-card-turn { display: grid; height: 100%; transform-style: preserve-3d; transition: transform 900ms cubic-bezier(.65, 0, .25, 1); }
+.payment-card.is-flipped .payment-card-turn { transform: rotateY(180deg); }
+
+.payment-face { position: relative; z-index: 0; isolation: isolate; grid-area: 1 / 1; display: flex; flex-direction: column; gap: 28px; min-width: 0; min-height: 380px; padding: 32px; overflow: clip; color: var(--on-dark); background: var(--ink); border-radius: var(--radius-panel); box-shadow: inset 0 0 0 1px #ffffff1c, inset 0 1px 0 #ffffff2e; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.payment-back { transform: rotateY(180deg); }
+.payment-face :focus-visible { outline-color: var(--accent); }
+/* A soft light that follows the mouse (only shown with a fine pointer, below). */
+.payment-face::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(26rem circle at var(--mx) var(--my), #ffffff1f, #fff0 62%); opacity: 0; transition: opacity 400ms ease; }
+
+.payment-face-top { display: flex; align-items: center; justify-content: space-between; }
+.payment-card-num { padding: 6px 12px; font-size: 13px; font-weight: 700; background: #ffffff14; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px #ffffff1c; }
+.payment-card-icon { display: grid; place-items: center; width: 56px; height: 56px; color: var(--ink); background: var(--accent); border-radius: 50%; }
+.payment-card-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.payment-face-body { display: grid; gap: 10px; margin-top: auto; }
+.payment-face h3 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.payment-face-body strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); }
+.payment-face-body p { max-width: 26rem; font-size: 16px; line-height: 1.5; color: #ffffffc4; }
+.payment-face-body small { max-width: 26rem; font-size: 14px; line-height: 1.45; color: var(--muted-on-dark); }
+
+/* The button that turns the card over. */
+.payment-turn { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 48px; padding: 6px 6px 6px 20px; font-size: 15px; font-weight: 600; color: var(--on-dark); background: #ffffff14; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px #ffffff2a; transition: background var(--motion); }
+.payment-turn i { display: grid; place-items: center; width: 36px; height: 36px; font-style: normal; color: var(--ink); background: var(--accent); border-radius: 50%; transition: translate var(--motion), rotate 500ms cubic-bezier(.2, .8, .2, 1); }
+.payment-turn.is-back { padding: 6px 20px 6px 6px; }
+.payment-turn:hover { background: #ffffff24; }
+.payment-turn:hover i { translate: 3px 0; }
+.payment-turn.is-back:hover i { translate: -3px 0; }
+
+/* The back: the steps as rows with fine lines. */
+.payment-back-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.payment-steps { display: grid; margin: 0 0 auto; padding: 0; list-style: none; border-top: 1px solid #ffffff24; }
+.payment-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 16px; padding-block: 16px; border-bottom: 1px solid #ffffff24; }
+.payment-steps span { display: grid; place-items: center; width: 32px; height: 32px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--accent); border-radius: 50%; }
+.payment-steps p { padding-top: 5px; font-size: 16px; line-height: 1.5; }
+/* The steps rise one by one each time the back comes round. */
+.payment-card.is-flipped .payment-steps li { animation: payment-step 600ms cubic-bezier(.2, .8, .2, 1) calc(380ms + var(--s, 0) * 90ms) both; }
+.payment-steps li:nth-child(2) { --s: 1; }
+.payment-steps li:nth-child(3) { --s: 2; }
+.payment-steps li:nth-child(4) { --s: 3; }
+
+@media (hover: hover) and (pointer: fine) {
+  .payment-card-tilt { transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+  .payment-card:hover .payment-face::after { opacity: 1; }
+}
+
+
+/* 02 WHAT DELIVERY COSTS --------------------------------------------------------------------------------------- */
+.payment-costs { padding: 64px; color: var(--ink); background: var(--accent); border-radius: var(--radius-panel); }
+.payment-costs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; }
+.payment-costs-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; font-size: 15px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: var(--radius-pill); transition: color var(--motion), background var(--motion); }
+.payment-costs-link i { font-style: normal; transition: translate var(--motion); }
+.payment-costs-link:hover { color: var(--on-dark); background: var(--ink); }
+.payment-costs-link:hover i { translate: 3px 0; }
+.payment-costs dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin: 72px 0 0; }
+.payment-costs dl > div { display: grid; align-content: start; gap: 14px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
+.payment-costs dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.payment-costs dd { display: grid; gap: 10px; }
+.payment-costs b { font-family: var(--font-display); font-size: clamp(40px, 4.6vw, 64px); font-weight: 800; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
+.payment-costs dd span { max-width: 20rem; font-size: 16px; line-height: 1.55; color: #141518b3; }
+
+
+/* 03 GOOD TO KNOW ------------------------------------------------------------------------------------------ */
+.payment-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 48px; }
+.payment-split .payment-head { position: sticky; top: 120px; }
+.payment-rows { margin: 0; padding: 0; list-style: none; }
+.payment-rows > li { position: relative; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: baseline; gap: 32px; padding-block: 36px; }
+.payment-rows > li::before, .payment-rows > li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
+.payment-rows > li:last-child::after { inset: auto 0 0; }
+.payment-rows h3 { font-size: 26px; line-height: 1.15; letter-spacing: -.025em; }
+.payment-rows p { max-width: 32rem; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.payment-rows a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* MOTION ------------------------------------------------------------------------------------------------------- */
+/* Part 01 is near the top: its heading and cards come in once when the page opens, then a light sweeps each card. */
+.payment-ways-head > * { animation: payment-up 800ms cubic-bezier(.2, .8, .2, 1) 600ms both; }
+.payment-ways-head > p { animation-delay: 700ms; }
+.payment-card { animation: payment-rise 1000ms cubic-bezier(.2, .8, .2, 1) calc(700ms + var(--k) * 120ms) both; }
+.payment-front::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; z-index: 0; width: 36%; pointer-events: none; background: linear-gradient(100deg, #fff0 18%, #ffffff14 40%, #ffffff30 50%, #ffffff10 60%, #fff0 82%); rotate: 12deg; translate: -150% 0; animation: payment-sheen 1600ms cubic-bezier(.4, 0, .2, 1) calc(1300ms + var(--k) * 160ms) both; }
+
+@supports (animation-timeline: view()) {
+  .payment .payment-costs-top, .payment .payment-split .payment-head { animation: payment-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  /* The lime panel opens out, then each cost rises a little after the one before. */
+  .payment .payment-costs { animation: payment-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .payment .payment-costs dl > div { animation: payment-up linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--k) * 10%) entry calc(70% + var(--k) * 10%); }
+  /* Lines draw from the left, rows rise after them. */
+  .payment .payment-rows > li::before, .payment .payment-rows > li:last-child::after { animation: payment-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+  .payment .payment-rows > li > * { animation: payment-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+  .payment .payment-rows > li > p { animation-range: entry 30% entry 100%; }
+}
+@keyframes payment-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes payment-rise { from { opacity: 0; translate: 0 56px; } }
+@keyframes payment-step { from { opacity: 0; translate: 0 16px; } }
+@keyframes payment-sheen { from { translate: -150% 0; } to { translate: 340% 0; } }
+@keyframes payment-draw { from { scale: 0 1; } }
+@keyframes payment-open { from { clip-path: inset(0 5% round var(--radius-panel)); translate: 0 60px; } }
+
+
+/* SMALLER SCREENS ------------------------------------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .payment-split { gap: 32px; }
+  .payment-costs { padding: 48px; }
+  .payment-rows > li { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .payment-part { padding-top: 88px; }
+  .payment-ways { padding-top: 72px; }
+  .payment-cards { grid-template-columns: minmax(0, 1fr); }
+  .payment-face { min-height: 340px; }
+  .payment-costs dl { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
+  .payment-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .payment-split .payment-head { position: static; }
+}
+@media (max-width: 600px) {
+  .payment-part, .payment-ways { padding-top: 64px; }
+  .payment-head h2 { margin-top: 14px; font-size: 34px; }
+  .payment-ways-head { margin-bottom: 28px; }
+  .payment-face { gap: 24px; min-height: 0; padding: 24px 20px 20px; border-radius: 24px; }
+  .payment-face h3 { font-size: 32px; }
+  .payment-card-icon { width: 48px; height: 48px; }
+  .payment-card-icon svg { width: 24px; height: 24px; }
+  .payment-steps li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 14px; }
+  .payment-steps p { font-size: 15px; }
+  .payment-costs { padding: 32px 20px; border-radius: 24px; }
+  .payment-costs dl { margin-top: 32px; }
+  .payment-costs b { font-size: 44px; }
+  /* Clipping a big panel repaints on every scroll step, so phones skip it and keep the cheap rise of each cost. */
+  .payment .payment-costs { animation: none; }
+  .payment-rows > li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 26px; }
+  .payment-rows h3 { font-size: 22px; }
+  .payment-rows p { font-size: 16px; }
+}

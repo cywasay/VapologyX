@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { useAgeVerified } from "@/components/age-gate";
 import { BottleArt, CoilArt, DeviceArt, DisposableArt } from "@/components/art";
 import { usePhoneLayout } from "@/lib/phone-layout";
@@ -25,7 +25,39 @@ export function HeroStage({ counts }: { counts: ShelfCounts }) {
   const phone = usePhoneLayout();
   const [move, setMove] = useState<Move>({ active: 0, previous: null, forward: true });
   const [held, setHeld] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
   const running = !phone && verified && !held;
+
+  // The stage leans toward the pointer anywhere over the hero, as if it were a real object on the glass. Only for a
+  // mouse or trackpad; the lean itself is CSS (home-motion.css), this just passes where the pointer is, once a frame.
+  useEffect(() => {
+    const target = frame.current;
+    const panel = target?.closest<HTMLElement>(".home-hero-panel");
+    if (!target || !panel || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let x = 0;
+    let y = 0;
+    let queued = 0;
+    const apply = () => {
+      queued = 0;
+      target.style.setProperty("--tx", x.toFixed(3));
+      target.style.setProperty("--ty", y.toFixed(3));
+    };
+    const queue = () => { if (!queued) queued = requestAnimationFrame(apply); };
+    const move = (event: PointerEvent) => {
+      const box = panel.getBoundingClientRect();
+      x = Math.max(-1, Math.min(1, ((event.clientX - box.left) / box.width - .5) * 2));
+      y = Math.max(-1, Math.min(1, ((event.clientY - box.top) / box.height - .5) * 2));
+      queue();
+    };
+    const leave = () => { x = 0; y = 0; queue(); };
+    panel.addEventListener("pointermove", move, { passive: true });
+    panel.addEventListener("pointerleave", leave);
+    return () => {
+      panel.removeEventListener("pointermove", move);
+      panel.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(queued);
+    };
+  }, []);
   const active = phone ? 0 : move.active;
   const stage = STAGES[active];
 
@@ -40,11 +72,11 @@ export function HeroStage({ counts }: { counts: ShelfCounts }) {
   const release = (event: FocusEvent<HTMLDivElement>) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false); };
 
   return <div className={`stage ${move.forward ? "is-moving-forward" : "is-moving-back"}`} data-shape={active} style={{ "--active": active } as CSSProperties} onFocus={hold} onBlur={release}>
-    <div className="stage-frame" aria-hidden="true">
+    <div ref={frame} className="stage-frame" aria-hidden="true">
       <span className="stage-ring" />
       <span className="stage-shape" />
       {STAGES.map((item, index) => <div key={item.category} className={`stage-art ${index === active ? "is-active" : index === move.previous ? "is-leaving" : ""}`}>{item.art}</div>)}
-      <span className="stage-index">0{move.active + 1}<i>/0{STAGES.length}</i></span>
+      <span className="stage-vapor">{[0, 1, 2, 3].map(puff => <i key={puff} style={{ "--v": puff } as CSSProperties} />)}</span>
     </div>
     <div className="stage-switch" role="group" aria-label="Choose a shelf to preview">
       <span className="stage-highlight" />

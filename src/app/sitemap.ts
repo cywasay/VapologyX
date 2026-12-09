@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSitemapProducts } from "@/lib/product-data";
 import { siteUrl } from "@/lib/site-url";
 
-const PAGES = ["", "/devices", "/disposables", "/bottles", "/coils", "/about", "/contact", "/shipping", "/faq", "/privacy", "/terms"];
+const PAGES = ["", "/devices", "/disposables", "/bottles", "/coils", "/about", "/contact", "/shipping", "/payment", "/returns", "/loyalty", "/brands", "/deals", "/guides", "/faq", "/privacy", "/terms"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();

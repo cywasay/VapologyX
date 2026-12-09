@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { useDelivery } from "@/components/store/delivery-context";
 import { money } from "@/lib/products";
 
@@ -15,7 +16,7 @@ export function HomePerks() {
   ];
   return <section className="shell home-perks" aria-label="Why order from us">
     <ul>
-      {perks.map(perk => <li key={perk.title}>
+      {perks.map((perk, index) => <li key={perk.title} style={{ "--k": index } as CSSProperties}>
         <Link href={perk.href} prefetch={false}>
           <i aria-hidden="true" />
           <span><b>{perk.title}</b><small>{perk.text}</small></span>

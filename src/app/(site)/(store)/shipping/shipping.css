@@ -1,0 +1,152 @@
+/* ==========================================================================================================
+   SHIPPING PAGE: the dark opening panel (components/info-hero.css) with a drawn route from the store to your
+   door and the delivery fee, then two numbered parts: 01 After you order on the one lime panel, and
+   02 The details as rows with fine lines between them. The opening plays once on load; the rest follows the scroll.
+   ========================================================================================================== */
+
+/* The round "How it works" link under the opening text. */
+.ship-next { display: inline-flex; flex: none; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.ship-next i { display: grid; place-items: center; width: 52px; height: 52px; font-style: normal; font-size: 18px; color: var(--ink); background: var(--accent); border-radius: 50%; transition: translate var(--motion), background var(--motion); }
+.ship-next:hover i { translate: 0 4px; background: var(--accent-hover); }
+
+
+/* 1. THE ROUTE AND THE FEE: right column of the dark panel ---------------------------------------------------- */
+.ship-route { display: grid; gap: 28px; }
+.ship-map { position: relative; height: 150px; }
+.ship-map svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ship-map path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ship-map-base { stroke: #f6f7f333; stroke-width: 1.5; stroke-dasharray: .008 .016; }
+.ship-map-line { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
+/* The two ends of the route: the store (a ring) and your door (a lime dot with a soft halo). */
+.ship-pin { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; }
+.ship-pin.is-from { left: 5.5%; top: 78.67%; background: var(--ink); border: 3px solid var(--accent); }
+.ship-pin.is-to { left: 94.5%; top: 22.67%; background: var(--accent); box-shadow: 0 0 0 8px #e8f78b2e; }
+
+.ship-ends { display: flex; justify-content: space-between; gap: 24px; margin-top: -8px; }
+.ship-ends p { display: grid; gap: 4px; min-width: 0; }
+.ship-ends p:last-child { text-align: right; }
+.ship-ends small, .ship-fees dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
+.ship-ends b { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+
+.ship-fees { margin: 0; border-top: 1px solid var(--line-dark); }
+.ship-fees > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line-dark); }
+.ship-fees dd { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+.ship-fees .is-free dd { padding: 4px 14px; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink); background: var(--accent); border-radius: var(--radius-pill); }
+
+/* Opening motion, once on load: the route draws from the store, your door lights up, then the fee rows rise. */
+.ship-map-base { animation: ship-fade 600ms ease 300ms both; }
+.ship-map-line { animation: ship-draw 1400ms cubic-bezier(.6, 0, .2, 1) 500ms both; }
+.ship-pin.is-from { animation: ship-pop 500ms cubic-bezier(.3, 1.5, .4, 1) 400ms both; }
+.ship-pin.is-to { animation: ship-pop 500ms cubic-bezier(.3, 1.5, .4, 1) 1750ms both; }
+.ship-ends p, .ship-fees > div { animation: ship-rise 800ms cubic-bezier(.2, .8, .2, 1) 700ms both; }
+.ship-ends p:last-child { animation-delay: 1700ms; }
+.ship-fees > div:nth-child(1) { animation-delay: 900ms; }
+.ship-fees > div:nth-child(2) { animation-delay: 1000ms; }
+/* A slow breathing halo on your door, only when the device is fine with motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ship-pin.is-to::after { content: ""; position: absolute; inset: -8px; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; animation: ship-halo 2600ms ease-out 2400ms infinite; }
+}
+@keyframes ship-draw { from { stroke-dashoffset: 1; } }
+@keyframes ship-pop { from { scale: 0; } }
+@keyframes ship-fade { from { opacity: 0; } }
+@keyframes ship-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes ship-halo { 0% { opacity: .8; scale: .6; } 100% { opacity: 0; scale: 1.8; } }
+
+
+/* PARTS ------------------------------------------------------------------------------------------------------ */
+.ship-part { padding-top: 120px; }
+.ship-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.ship-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+
+
+/* 2. 01 AFTER YOU ORDER: the lime panel ------------------------------------------------------------------------ */
+.ship-steps { padding: 64px; color: var(--ink); background: var(--accent); border-radius: var(--radius-panel); }
+.ship-steps ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 72px 0 0; padding: 0; list-style: none; }
+/* The line that joins the four numbers, from the first to the last. */
+.ship-steps ol::before { content: ""; position: absolute; top: 27px; left: 28px; right: calc((100% - 96px) / 4 - 28px); height: 1.5px; background: var(--ink); transform-origin: 0 50%; }
+.ship-steps li { position: relative; display: grid; align-content: start; gap: 12px; }
+.ship-step-mark { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 14px; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: 50%; box-shadow: 0 0 0 8px var(--accent); }
+.ship-steps h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.03em; }
+.ship-steps li p { max-width: 18rem; font-size: 16px; line-height: 1.55; color: #141518b3; }
+
+.ship-steps-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 64px; padding-top: 28px; border-top: 1.5px solid #14151833; }
+.ship-steps-foot p { max-width: 30rem; font-size: 16px; line-height: 1.5; }
+.ship-track i { font-style: normal; transition: translate var(--motion); }
+.ship-track:hover i { translate: 3px 0; }
+.ship-track:focus-visible { outline-offset: 3px; }
+
+
+/* 3. 02 THE DETAILS: rows with fine lines --------------------------------------------------------------------- */
+.ship-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 48px; }
+.ship-split .ship-head { position: sticky; top: 120px; }
+.ship-ask { max-width: 20rem; margin-top: 20px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.ship-ask a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.ship-ask a:hover { text-decoration-color: transparent; }
+
+.ship-rows { margin: 0; padding: 0; list-style: none; }
+.ship-rows > li { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 13rem) minmax(0, 1fr); align-items: baseline; gap: 12px 28px; padding-block: 32px; }
+.ship-rows > li::before, .ship-rows > li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
+.ship-rows > li:last-child::after { inset: auto 0 0; }
+.ship-row-num { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--muted); }
+.ship-rows h3 { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
+.ship-rows p { max-width: 34rem; font-size: 17px; line-height: 1.6; color: var(--muted); }
+
+
+/* MOTION: tied to the scroll -------------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  .ship .ship-part .ship-head { animation: ship-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  /* The lime panel opens out, the joining line draws across, and each step rises a little after the one before. */
+  .ship .ship-steps { animation: ship-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .ship .ship-steps ol::before { animation: ship-line linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+  .ship .ship-steps li { animation: ship-up linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--k) * 12%) entry calc(70% + var(--k) * 12%); }
+  .ship .ship-step-mark { animation: ship-pop linear both; animation-timeline: view(); animation-range: entry calc(30% + var(--k) * 12%) entry calc(80% + var(--k) * 12%); }
+  /* Lines draw from the left, then the row's words rise. */
+  .ship .ship-rows > li::before, .ship .ship-rows > li:last-child::after { animation: ship-line linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+  .ship .ship-rows > li > * { animation: ship-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+  .ship .ship-rows > li > p { animation-range: entry 30% entry 100%; }
+}
+@keyframes ship-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes ship-line { from { scale: 0 1; } }
+@keyframes ship-open { from { clip-path: inset(0 5% round var(--radius-panel)); translate: 0 60px; } }
+
+
+/* SMALLER SCREENS ------------------------------------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .ship-steps { padding: 48px; }
+  .ship-split { gap: 32px; }
+  .ship-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  /* Two by two: the joining line would cross the gap, so each step gets its own short line instead. */
+  .ship-steps ol::before { display: none; }
+  .ship-steps li::before { content: ""; position: absolute; top: 27px; left: 72px; right: 0; height: 1.5px; background: #14151840; }
+  .ship-rows > li { grid-template-columns: 3rem minmax(0, 1fr); }
+  .ship-rows p { grid-column: 2; }
+}
+@media (max-width: 860px) {
+  .ship-part { padding-top: 88px; }
+  .ship-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ship-split .ship-head { position: static; }
+  .ship-steps ol { margin-top: 48px; }
+}
+@media (max-width: 600px) {
+  .ship-part { padding-top: 64px; }
+  .ship-head h2 { margin-top: 14px; font-size: 34px; }
+  .ship-map { height: 110px; }
+  .ship-ends b { font-size: 17px; }
+  .ship-fees dd { font-size: 24px; }
+  .ship-steps { padding: 32px 20px; border-radius: 24px; }
+  /* Clipping a big panel repaints on every scroll step, so phones skip it and keep the cheap rise of each step. */
+  .ship .ship-steps { animation: none; }
+  /* One column: the numbers sit on the left with a line running down between them. */
+  .ship-steps ol { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 32px; }
+  .ship-steps li { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 16px; }
+  .ship-steps li::before { top: 52px; bottom: -28px; left: 21px; right: auto; width: 1.5px; height: auto; background: var(--ink); }
+  .ship-steps li:last-child::before { display: none; }
+  .ship-step-mark { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; font-size: 17px; box-shadow: none; }
+  .ship-steps h3 { font-size: 22px; align-self: center; }
+  .ship-steps li p { grid-column: 2; font-size: 15px; }
+  .ship-steps-foot { margin-top: 36px; padding-top: 22px; }
+  .ship-track { width: 100%; }
+  .ship-rows > li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 24px; }
+  .ship-rows p { grid-column: auto; font-size: 16px; }
+  .ship-rows h3 { font-size: 21px; }
+}

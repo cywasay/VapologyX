@@ -1,0 +1,219 @@
+/* ==========================================================================================================
+   LOYALTY CLUB PAGE: the dark opening panel (components/info-hero.css) with a lime membership card beside it,
+   then three numbered parts and a closing panel.
+   01 How it works is three steps on one drawn line; 02 Work out your points is the one lime panel, with a
+   slider and a dark result box; 03 Good to know is plain rows with fine lines; then a white "See your points".
+   The opening plays once on load; everything lower follows the scroll and only moves, fades or clips.
+   ========================================================================================================== */
+
+/* The rolling digits reach sideways while they spin, so the page never scrolls sideways because of them. */
+.loy { overflow-x: clip; }
+
+.loy-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+/* THE ROLLING NUMBER (markup from _home/Roll.tsx; the same rules as the home page, under this page's name) --- */
+.loy .roll-digit { position: relative; display: inline-block; height: 1.05em; line-height: 1.05em; vertical-align: top; overflow-x: visible; overflow-y: clip; }
+.loy .roll-size { visibility: hidden; }
+.loy .roll-strip { position: absolute; top: 0; left: -1em; right: -1em; display: flex; flex-direction: column; align-items: center; translate: 0 calc((-10 - var(--n)) * 1.05em); }
+.loy .roll-strip > span { height: 1.05em; }
+@keyframes loy-roll { from { translate: 0 0; } }
+
+
+/* THE MEMBERSHIP CARD in the opening panel --------------------------------------------------------------- */
+.loy-card-wrap { position: relative; display: grid; justify-items: end; padding: 28px 8px 8px 28px; }
+.loy-card, .loy-card-ghost { grid-area: 1 / 1; width: min(100%, 430px); aspect-ratio: 1.586; border-radius: 24px; }
+/* A second, dark card peeking out behind, for depth. */
+.loy-card-ghost { background: var(--ink-raised); border: 1px solid var(--line-dark); rotate: -7deg; translate: -22px -10px; }
+.loy-card { position: relative; z-index: 1; display: grid; grid-template-rows: auto auto 1fr auto; padding: 26px 28px 22px; overflow: hidden; color: var(--ink); background: radial-gradient(22rem 14rem at 100% 0%, #ffffff8c, #fff0 70%), var(--accent); box-shadow: 0 30px 60px -24px #000c, inset 0 0 0 1px #ffffff59; }
+/* Faint upright lines, like the dark panels. */
+.loy-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, #1415180a 0 1px, transparent 1px 36px); mask-image: linear-gradient(100deg, #0000 30%, #000); }
+/* A band of light that crosses the card once it has landed. */
+.loy-card::after { content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 34%; background: linear-gradient(100deg, #fff0 18%, #ffffff80 50%, #fff0 82%); rotate: 14deg; translate: -160% 0; pointer-events: none; }
+.loy-card > * { position: relative; z-index: 1; }
+
+.loy-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.loy-card-brand { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
+.loy-card-brand i { display: inline-block; margin-left: 1px; padding-inline: .24em; font-style: normal; line-height: 1.15; color: var(--accent); background: var(--ink); border-radius: 7px; }
+.loy-card-top span { padding: 4px 10px; font-size: 12px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); white-space: nowrap; }
+
+/* The chip: a small gold-less plate with three contact lines. */
+.loy-card-chip { position: relative; display: grid; align-content: center; gap: 5px; width: 46px; height: 34px; margin-top: 22px; padding: 0 7px; background: linear-gradient(135deg, #14151829, #1415180d); border: 1px solid #14151840; border-radius: 8px; }
+.loy-card-chip i { height: 1px; background: #14151859; }
+.loy-card-chip::after { content: ""; position: absolute; inset: 6px auto 6px 50%; width: 1px; background: #14151859; }
+
+.loy-card-balance { display: grid; align-content: end; gap: 2px; }
+.loy-card-balance small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #141518a6; }
+.loy-card-balance b { font-family: var(--font-display); font-size: clamp(44px, 4.6vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; }
+.loy-card-balance > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 600; }
+.loy-card-balance em { padding: 2px 9px; font-size: 11px; font-style: normal; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); }
+.loy-card-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 12px; font-size: 13px; font-weight: 600; letter-spacing: .04em; border-top: 1px solid #14151833; }
+
+/* Opening motion: the card lands, its number rolls up, then light crosses it. */
+.loy-card-wrap { animation: loy-land 1100ms cubic-bezier(.2, .8, .2, 1) 300ms both; }
+.loy-card-ghost { animation: loy-fan 1100ms cubic-bezier(.2, .8, .2, 1) 500ms both; }
+.loy-card .roll-strip { animation: loy-roll 1500ms cubic-bezier(.25, .8, .2, 1) calc(750ms + var(--p) * 110ms) both; }
+.loy-card::after { animation: loy-sheen 1300ms cubic-bezier(.4, 0, .2, 1) 1700ms both; }
+@keyframes loy-land { from { opacity: 0; translate: 0 48px; rotate: 6deg; } }
+@keyframes loy-fan { from { rotate: 0deg; translate: 0 0; } }
+@keyframes loy-sheen { from { translate: -160% 0; } to { translate: 420% 0; } }
+/* Then it floats very gently. */
+@media (prefers-reduced-motion: no-preference) {
+  .loy-card { animation: loy-float 7s ease-in-out 2.6s infinite; }
+  @keyframes loy-float { 50% { translate: 0 -8px; rotate: -.6deg; } }
+}
+
+
+/* PARTS ------------------------------------------------------------------------------------------------------ */
+.loy-part { padding-top: 120px; }
+.loy-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.loy-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+
+
+/* 01 HOW IT WORKS: three steps on one line ----------------------------------------------------------------- */
+.loy-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 64px 0 0; padding: 0; list-style: none; }
+.loy-steps li { position: relative; display: grid; align-content: start; padding-top: 40px; }
+/* The line each step sits on, and its numbered dot. */
+.loy-steps li::before { content: ""; position: absolute; top: 15px; left: 0; right: -32px; height: 1.5px; background: var(--ink); transform-origin: 0 50%; }
+.loy-steps li:last-child::before { right: 0; }
+.loy-step-mark { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 32px; height: 32px; font-size: 12px; font-weight: 700; background: var(--accent); border: 1.5px solid var(--ink); border-radius: 50%; }
+.loy-steps h3 { margin-top: 18px; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.loy-step-fact { margin-top: 14px; font-family: var(--font-display); font-size: clamp(52px, 5.8vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
+.loy-step-note { margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.loy-step-text { max-width: 22rem; margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+
+
+/* 02 WORK OUT YOUR POINTS: the lime panel ------------------------------------------------------------------- */
+.loy-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 48px; padding: 64px; color: var(--ink); background: var(--accent); border-radius: var(--radius-panel); }
+.loy-calc :focus-visible { outline-color: var(--ink); }
+.loy-calc-copy { display: grid; align-content: start; }
+.loy-calc-lead { max-width: 26rem; margin-top: 18px; font-size: 17px; line-height: 1.55; color: #141518b3; }
+
+.loy-slider { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 56px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
+.loy-slider label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.loy-slider-value { margin-top: 6px; font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.loy-slider-ends { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; font-weight: 600; color: #141518a6; }
+
+/* The slider: a dark filled track up to the handle, a pale one after it. */
+.loy-slider input { --fill: 0%; width: 100%; height: 32px; margin-top: 18px; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.loy-slider input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--ink) var(--fill), #14151826 var(--fill)); border-radius: var(--radius-pill); }
+.loy-slider input::-moz-range-track { height: 6px; background: #14151826; border-radius: var(--radius-pill); }
+.loy-slider input::-moz-range-progress { height: 6px; background: var(--ink); border-radius: var(--radius-pill); }
+.loy-slider input::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; background: var(--ink); border: 5px solid var(--white); border-radius: 50%; box-shadow: 0 4px 12px #14151840; appearance: none; -webkit-appearance: none; transition: scale var(--motion); }
+.loy-slider input::-moz-range-thumb { width: 18px; height: 18px; background: var(--ink); border: 5px solid var(--white); border-radius: 50%; box-shadow: 0 4px 12px #14151840; transition: scale var(--motion); }
+.loy-slider input:active::-webkit-slider-thumb { scale: 1.15; }
+.loy-slider input:active::-moz-range-thumb { scale: 1.15; }
+.loy-slider input:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: var(--radius-pill); }
+
+/* The dark result box (lime text is fine here: it sits on black). */
+.loy-result { display: grid; align-content: start; padding: 36px 32px 28px; color: var(--on-dark); background: var(--ink); border-radius: var(--radius-card); }
+.loy-result-label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
+.loy-result-big { display: block; margin-top: 8px; font-family: var(--font-display); font-size: clamp(48px, 5.4vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; animation: loy-tick 320ms cubic-bezier(.2, .8, .2, 1); }
+.loy-meter { height: 6px; margin-top: 24px; overflow: hidden; background: var(--ink-raised); border-radius: var(--radius-pill); }
+.loy-meter i { display: block; width: var(--share); min-width: 6px; height: 100%; background: var(--accent); border-radius: inherit; transition: width 300ms cubic-bezier(.2, .8, .2, 1); }
+.loy-meter-note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted-on-dark); }
+.loy-result-rows { margin-top: 24px; }
+.loy-result-rows div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line-dark); }
+.loy-result-rows dt { font-size: 15px; line-height: 1.4; color: var(--muted-on-dark); }
+.loy-result-rows dd { flex: none; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; animation: loy-tick 320ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes loy-tick { from { opacity: .3; translate: 0 6px; } }
+
+
+/* 03 GOOD TO KNOW: rows with fine lines ------------------------------------------------------------------- */
+.loy-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 48px; }
+.loy-split .loy-head { position: sticky; top: 120px; }
+.loy-rows { margin: 0; padding: 0; list-style: none; }
+.loy-rows li { position: relative; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: baseline; gap: 32px; padding-block: 32px; }
+.loy-rows li::before, .loy-rows li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
+.loy-rows li:last-child::after { inset: auto 0 0; }
+.loy-rows h3 { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
+.loy-rows p { max-width: 34rem; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.loy-rows a, .loy-close p a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* CLOSING: the white panel ---------------------------------------------------------------------------------- */
+.loy-close { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; padding: 56px 64px; background: var(--white); border-radius: var(--radius-panel); }
+.loy-close h2 { font-size: clamp(32px, 3.6vw, 48px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.loy-close p { max-width: 34rem; margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.loy-close-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+/* MOTION: tied to the scroll -------------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  .loy .loy-head { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+  /* Each step's line draws from the left, its dot pops, then the step rises and its number rolls. */
+  .loy .loy-steps li { view-timeline: --loy-step; }
+  .loy .loy-steps li::before { animation: loy-draw linear both; animation-timeline: --loy-step; animation-range: entry calc(10% + var(--k) * 8%) entry calc(60% + var(--k) * 8%); }
+  .loy .loy-step-mark { animation: loy-pop linear both; animation-timeline: --loy-step; animation-range: entry calc(20% + var(--k) * 8%) entry calc(50% + var(--k) * 8%); }
+  .loy .loy-steps li > :not(.loy-step-mark) { animation: loy-up linear both; animation-timeline: --loy-step; animation-range: entry calc(25% + var(--k) * 8%) entry calc(85% + var(--k) * 8%); }
+  .loy .loy-steps .roll-strip { animation: loy-roll linear both; animation-timeline: --loy-step; animation-range: entry calc(30% + var(--p) * 6%) cover calc(45% + var(--p) * 4%); }
+
+  /* The lime panel opens out, the result box rises inside it. */
+  .loy .loy-calc { animation: loy-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .loy .loy-result { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; }
+
+  .loy .loy-rows li::before, .loy .loy-rows li:last-child::after { animation: loy-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+  .loy .loy-rows li > * { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+
+  .loy .loy-close { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes loy-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes loy-draw { from { scale: 0 1; } }
+@keyframes loy-pop { from { opacity: 0; scale: .3; } }
+@keyframes loy-open { from { clip-path: inset(0 5% round var(--radius-panel)); translate: 0 60px; } }
+
+
+/* SMALLER SCREENS ------------------------------------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .loy-calc { gap: 32px; padding: 48px; }
+  .loy-split { gap: 32px; }
+  .loy-rows li { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  .loy-close { padding: 48px; }
+}
+@media (max-width: 900px) {
+  .loy-card-wrap { justify-items: start; padding: 20px 0 0 22px; }
+  .loy-calc { grid-template-columns: minmax(0, 1fr); }
+  .loy-slider { margin-top: 40px; }
+}
+@media (max-width: 860px) {
+  .loy-part { padding-top: 88px; }
+  .loy-split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .loy-split .loy-head { position: static; }
+  /* The steps stack, each on its own line down the left. */
+  .loy-steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
+  .loy-steps li { padding: 0 0 44px 56px; }
+  .loy-steps li::before { top: 32px; bottom: 0; left: 15px; right: auto; width: 1.5px; height: auto; transform-origin: 50% 0; }
+  .loy-steps li:last-child { padding-bottom: 0; }
+  .loy-steps li:last-child::before { display: none; }
+  .loy-steps h3 { margin-top: 6px; }
+}
+@media (max-width: 860px) {
+  @supports (animation-timeline: view()) {
+    .loy .loy-steps li::before { animation-name: loy-draw-down; }
+  }
+}
+@keyframes loy-draw-down { from { scale: 1 0; } }
+@media (max-width: 600px) {
+  .loy-part { padding-top: 64px; }
+  .loy-head h2 { margin-top: 14px; font-size: 34px; }
+  .loy-card-wrap { padding: 16px 0 0 16px; }
+  .loy-card { padding: 18px 20px 16px; border-radius: 20px; }
+  .loy-card-ghost { border-radius: 20px; translate: -14px -6px; }
+  .loy-card-brand { font-size: 20px; }
+  .loy-card-chip { width: 38px; height: 28px; margin-top: 12px; }
+  .loy-card-balance b { font-size: 40px; }
+  .loy-card-foot { margin-top: 10px; padding-top: 8px; font-size: 12px; }
+  .loy-step-fact { font-size: 52px; }
+  .loy-calc { gap: 28px; padding: 32px 20px 20px; border-radius: 24px; }
+  /* Clipping a big panel repaints on every scroll step, so phones skip it. */
+  .loy .loy-calc { animation: none; }
+  .loy-calc-lead, .loy-rows p, .loy-close p { font-size: 16px; }
+  .loy-result { padding: 28px 20px 16px; border-radius: 16px; }
+  .loy-result-rows div { flex-direction: column; gap: 4px; }
+  .loy-rows li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 24px; }
+  .loy-rows h3 { font-size: 21px; }
+  .loy-close { padding: 32px 20px; border-radius: 24px; }
+  .loy-close-actions, .loy-actions { width: 100%; }
+  .loy-close-actions .button, .loy-actions .button { flex: 1 1 12rem; }
+}

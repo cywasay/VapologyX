@@ -12,6 +12,7 @@ import { Footer } from "./_shell/Footer";
 import { Header } from "./_shell/Header";
 import { NoticeBar } from "./_shell/NoticeBar";
 import { SearchDialog } from "./_shell/SearchDialog";
+import { SmoothScroll } from "./_shell/SmoothScroll";
 
 // The frame shared by every shop page: header, footer, and the cart and search windows.
 export default async function StoreLayout({ children }: { children: ReactNode }) {
@@ -28,5 +29,6 @@ export default async function StoreLayout({ children }: { children: ReactNode })
     <CartToast />
     <CartDrawer />
     <SearchDialog />
+    <SmoothScroll />
   </AccountProvider></StoreProvider></StoreTextProvider></DeliveryProvider>;
 }

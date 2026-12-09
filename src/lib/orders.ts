@@ -109,6 +109,9 @@ function remember(order: Order) {
 // True when an order failed because something in the cart sold out or was taken off the shop in the meantime.
 export const isStockProblem = (error: unknown) => /out_of_stock|unavailable/.test(String((error as { message?: unknown } | null)?.message ?? ""));
 
+// True when the database refused the order because this phone or connection has placed too many in a short time.
+export const isTooManyOrders = (error: unknown) => /too_many_orders/.test(String((error as { message?: unknown } | null)?.message ?? ""));
+
 // Sends the order to the database. The server works out the prices, delivery fee and stock itself; only what was bought is sent.
 // It goes with the browser login, so an order placed while logged in shows up in that customer's account.
 export async function placeOrder(draft: OrderDraft): Promise<Order> {

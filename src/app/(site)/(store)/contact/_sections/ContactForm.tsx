@@ -63,7 +63,7 @@ export function ContactForm() {
     }
   }
 
-  if (sender && sent > 0) return <section className="panel-light form-panel contact-sent" aria-live="polite">
+  if (sender && sent > 0) return <section className="contact-form contact-sent" aria-live="polite">
     <span className="contact-sent-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
     <h2>Message sent</h2>
     <p>Thank you, {sender.name.split(" ")[0]}. We&apos;ll respond to you soon by email at <strong>{sender.email}</strong>.</p>
@@ -82,13 +82,20 @@ export function ContactForm() {
     <p className="form-status" role="status">{status}</p>
   </section>;
 
-  return <form className="panel-light form-panel" onSubmit={send}>
-    <h2>Send a message</h2>
-    <label className="field">Name<input name="name" autoComplete="name" maxLength={120} required /></label>
-    <label className="field">Email<input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
-    <label className="field">Message<textarea name="message" rows={5} maxLength={2000} required /></label>
+  return <form className="contact-form" onSubmit={send}>
+    <div className="contact-form-head">
+      <h2>Send a message</h2>
+      <p>It comes straight to the shop, and we reply by email.</p>
+    </div>
+    <div className="contact-form-row">
+      <label className="field">Name<input name="name" autoComplete="name" maxLength={120} required /></label>
+      <label className="field">Email<input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
+    </div>
+    <label className="field">Message<textarea name="message" rows={6} maxLength={2000} required /></label>
     <input className="sr-only" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-    <button className="button button-primary" type="submit" disabled={sending}>{sending ? "Sending…" : "Send message"}</button>
-    <p className="form-status" role="status">{status}</p>
+    <div className="contact-form-foot">
+      <button className="button button-primary" type="submit" disabled={sending}>{sending ? "Sending…" : <>Send message <i aria-hidden="true">→</i></>}</button>
+      <p className="form-status" role="status">{status}</p>
+    </div>
   </form>;
 }

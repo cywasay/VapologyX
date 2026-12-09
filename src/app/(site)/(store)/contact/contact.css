@@ -1,0 +1,79 @@
+/* ==========================================================================================================
+   CONTACT PAGE: the dark opening panel (components/info-hero.css) with the ways to reach the shop as rows,
+   then one white panel: the message form on the left, the map, address and hours on the right.
+   Everything here is near the top of the page, so it plays once on load instead of following the scroll.
+   ========================================================================================================== */
+
+/* 1. WAYS TO REACH US: rows in the dark panel ----------------------------------------------------------------- */
+.contact-lines { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-dark); }
+.contact-lines li { border-bottom: 1px solid var(--line-dark); animation: contact-in 800ms cubic-bezier(.2, .8, .2, 1) calc(380ms + var(--k) * 90ms) both; }
+.contact-line { position: relative; z-index: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 44px; align-items: center; gap: 16px; min-height: 88px; padding: 16px 4px; }
+/* A soft raised fill shows behind a row on hover. */
+a.contact-line::before { content: ""; position: absolute; inset: 6px -12px; z-index: -1; background: var(--ink-raised); border-radius: 16px; opacity: 0; scale: .97; transition: opacity 250ms ease, scale 250ms ease; }
+a.contact-line:hover::before { opacity: 1; scale: 1; }
+.contact-line-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.contact-line-value { display: grid; gap: 3px; min-width: 0; }
+.contact-line-value b { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.contact-line-value small { font-size: 13px; color: var(--muted-on-dark); }
+.contact-line i { display: grid; place-items: center; width: 44px; height: 44px; font-size: 16px; font-style: normal; border: 1px solid #f6f7f340; border-radius: 50%; transition: color 250ms ease, background 250ms ease, border-color 250ms ease, translate 250ms ease; }
+/* The first row (WhatsApp, or Call when there is no WhatsApp) is the quickest way, so its button is lime. */
+.contact-lines li:first-child .contact-line i, a.contact-line:hover i { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+a.contact-line:hover i { translate: 2px -2px; }
+
+
+/* 2. THE WHITE PANEL: form and map ----------------------------------------------------------------------------- */
+.contact-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 12px; margin-top: var(--space-inner); padding: 12px; background: var(--white); border-radius: var(--radius-panel); animation: contact-up 1000ms cubic-bezier(.2, .8, .2, 1) 450ms both; }
+
+.contact-form { display: grid; align-content: start; gap: 18px; padding: 44px 36px 36px; }
+.contact-form-head { margin-bottom: 8px; }
+.contact-form h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.contact-form-head p { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.contact-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.contact-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
+.contact-form .button i { font-style: normal; transition: translate var(--motion); }
+.contact-form .button:hover i { translate: 3px 0; }
+.contact-form-foot .form-status { flex: 1 1 14rem; min-height: 0; }
+
+/* After sending: a tick, a thank-you and a short follow-up box. */
+.contact-sent { gap: 14px; }
+.contact-sent p { line-height: 1.6; overflow-wrap: anywhere; }
+.contact-sent-mark { display: grid; place-items: center; width: 56px; height: 56px; background: var(--accent); border-radius: 50%; animation: sent-pop 480ms cubic-bezier(.3, 1.5, .4, 1) backwards; }
+.contact-sent-mark svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.contact-follow { display: grid; gap: 12px; }
+.contact-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.contact-new { font-size: 13px; color: var(--muted); text-decoration: underline; background: none; }
+
+.contact-find { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.contact-find .home-map { flex: 1; grid-area: auto; min-height: 340px; }
+/* The pin drops onto the map once the panel has risen in. */
+.contact-find .home-map-pin { animation: contact-pin 700ms cubic-bezier(.3, 1.4, .5, 1) 1100ms both; }
+.contact-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 0 12px 14px; }
+.contact-facts dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.contact-facts dd { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+.contact-facts small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+@keyframes contact-in { from { opacity: 0; translate: 32px 0; } }
+@keyframes contact-up { from { opacity: 0; translate: 0 48px; } }
+@keyframes contact-pin { from { opacity: 0; transform: translateY(-56px); } }
+@keyframes sent-pop { from { transform: scale(.4); opacity: 0; } }
+
+
+/* SMALLER SCREENS ------------------------------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .contact-panel { grid-template-columns: minmax(0, 1fr); }
+  .contact-form { padding: 32px 24px 24px; }
+  .contact-lines li { animation-name: contact-up-small; }
+}
+@media (max-width: 600px) {
+  .contact-panel { padding: 8px; border-radius: 24px; }
+  .contact-form { gap: 14px; padding: 24px 14px 16px; }
+  .contact-form-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .contact-find .home-map { min-height: 240px; }
+  .contact-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 10px 12px; }
+  .contact-line { grid-template-columns: minmax(0, 1fr) 40px; gap: 4px 12px; min-height: 0; padding: 14px 0; }
+  .contact-line-label, .contact-line-value { grid-column: 1; }
+  .contact-line i { grid-column: 2; grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .contact-line-value b { font-size: 20px; }
+  a.contact-line::before { inset: 4px -8px; }
+}
+@keyframes contact-up-small { from { opacity: 0; translate: 0 20px; } }

@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
+import { InfoHero } from "@/components/InfoHero";
 import { getSiteContent } from "@/lib/site-content-server";
-import { ContactDetails } from "./_sections/ContactDetails";
+import { ContactFind } from "./_sections/ContactFind";
 import { ContactForm } from "./_sections/ContactForm";
-import { ContactQuick } from "./_sections/ContactQuick";
+import { ContactLines } from "./_sections/ContactLines";
+import "./contact.css";
 
 export const metadata: Metadata = { title: "Contact us" };
 
+// The dark opening panel lists the quick ways to reach the shop; below it, one white panel holds the form and the map.
 export default async function ContactPage() {
   const { contact } = await getSiteContent();
-  return <>
-    <PageHead eyebrow="Contact us" title="Come by or send a message." text={contact.text} />
-    <ContactQuick />
-    <section className="shell page-body contact-grid" aria-label="Contact">
+  return <div className="contact motion">
+    <InfoHero id="contact-title" eyebrow="Contact us" title="Come by or send a message." text={contact.text}>
+      <ContactLines />
+    </InfoHero>
+    <section className="shell contact-panel" aria-label="Send a message or find the store">
       <ContactForm />
-      <ContactDetails />
+      <ContactFind />
     </section>
-  </>;
+  </div>;
 }

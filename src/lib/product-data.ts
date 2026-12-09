@@ -79,3 +79,40 @@ export async function getStaticSlugs(limit: number): Promise<string[]> {
   const rows = checked(await publicClient().from("products").select("slug").order("position").limit(limit)) ?? [];
   return (rows as { slug: string }[]).map(row => row.slug);
 }
+
+// The newest products first, whatever shelf they are on. Shown as "New arrivals".
+export async function getNewArrivals(limit = 8): Promise<Product[]> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+  const result = await publicClient().from("products").select(PRODUCT_COLUMNS).eq("is_published", true).order("created_at", { ascending: false }).limit(limit);
+  return (checked(result) ?? []) as unknown as Product[];
+}
+
+// Products with a "was" price above the price. Shown as "Deals". Empty until an admin sets a compare price.
+export async function getDeals(limit = 48): Promise<Product[]> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+  const result = await publicClient().from("products").select(PRODUCT_COLUMNS).eq("is_published", true).not("compare_price", "is", null).limit(200);
+  const items = (checked(result) ?? []) as unknown as Product[];
+  return items.filter(item => item.compare_price != null && item.compare_price > item.price).slice(0, limit);
+}
+
+export type Brand = { name: string; count: number };
+
+// The brands behind the devices and coils: the name before " - " in each product name. Names on other shelves are not
+// always laid out that way, so only these two shelves are read. Most products first.
+export async function getBrands(): Promise<Brand[]> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+  const rows = checked(await publicClient().from("products").select("name").eq("is_published", true).in("category", ["device", "coil"]).limit(1000)) ?? [];
+  const counts = new Map<string, number>();
+  for (const row of rows as { name: string }[]) {
+    const [brand, rest] = row.name.split(" - ");
+    if (!rest || !brand.trim()) continue;
+    counts.set(brand.trim(), (counts.get(brand.trim()) ?? 0) + 1);
+  }
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
