@@ -67,7 +67,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { q: "Where do you deliver, and how fast?", a: "Islamabad and Rawalpindi in about 1 day (Bykea or inDrive). Other cities in about 2–3 working days (TCS or Leopards Courier)." },
       { q: "How do I order?", a: "Add what you want to your cart, go to checkout, and fill in your details. We message you to confirm." },
       { q: "How do I follow my order?", a: "Open [Track order](/track) and enter your order number and the mobile number you ordered with." },
-      { q: "How can I pay?", a: "In cash when your order arrives or when you collect it, or by bank transfer. We send the bank account details after you order." },
+      { q: "How can I pay?", a: "By bank transfer. We send you the bank account details after you order, and confirm your order before it is sent." },
       { q: "Which coils fit my device?", a: "Use the coil finder on the [home page](/#coil-finder), or open a device and look for its compatible coils." },
       { q: "How do Loyalty Club points work?", a: "Give your mobile number at the counter, or order online, and you earn 1 point for every Rs 100 spent on full-price items. Once you have 1,000 points you can use them for up to 20% of a bill (1 point = Rs 1). Shop and online points are kept separate. Points last 12 months. Your online balance shows on the Track order page, and your shop balance on your receipt." },
       { q: "Can I pick my order up?", a: "Yes. Choose pickup at checkout. It is always free, and we message you when it is ready." },
@@ -79,7 +79,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { title: "Pick up from the store", text: "Picking up from the store is always free. Choose pickup at checkout and we message you when your order is ready to collect." },
       { title: "Where we deliver", text: "Islamabad and Rawalpindi by Bykea or inDrive. Every other city in Pakistan by TCS or Leopards Courier." },
       { title: "How long it takes", text: "About 1 day in Islamabad and Rawalpindi, and about 2–3 working days to other cities. We confirm every order by WhatsApp or phone call before we send it." },
-      { title: "Paying", text: "Pay in cash when your order arrives or when you collect it, or by bank transfer. For a transfer we send you the bank account details after you order." },
+      { title: "Paying", text: "Online orders are paid by bank transfer. We send you the bank account details after you order." },
       { title: "Returns", text: "We don't accept returns or exchanges. If something arrives damaged or faulty, contact us and we'll look at each case. Any approved refund is given as store credit." },
       { title: "Tracking", text: "Use your order number and mobile number on the Track order page to see where your order is." },
     ],
@@ -87,7 +87,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   terms: {
     sections: [
       { title: "Age requirement", text: "This site is for adults aged {age} and over. ID is checked in the store." },
-      { title: "Orders and payment", text: "Every order is confirmed by WhatsApp or phone call before it is sent. You can pay in cash on delivery or pickup, or by bank transfer; bank details are sent after you order." },
+      { title: "Orders and payment", text: "Every order is confirmed by WhatsApp or phone call before it is sent. Online orders are paid by bank transfer; bank details are sent after you order." },
       { title: "Delivery", text: "Islamabad and Rawalpindi by Bykea or inDrive (about 1 day). Other cities by TCS or Leopards Courier (about 2–3 working days). Normal parcel delivery terms apply." },
       { title: "Returns and refunds", text: "We don't accept returns or exchanges. Damaged or faulty items are reviewed case by case. Any approved refund is given as store credit." },
       { title: "Loyalty Club", text: "Give your mobile number in the shop or order online to collect VapologyX Loyalty Club points: 1 point for every Rs 100 paid on full-price items (not discounted or sale items, refills or delivery). 1 point = Rs 1. Points can be used once you have 1,000, for up to 20% of a bill. Shop points and online points are separate and can't be combined. Online points are added when your order is delivered. Points expire 12 months after they are earned, have no cash value, and the rules may change with notice." },

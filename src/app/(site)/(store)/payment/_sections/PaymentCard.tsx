@@ -12,7 +12,7 @@ const ICONS: Record<PaymentId, ReactNode> = {
   transfer: <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 16 5l12 7Z" /><path d="M7 14v9M13 14v9M19 14v9M25 14v9M4 27h24" /></svg>,
 };
 
-// One payment method on glass. The front says what it is; the button turns the card over to the steps on the back.
+// One payment method on glass. The front says what it is; when it has steps, a button turns the card over to them.
 // On a mouse the card leans a little toward the pointer and a soft light follows it (the CSS only uses this with a fine pointer).
 export function PaymentCard({ card, index }: { card: PaymentCardData; index: number }) {
   const [flipped, setFlipped] = useState(false);
@@ -40,6 +40,7 @@ export function PaymentCard({ card, index }: { card: PaymentCardData; index: num
   };
   const rest = () => { for (const name of ["--mx", "--my", "--rx", "--ry"]) box.current?.style.removeProperty(name); };
 
+  const canTurn = card.steps.length > 0;
   const titleId = `payment-card-${card.id}`;
   return <li ref={box} className={`payment-card${flipped ? " is-flipped" : ""}`} style={{ "--k": index } as CSSProperties} onPointerMove={lean} onPointerLeave={rest}>
     <div className="payment-card-tilt">
@@ -55,11 +56,11 @@ export function PaymentCard({ card, index }: { card: PaymentCardData; index: num
             <p>{card.note}</p>
             {card.extra && <small>{card.extra}</small>}
           </div>
-          <button ref={front} type="button" className="payment-turn" onClick={turn} aria-describedby={titleId}>
+          {canTurn && <button ref={front} type="button" className="payment-turn" onClick={turn} aria-describedby={titleId}>
             How it works <i aria-hidden="true">→</i>
-          </button>
+          </button>}
         </Glass>
-        <Glass kind="payment" className="payment-face payment-back" inert={!flipped}>
+        {canTurn && <Glass kind="payment" className="payment-face payment-back" inert={!flipped}>
           <p className="payment-back-title">{card.label}, step by step</p>
           <ol className="payment-steps">
             {card.steps.map((step, number) => <li key={number}><span aria-hidden="true">{number + 1}</span><p>{step}</p></li>)}
@@ -67,7 +68,7 @@ export function PaymentCard({ card, index }: { card: PaymentCardData; index: num
           <button ref={back} type="button" className="payment-turn is-back" onClick={turn} aria-describedby={titleId}>
             <i aria-hidden="true">←</i> Back
           </button>
-        </Glass>
+        </Glass>}
       </div>
     </div>
   </li>;

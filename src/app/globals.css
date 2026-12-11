@@ -12,8 +12,9 @@
   --muted-on-dark: #aeb0ab;
   --line: #d2d5cf;
   --line-dark: #3a3b40;
-  --accent: #e8f78b;
-  --accent-hover: #f1fbad;
+  --accent: #ffd60a;
+  --accent-hover: #ffe14d;
+  --brand-red: #e5181f;
   --error: #a81d17;
   --danger: #d92d20;
   --danger-hover: #b42318;
@@ -55,9 +56,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .shell { width: calc(100% - 48px); max-width: var(--page-width); margin-inline: auto; }
 
 /* Black, soft lime and gray-white. Lime is only ever a fill, or text on black. */
-.wordmark { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.04em; }
-.wordmark i { display: inline-block; margin-left: 1px; padding-inline: .24em; font-style: normal; line-height: 1.15; color: var(--ink); background: var(--accent); border-radius: 8px; }
-.auth-side .wordmark i { color: var(--accent); background: var(--ink); }
+.wordmark { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--accent); -webkit-text-stroke: .14em var(--ink); paint-order: stroke fill; }
+/* The shop logo: yellow letters with a black outline, and a red X. */
+.wordmark i { margin-left: .04em; font-style: normal; color: var(--brand-red); }
+.auth-side .wordmark { -webkit-text-stroke-color: #000; }
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--accent); }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius-pill); transition: background var(--motion), color var(--motion), border-color var(--motion); }
@@ -257,7 +259,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .stage-shape, .stage-ring { position: absolute; top: 50%; left: 50%; width: var(--w); height: var(--h); border-radius: var(--r); translate: -50% -50%; rotate: var(--turn); }
 .stage-shape { background: var(--tone); transition: width var(--stage-morph), height var(--stage-morph), border-radius var(--stage-morph), rotate var(--stage-morph), background 600ms ease; }
 /* A thin outline follows the shape a beat late, like a wake. */
-.stage-ring { width: calc(var(--w) + 7cqmin); height: calc(var(--h) + 7cqmin); border-radius: calc(var(--r) + 3.5cqmin); border: 1.5px solid #e8f78b59; transition: width 1100ms cubic-bezier(.6, 0, .2, 1) 120ms, height 1100ms cubic-bezier(.6, 0, .2, 1) 120ms, border-radius 1100ms cubic-bezier(.6, 0, .2, 1) 120ms, rotate 1300ms cubic-bezier(.6, 0, .2, 1) 120ms; }
+.stage-ring { width: calc(var(--w) + 7cqmin); height: calc(var(--h) + 7cqmin); border-radius: calc(var(--r) + 3.5cqmin); border: 1.5px solid #ffd60a59; transition: width 1100ms cubic-bezier(.6, 0, .2, 1) 120ms, height 1100ms cubic-bezier(.6, 0, .2, 1) 120ms, border-radius 1100ms cubic-bezier(.6, 0, .2, 1) 120ms, rotate 1300ms cubic-bezier(.6, 0, .2, 1) 120ms; }
 .stage-art { position: absolute; inset: 9% 20%; display: grid; place-items: center; opacity: 0; translate: 0 22%; scale: .82; rotate: -10deg; transition: opacity 300ms ease, translate 300ms ease, scale 300ms ease, rotate 300ms ease; }
 .stage-art .art { filter: drop-shadow(0 24px 30px #14151866); }
 .stage-art.is-active { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; transition: opacity 500ms ease 260ms, translate 900ms cubic-bezier(.2, .8, .2, 1) 220ms, scale 900ms cubic-bezier(.2, .8, .2, 1) 220ms, rotate 900ms cubic-bezier(.2, .8, .2, 1) 220ms; }

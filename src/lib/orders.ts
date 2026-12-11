@@ -12,15 +12,14 @@ export const DELIVERY_METHODS = [
   { id: "pickup", label: "Store pickup" },
 ] as const;
 
-export const PAYMENT_METHODS = [
-  { id: "cod", label: "Cash on delivery" },
-  { id: "transfer", label: "Bank transfer" },
-] as const;
+// Online orders are paid by bank transfer only. "cod" is kept so older cash orders still show their label.
+const PAYMENT_LABELS = { cod: "Cash on delivery", transfer: "Bank transfer" } as const;
+export type PaymentId = keyof typeof PAYMENT_LABELS;
+export const PAYMENT_METHODS: { id: PaymentId; label: string }[] = [{ id: "transfer", label: PAYMENT_LABELS.transfer }];
 
 export const CITIES = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Hyderabad", "Sialkot", "Gujranwala"];
 
 export type DeliveryMethod = (typeof DELIVERY_METHODS)[number]["id"];
-export type PaymentId = (typeof PAYMENT_METHODS)[number]["id"];
 export type OrderStatus = "placed" | "confirmed" | "shipped" | "delivered" | "cancelled";
 
 // The steps an order moves through, in order. "cancelled" can happen at any point.
@@ -37,7 +36,7 @@ const STATUS_TEXT: Record<OrderStatus, { label: string; pickupLabel?: string; no
 export const statusLabel = (status: OrderStatus, method: DeliveryMethod) => (method === "pickup" && STATUS_TEXT[status].pickupLabel) || STATUS_TEXT[status].label;
 export const statusNote = (status: OrderStatus, method: DeliveryMethod) => (method === "pickup" && STATUS_TEXT[status].pickupNote) || STATUS_TEXT[status].note;
 
-export const paymentLabel = (id: PaymentId) => PAYMENT_METHODS.find(method => method.id === id)?.label ?? id;
+export const paymentLabel = (id: PaymentId) => PAYMENT_LABELS[id] ?? id;
 export const paymentNote = (id: PaymentId, method: DeliveryMethod) => id === "cod"
   ? (method === "pickup" ? "Pay in cash when you collect your order." : "Pay the rider in cash when your order arrives.")
   : "We message you the account details to confirm your order.";

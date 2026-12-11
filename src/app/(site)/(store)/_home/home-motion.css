@@ -57,7 +57,7 @@
   /* Power on */
   .home.motion .is-power .product-image::before, .home.motion .is-power .product-image::after { content: ""; position: absolute; left: 0; right: 0; z-index: 3; height: 50.5%; background: var(--ink); animation-range: cover calc(5% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
   .home.motion .is-power .product-image::before { top: 0; border-bottom: 2px solid var(--accent); animation-name: screen-top; }
-  .home.motion .is-power .product-image::after { bottom: 0; border-top: 2px solid var(--accent); box-shadow: 0 -8px 22px -4px #e8f78bd9, 0 -2px 8px #e8f78b; animation-name: screen-bottom; }
+  .home.motion .is-power .product-image::after { bottom: 0; border-top: 2px solid var(--accent); box-shadow: 0 -8px 22px -4px #ffd60ad9, 0 -2px 8px #ffd60a; animation-name: screen-bottom; }
   .home.motion .is-power .product-image .art { animation: screen-art linear both; animation-timeline: --card; animation-range: cover calc(14% + var(--k, 0) * 2%) cover calc(32% + var(--k, 0) * 2%); }
 
   /* Unbox */
@@ -107,7 +107,7 @@
 
   /* Heat */
   .home.motion .is-heat .product-image .art { position: relative; z-index: 1; transform-origin: 50% 55%; animation: coil-twist linear both; animation-timeline: --card; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(26% + var(--k, 0) * 2%); }
-  .home.motion .is-heat .product-image::before { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 125%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #ffd79a, #ffab66 16%, #f1f7a0 42%, #e8f78b00 72%); translate: -50% -50%; animation-name: heat-glow; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(38% + var(--k, 0) * 2%); }
+  .home.motion .is-heat .product-image::before { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 125%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #ffd79a, #ffab66 16%, #fff1a0 42%, #ffd60a00 72%); translate: -50% -50%; animation-name: heat-glow; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(38% + var(--k, 0) * 2%); }
   .home.motion .is-heat .product-image::after { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 46%; aspect-ratio: 1; border: 2px solid #f6a564; border-radius: 50%; translate: -50% -50%; animation-name: heat-ring; animation-range: cover calc(18% + var(--k, 0) * 2%) cover calc(36% + var(--k, 0) * 2%); }
 }
 @keyframes card-rise { from { opacity: 0; translate: 0 56px; } }
@@ -345,7 +345,7 @@
 .cursor-companion[data-shown] { opacity: 1; }
 .cursor-companion > span { position: absolute; display: grid; place-items: center; width: 12px; height: 12px; background: var(--accent); border: 1.5px solid var(--ink); border-radius: 999px; translate: -50% -50%; transition: width 420ms cubic-bezier(.2, .9, .25, 1.2), height 420ms cubic-bezier(.2, .9, .25, 1.2), background 220ms ease, border-color 220ms ease, scale 160ms ease; }
 .cursor-companion b { font-size: 13px; font-weight: 700; letter-spacing: .01em; color: var(--accent); opacity: 0; scale: .5; transition: opacity 200ms ease, scale 300ms cubic-bezier(.2, .9, .25, 1.2); }
-.cursor-companion[data-mode="ring"] > span { width: 44px; height: 44px; background: #e8f78b47; }
+.cursor-companion[data-mode="ring"] > span { width: 44px; height: 44px; background: #ffd60a47; }
 .cursor-companion[data-mode="label"] > span { width: 76px; height: 76px; background: var(--ink); border-color: var(--ink); }
 .cursor-companion[data-mode="label"] b { opacity: 1; scale: 1; transition-delay: 80ms; }
 .cursor-companion[data-mode="away"] > span { width: 0; height: 0; border-width: 0; }

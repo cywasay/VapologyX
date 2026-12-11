@@ -15,7 +15,7 @@
 /* 1. THE DARK PANEL ------------------------------------------------------------------------------------------ */
 .footer-body { position: relative; z-index: 1; isolation: isolate; overflow: clip; color: var(--on-dark); background: var(--ink); border-radius: var(--radius-panel); }
 /* A lime glow in the top corner and faint upright lines, like the glass panels on the home page. */
-.footer-body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42rem 26rem at 92% -6%, #e8f78b24, #e8f78b00 70%), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 72px); mask-image: linear-gradient(#000 0 40%, #0000 85%); }
+.footer-body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42rem 26rem at 92% -6%, #ffd60a24, #ffd60a00 70%), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 72px); mask-image: linear-gradient(#000 0 40%, #0000 85%); }
 
 
 /* 2. HELP: the big question, the buttons and a small chat. ---------------------------------------------------- */
@@ -98,7 +98,7 @@
 }
 .footer-giant span { display: inline-block; }
 .giant-x { margin-left: .04em; }
-.giant-x b { display: inline-block; padding: .06em .15em .02em; line-height: .76; color: var(--accent); background: var(--ink); border-radius: .14em; }
+.giant-x b { display: inline-block; color: var(--brand-red); -webkit-text-stroke: .05em var(--ink); paint-order: stroke fill; }
 .footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-inline: 32px; padding-block: 16px 18px; font-size: 12px; line-height: 1.5; border-top: 1.5px solid var(--ink); }
 .footer-legal p { flex: 1 1 26rem; max-width: 46rem; color: #141518b8; }
 .footer-legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
@@ -161,7 +161,7 @@
 @keyframes footer-pin-drop { 0% { opacity: 0; translate: -50% -260%; } 55% { opacity: 1; translate: -50% -38%; } 75% { translate: -50% -62%; } 100% { translate: -50% -50%; } }
 @keyframes giant-rise { from { translate: 0 105%; } }
 @keyframes giant-x { from { translate: 0 105%; rotate: -24deg; } }
-@keyframes chip-ping { 0% { box-shadow: 0 0 0 0 #e8f78bb3; } 70%, 100% { box-shadow: 0 0 0 9px #e8f78b00; } }
+@keyframes chip-ping { 0% { box-shadow: 0 0 0 0 #ffd60ab3; } 70%, 100% { box-shadow: 0 0 0 9px #ffd60a00; } }
 @keyframes dot-bounce { 0%, 60%, 100% { translate: 0 0; opacity: .45; } 30% { translate: 0 -4px; opacity: 1; } }
 @keyframes pin-ring { 0% { opacity: .9; scale: .3; } 100% { opacity: 0; scale: 2.6; } }
 

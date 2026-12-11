@@ -23,7 +23,7 @@
 .guides-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; padding: 12px; background: var(--white); border-radius: var(--radius-panel); }
 /* The dark tile matches the footer: a lime glow in one corner and faint upright lines. */
 .guides-feature-art { position: relative; z-index: 0; isolation: isolate; display: grid; place-items: center; min-height: 380px; padding: 40px; overflow: clip; background: var(--ink); border-radius: var(--radius-card); }
-.guides-feature-art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(24rem 18rem at 50% 110%, #e8f78b33, #e8f78b00 70%), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 56px); }
+.guides-feature-art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(24rem 18rem at 50% 110%, #ffd60a33, #ffd60a00 70%), repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 56px); }
 .guides-feature-art .art { width: auto; height: 260px; }
 .guides-feature-copy { display: grid; align-content: center; justify-items: start; gap: 20px; padding: 48px 44px; }
 .guides-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }

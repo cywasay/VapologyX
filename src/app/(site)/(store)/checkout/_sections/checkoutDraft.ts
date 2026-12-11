@@ -11,7 +11,7 @@ export type Errors = Partial<Record<Field, string>>;
 export type SetValue = <K extends keyof Values>(key: K, value: Values[K]) => void;
 
 export const FIELD_ORDER: Field[] = ["name", "phone", "email", "address", "city", "age"];
-export const BLANK: Values = { name: "", phone: "", email: "", method: "delivery", address: "", city: "", notes: "", payment: "cod", age: false };
+export const BLANK: Values = { name: "", phone: "", email: "", method: "delivery", address: "", city: "", notes: "", payment: "transfer", age: false };
 
 // Contact and address details are remembered for next time. The notes and the age tick box never are.
 export function readDraft(): Values {
@@ -27,7 +27,7 @@ export function readDraft(): Values {
       address: text(saved.address),
       city: text(saved.city),
       method: DELIVERY_METHODS.find(method => method.id === saved.method)?.id ?? "delivery",
-      payment: PAYMENT_METHODS.find(method => method.id === saved.payment)?.id ?? "cod",
+      payment: PAYMENT_METHODS.find(method => method.id === saved.payment)?.id ?? "transfer",
     };
   } catch {
     return BLANK;

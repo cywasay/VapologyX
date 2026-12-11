@@ -69,6 +69,17 @@
 .payment-steps li:nth-child(3) { --s: 2; }
 .payment-steps li:nth-child(4) { --s: 3; }
 
+/* Beside the card: the bank transfer steps as big numbered rows with fine lines. */
+.payment-how { display: grid; align-content: center; }
+.payment-how ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.payment-how li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 24px; padding-block: 28px; }
+.payment-how li::before, .payment-how li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
+.payment-how li:last-child::after { inset: auto 0 0; }
+.payment-how span { display: grid; place-items: center; width: 48px; height: 48px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: 50%; }
+.payment-how p { padding-top: 10px; font-size: 19px; line-height: 1.5; }
+.payment-how li { animation: payment-up 800ms cubic-bezier(.2, .8, .2, 1) calc(900ms + var(--k) * 120ms) both; }
+.payment-how li::before, .payment-how li:last-child::after { animation: payment-draw 900ms cubic-bezier(.2, .8, .2, 1) calc(900ms + var(--k) * 120ms) both; }
+
 @media (hover: hover) and (pointer: fine) {
   .payment-card-tilt { transform: rotateX(var(--rx)) rotateY(var(--ry)); }
   .payment-card:hover .payment-face::after { opacity: 1; }
@@ -152,6 +163,9 @@
   .payment-card-icon svg { width: 24px; height: 24px; }
   .payment-steps li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 14px; }
   .payment-steps p { font-size: 15px; }
+  .payment-how li { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding-block: 20px; }
+  .payment-how span { width: 40px; height: 40px; font-size: 16px; }
+  .payment-how p { padding-top: 7px; font-size: 16px; }
   .payment-costs { padding: 32px 20px; border-radius: 24px; }
   .payment-costs dl { margin-top: 32px; }
   .payment-costs b { font-size: 44px; }

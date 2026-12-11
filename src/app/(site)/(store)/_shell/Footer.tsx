@@ -15,7 +15,7 @@ const COLUMNS: [string, [string, string][]][] = [
   ["The shop", [["Loyalty Club", "/loyalty"], ["Guides", "/guides"], ["About us", "/about"], ["Contact", "/contact"]]],
 ];
 const LEGAL = [["Privacy", "/privacy"], ["Terms & conditions", "/terms"]];
-const PROMISES = ["Cash on delivery", "Bank transfer", "Free store pickup"];
+const PROMISES = ["Bank transfer", "Delivery across Pakistan", "Free store pickup"];
 
 // The footer, in two stacked panels:
 // a dark one with the "not sure what to get?" help and a little WhatsApp chat that plays out as it scrolls in,
