@@ -40,14 +40,14 @@ const LIGHT: [string, string, string] = ["#fbfcf9", "#e2e5e0", "#c9cdc4"];
 
 const hero: GlassScene = (context, width, height) => {
   backdrop(context, width, height, DARK, "#ffffff1f");
-  circle(context, width * 0.74, height * -0.3 + width * 0.2, width * 0.2, "#ffd60a");
+  circle(context, width * 0.74, height * -0.3 + width * 0.2, width * 0.2, "#f3d870");
   circle(context, width * 0.09, height * 1.34 - width * 0.18, width * 0.18, "#c9cdc4");
   band(context, width * 0.81, height * 0.44 + width * 0.07, width * 0.7, width * 0.14, -12, "#fbfcf9");
 };
 
 const finder: GlassScene = (context, width, height) => {
   backdrop(context, width, height, DARK, "#ffffff1f");
-  circle(context, width * 0.93, height * 1.02, width * 0.16, "#ffd60a");
+  circle(context, width * 0.93, height * 1.02, width * 0.16, "#f3d870");
   circle(context, width * 0.6, height * -0.06, width * 0.09, "#c9cdc4");
   band(context, width * 0.1, height * 0.9, width * 0.42, width * 0.07, 9, "#fbfcf9");
 };
@@ -64,7 +64,7 @@ const visit: GlassScene = (context, width, height) => {
 // Black glass for the payment card: the mirror of the coil finder, with the lime sun at the top left.
 const payment: GlassScene = (context, width, height) => {
   backdrop(context, width, height, DARK, "#ffffff1f");
-  circle(context, width * 0.08, height * -0.04, width * 0.14, "#ffd60a");
+  circle(context, width * 0.08, height * -0.04, width * 0.14, "#f3d870");
   circle(context, width * 0.97, height * 1.05, width * 0.12, "#c9cdc4");
   band(context, width * 0.88, height * 0.12, width * 0.36, width * 0.06, -8, "#fbfcf9");
 };
@@ -78,7 +78,7 @@ const loyalty: GlassScene = (context, width, height) => {
 };
 
 const black: GlassLook = { depth: 20, strength: 120, chromaticAberration: 4, frost: 6, brightness: 0.72, saturate: 1.5, tint: [9, 9, 11, 0.45], edgeLight: 0.32 };
-const lime: GlassLook = { depth: 20, strength: 120, chromaticAberration: 4, frost: 6, brightness: 1, saturate: 1.4, tint: [255, 214, 10, 0.66], edgeLight: 0.5 };
+const lime: GlassLook = { depth: 20, strength: 120, chromaticAberration: 4, frost: 6, brightness: 1, saturate: 1.4, tint: [243, 216, 112, 0.66], edgeLight: 0.5 };
 
 export const GLASS = {
   hero: { scene: hero, look: black },

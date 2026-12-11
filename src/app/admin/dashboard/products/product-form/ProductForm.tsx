@@ -144,7 +144,7 @@ export function ProductForm({ product, defaultCategory, onClose, onSaved, onDele
       </div>
 
       <div className="product-form-body">
-        <PhotosField photos={photos} onChange={setPhotos} disabled={busy} onProblem={setError} onPreparing={setPreparing} preview={{ name, category, type, color: product?.color ?? "#ffd60a" }} />
+        <PhotosField photos={photos} onChange={setPhotos} disabled={busy} onProblem={setError} onPreparing={setPreparing} preview={{ name, category, type, color: product?.color ?? "#f3d870" }} />
 
         <label className="field">Product name<input value={name} maxLength={120} onChange={event => setName(event.target.value)} autoFocus /></label>
 

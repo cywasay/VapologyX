@@ -20,7 +20,7 @@
 /* The two ends of the route: the store (a ring) and your door (a lime dot with a soft halo). */
 .ship-pin { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; }
 .ship-pin.is-from { left: 5.5%; top: 78.67%; background: var(--ink); border: 3px solid var(--accent); }
-.ship-pin.is-to { left: 94.5%; top: 22.67%; background: var(--accent); box-shadow: 0 0 0 8px #ffd60a2e; }
+.ship-pin.is-to { left: 94.5%; top: 22.67%; background: var(--accent); box-shadow: 0 0 0 8px #f3d8702e; }
 
 .ship-ends { display: flex; justify-content: space-between; gap: 24px; margin-top: -8px; }
 .ship-ends p { display: grid; gap: 4px; min-width: 0; }

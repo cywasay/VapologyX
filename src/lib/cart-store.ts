@@ -47,7 +47,7 @@ function toLine(entry: unknown): CartLine | null {
     type: isText(item.type) ? item.type : "",
     price: item.price,
     image_url: isText(item.image_url) ? item.image_url : null,
-    color: isText(item.color) ? item.color : "#ffd60a",
+    color: isText(item.color) ? item.color : "#f3d870",
     variants: Array.isArray(item.variants) ? item.variants.flatMap(option => toVariety(option) ?? []) : [],
     stock: isNumber(item.stock) ? item.stock : null,
     compare_price: isNumber(item.compare_price) ? item.compare_price : null,

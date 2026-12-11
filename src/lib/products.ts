@@ -2,7 +2,7 @@
 export const BRAND = "VapologyX";
 export const MINIMUM_AGE = 18;
 
-export const LIME = "#ffd60a";
+export const LIME = "#f3d870";
 export const GRAPHITE = "#6f7176";
 export const SILVER = "#c7cac5";
 
