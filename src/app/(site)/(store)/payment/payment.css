@@ -17,8 +17,8 @@
 /* PARTS ------------------------------------------------------------------------------------------------------ */
 .payment-part { padding-top: 120px; }
 .payment-ways { padding-top: 96px; scroll-margin-top: 24px; }
-.payment-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
-.payment-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.payment-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.payment-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
 
 
 /* 01 WAYS TO PAY ------------------------------------------------------------------------------------------- */
@@ -39,13 +39,13 @@
 .payment-face::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(26rem circle at var(--mx) var(--my), #ffffff1f, #fff0 62%); opacity: 0; transition: opacity 400ms ease; }
 
 .payment-face-top { display: flex; align-items: center; justify-content: space-between; }
-.payment-card-num { padding: 6px 12px; font-size: 13px; font-weight: 700; background: #ffffff14; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px #ffffff1c; }
+.payment-card-num { padding: 6px 12px; font-size: 13px; font-weight: 600; background: #ffffff14; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px #ffffff1c; }
 .payment-card-icon { display: grid; place-items: center; width: 56px; height: 56px; color: var(--ink); background: var(--accent); border-radius: 50%; }
 .payment-card-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .payment-face-body { display: grid; gap: 10px; margin-top: auto; }
-.payment-face h3 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
-.payment-face-body strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); }
+.payment-face h3 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+.payment-face-body strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--accent); }
 .payment-face-body p { max-width: 26rem; font-size: 16px; line-height: 1.5; color: #ffffffc4; }
 .payment-face-body small { max-width: 26rem; font-size: 14px; line-height: 1.45; color: var(--muted-on-dark); }
 
@@ -58,10 +58,10 @@
 .payment-turn.is-back:hover i { translate: -3px 0; }
 
 /* The back: the steps as rows with fine lines. */
-.payment-back-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.payment-back-title { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .payment-steps { display: grid; margin: 0 0 auto; padding: 0; list-style: none; border-top: 1px solid #ffffff24; }
 .payment-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 16px; padding-block: 16px; border-bottom: 1px solid #ffffff24; }
-.payment-steps span { display: grid; place-items: center; width: 32px; height: 32px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--accent); border-radius: 50%; }
+.payment-steps span { display: grid; place-items: center; width: 32px; height: 32px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--accent); border-radius: 50%; }
 .payment-steps p { padding-top: 5px; font-size: 16px; line-height: 1.5; }
 /* The steps rise one by one each time the back comes round. */
 .payment-card.is-flipped .payment-steps li { animation: payment-step 600ms cubic-bezier(.2, .8, .2, 1) calc(380ms + var(--s, 0) * 90ms) both; }
@@ -75,7 +75,7 @@
 .payment-how li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 24px; padding-block: 28px; }
 .payment-how li::before, .payment-how li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
 .payment-how li:last-child::after { inset: auto 0 0; }
-.payment-how span { display: grid; place-items: center; width: 48px; height: 48px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: 50%; }
+.payment-how span { display: grid; place-items: center; width: 48px; height: 48px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--accent); background: var(--ink); border-radius: 50%; }
 .payment-how p { padding-top: 10px; font-size: 19px; line-height: 1.5; }
 .payment-how li { animation: payment-up 800ms cubic-bezier(.2, .8, .2, 1) calc(900ms + var(--k) * 120ms) both; }
 .payment-how li::before, .payment-how li:last-child::after { animation: payment-draw 900ms cubic-bezier(.2, .8, .2, 1) calc(900ms + var(--k) * 120ms) both; }
@@ -95,9 +95,9 @@
 .payment-costs-link:hover i { translate: 3px 0; }
 .payment-costs dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin: 72px 0 0; }
 .payment-costs dl > div { display: grid; align-content: start; gap: 14px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
-.payment-costs dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.payment-costs dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .payment-costs dd { display: grid; gap: 10px; }
-.payment-costs b { font-family: var(--font-display); font-size: clamp(40px, 4.6vw, 64px); font-weight: 800; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
+.payment-costs b { font-family: var(--font-display); font-size: clamp(40px, 4.6vw, 64px); font-weight: 700; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
 .payment-costs dd span { max-width: 20rem; font-size: 16px; line-height: 1.55; color: #141518b3; }
 
 

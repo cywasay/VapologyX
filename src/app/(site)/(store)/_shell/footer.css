@@ -22,7 +22,7 @@
 .footer-help { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: var(--space-group); padding: 56px 56px 52px; border-bottom: 1px solid var(--line-dark); }
 .footer-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; font-size: 13px; font-weight: 600; background: var(--ink-raised); border-radius: var(--radius-pill); }
 .footer-chip i { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
-.footer-help h2 { margin-top: 20px; font-size: clamp(40px, 5.6vw, 78px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+.footer-help h2 { margin-top: 20px; font-size: clamp(40px, 5.6vw, 78px); font-weight: 700; line-height: .98; letter-spacing: -.045em; }
 .footer-help h2 > span { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
 .footer-help h2 > span > span { display: inline-block; }
 .footer-help h2 em { position: relative; z-index: 0; display: inline-block; padding-inline: .14em; font-style: normal; color: var(--ink); }
@@ -34,7 +34,7 @@
 
 .footer-chat { display: grid; grid-template-areas: "head" "them" "us"; gap: 10px; justify-self: end; width: min(100%, 360px); padding: 16px 16px 18px; background: #1c1d21; border: 1px solid var(--line-dark); border-radius: 24px; box-shadow: 0 40px 70px -40px #000; rotate: 2.5deg; }
 .chat-head { grid-area: head; display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line-dark); }
-.chat-avatar { display: grid; flex: none; place-items: center; width: 36px; height: 36px; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--ink); background: var(--accent); border-radius: 50%; }
+.chat-avatar { display: grid; flex: none; place-items: center; width: 36px; height: 36px; font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); background: var(--accent); border-radius: 50%; }
 .chat-head b { display: block; font-size: 14px; }
 .chat-head small { display: block; font-size: 12px; color: var(--muted-on-dark); }
 .chat-msg { max-width: 84%; padding: 10px 14px; font-size: 14px; line-height: 1.4; border-radius: 18px; }
@@ -54,7 +54,7 @@
 .footer-promises { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; list-style: none; }
 .footer-promises li { padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--muted-on-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-pill); }
 
-.footer-col h3 { margin-bottom: 12px; font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.footer-col h3 { margin-bottom: 12px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .footer-col ul { display: grid; justify-items: start; gap: 2px; list-style: none; }
 /* A lime line draws under a link on hover. */
 .footer-col a { display: inline-block; padding-block: 5px; font-size: 15px; color: var(--muted-on-dark); background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 2px) / 0 1.5px no-repeat; transition: color var(--motion), background-size 320ms cubic-bezier(.2, .8, .2, 1); }
@@ -90,7 +90,7 @@
   .footer-base { position: sticky; bottom: 12px; }
 }
 /* The font size is the panel width shared out over the word (about 4.7 letter widths), so it always fills the panel. */
-.footer-giant { display: flex; align-items: flex-start; justify-content: space-between; overflow: clip; padding: 22px 32px 0; font-family: var(--font-display); font-size: clamp(54px, 15.4vw, 232px); --f: calc((100cqi - 64px) / 4.9); --from: 16px; font-size: var(--f); font-weight: 800; line-height: .76; letter-spacing: -.05em; user-select: none; }
+.footer-giant { display: flex; align-items: flex-start; justify-content: space-between; overflow: clip; padding: 22px 32px 0; font-family: var(--font-logo); font-size: clamp(54px, 15.4vw, 232px); --f: calc((100cqi - 64px) / 4.9); --from: 16px; font-size: var(--f); font-weight: 800; line-height: .76; letter-spacing: -.05em; user-select: none; }
 /* Where the lime panel waits at the bottom of the screen it is uncovered from the bottom up, so the letters wait
    until the legal line below them has shown. */
 @media (min-width: 700px) and (min-height: 560px) {
@@ -104,7 +104,7 @@
 .footer-legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .footer-legal-links a { font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 320ms cubic-bezier(.2, .8, .2, 1); }
 .footer-legal-links a:hover { background-size: 100% 1.5px; }
-.footer-age { padding: 4px 12px; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); }
+.footer-age { padding: 4px 12px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); }
 .footer-up { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 2px 16px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); transition: color var(--motion), background var(--motion); }
 .footer-up i { font-style: normal; transition: translate var(--motion); }
 .footer-up:hover { color: var(--ink); background: var(--white); }

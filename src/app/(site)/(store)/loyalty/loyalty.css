@@ -33,9 +33,9 @@
 .loy-card > * { position: relative; z-index: 1; }
 
 .loy-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.loy-card-brand { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
+.loy-card-brand { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
 .loy-card-brand i { display: inline-block; margin-left: 1px; padding-inline: .24em; font-style: normal; line-height: 1.15; color: var(--accent); background: var(--ink); border-radius: 7px; }
-.loy-card-top span { padding: 4px 10px; font-size: 12px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); white-space: nowrap; }
+.loy-card-top span { padding: 4px 10px; font-size: 12px; font-weight: 600; border: 1.5px solid currentColor; border-radius: var(--radius-pill); white-space: nowrap; }
 
 /* The chip: a small gold-less plate with three contact lines. */
 .loy-card-chip { position: relative; display: grid; align-content: center; gap: 5px; width: 46px; height: 34px; margin-top: 22px; padding: 0 7px; background: linear-gradient(135deg, #14151829, #1415180d); border: 1px solid #14151840; border-radius: 8px; }
@@ -43,10 +43,10 @@
 .loy-card-chip::after { content: ""; position: absolute; inset: 6px auto 6px 50%; width: 1px; background: #14151859; }
 
 .loy-card-balance { display: grid; align-content: end; gap: 2px; }
-.loy-card-balance small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #141518a6; }
-.loy-card-balance b { font-family: var(--font-display); font-size: clamp(44px, 4.6vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; }
+.loy-card-balance small { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #141518a6; }
+.loy-card-balance b { font-family: var(--font-display); font-size: clamp(44px, 4.6vw, 60px); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
 .loy-card-balance > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 600; }
-.loy-card-balance em { padding: 2px 9px; font-size: 11px; font-style: normal; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); }
+.loy-card-balance em { padding: 2px 9px; font-size: 11px; font-style: normal; font-weight: 600; color: var(--accent); background: var(--ink); border-radius: var(--radius-pill); }
 .loy-card-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 12px; font-size: 13px; font-weight: 600; letter-spacing: .04em; border-top: 1px solid #14151833; }
 
 /* Opening motion: the card lands, its number rolls up, then light crosses it. */
@@ -66,8 +66,8 @@
 
 /* PARTS ------------------------------------------------------------------------------------------------------ */
 .loy-part { padding-top: 120px; }
-.loy-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
-.loy-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.loy-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.loy-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
 
 
 /* 01 HOW IT WORKS: three steps on one line ----------------------------------------------------------------- */
@@ -76,9 +76,9 @@
 /* The line each step sits on, and its numbered dot. */
 .loy-steps li::before { content: ""; position: absolute; top: 15px; left: 0; right: -32px; height: 1.5px; background: var(--ink); transform-origin: 0 50%; }
 .loy-steps li:last-child::before { right: 0; }
-.loy-step-mark { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 32px; height: 32px; font-size: 12px; font-weight: 700; background: var(--accent); border: 1.5px solid var(--ink); border-radius: 50%; }
-.loy-steps h3 { margin-top: 18px; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
-.loy-step-fact { margin-top: 14px; font-family: var(--font-display); font-size: clamp(52px, 5.8vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
+.loy-step-mark { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 32px; height: 32px; font-size: 12px; font-weight: 600; background: var(--accent); border: 1.5px solid var(--ink); border-radius: 50%; }
+.loy-steps h3 { margin-top: 18px; font-size: 15px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.loy-step-fact { margin-top: 14px; font-family: var(--font-display); font-size: clamp(52px, 5.8vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
 .loy-step-note { margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .loy-step-text { max-width: 22rem; margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--muted); }
 
@@ -90,8 +90,8 @@
 .loy-calc-lead { max-width: 26rem; margin-top: 18px; font-size: 17px; line-height: 1.55; color: #141518b3; }
 
 .loy-slider { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 56px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
-.loy-slider label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.loy-slider-value { margin-top: 6px; font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.loy-slider label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.loy-slider-value { margin-top: 6px; font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 60px); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .loy-slider-ends { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; font-weight: 600; color: #141518a6; }
 
 /* The slider: a dark filled track up to the handle, a pale one after it. */
@@ -107,15 +107,15 @@
 
 /* The dark result box (lime text is fine here: it sits on black). */
 .loy-result { display: grid; align-content: start; padding: 36px 32px 28px; color: var(--on-dark); background: var(--ink); border-radius: var(--radius-card); }
-.loy-result-label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
-.loy-result-big { display: block; margin-top: 8px; font-family: var(--font-display); font-size: clamp(48px, 5.4vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; animation: loy-tick 320ms cubic-bezier(.2, .8, .2, 1); }
+.loy-result-label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
+.loy-result-big { display: block; margin-top: 8px; font-family: var(--font-display); font-size: clamp(48px, 5.4vw, 76px); font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; animation: loy-tick 320ms cubic-bezier(.2, .8, .2, 1); }
 .loy-meter { height: 6px; margin-top: 24px; overflow: hidden; background: var(--ink-raised); border-radius: var(--radius-pill); }
 .loy-meter i { display: block; width: var(--share); min-width: 6px; height: 100%; background: var(--accent); border-radius: inherit; transition: width 300ms cubic-bezier(.2, .8, .2, 1); }
 .loy-meter-note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted-on-dark); }
 .loy-result-rows { margin-top: 24px; }
 .loy-result-rows div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line-dark); }
 .loy-result-rows dt { font-size: 15px; line-height: 1.4; color: var(--muted-on-dark); }
-.loy-result-rows dd { flex: none; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; animation: loy-tick 320ms cubic-bezier(.2, .8, .2, 1); }
+.loy-result-rows dd { flex: none; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; animation: loy-tick 320ms cubic-bezier(.2, .8, .2, 1); }
 @keyframes loy-tick { from { opacity: .3; translate: 0 6px; } }
 
 
@@ -133,7 +133,7 @@
 
 /* CLOSING: the white panel ---------------------------------------------------------------------------------- */
 .loy-close { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; padding: 56px 64px; background: var(--white); border-radius: var(--radius-panel); }
-.loy-close h2 { font-size: clamp(32px, 3.6vw, 48px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.loy-close h2 { font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .loy-close p { max-width: 34rem; margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--muted); }
 .loy-close-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 

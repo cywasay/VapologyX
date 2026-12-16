@@ -66,7 +66,7 @@
 
     /* Unbox */
     .home.motion .is-unbox .product-image { overflow: visible; perspective: 900px; }
-    .home.motion .is-unbox .product-image::before, .home.motion .is-unbox .product-image::after { position: absolute; top: 0; bottom: 0; z-index: 3; display: flex; align-items: center; width: 50%; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.04em; color: var(--ink); background: var(--accent); backface-visibility: hidden; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
+    .home.motion .is-unbox .product-image::before, .home.motion .is-unbox .product-image::after { position: absolute; top: 0; bottom: 0; z-index: 3; display: flex; align-items: center; width: 50%; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; letter-spacing: -.04em; color: var(--ink); background: var(--accent); backface-visibility: hidden; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
     .home.motion .is-unbox .product-image::before { content: "New" / ""; left: 0; justify-content: flex-end; padding-right: .12em; border-radius: 14px 0 0 14px; box-shadow: inset -1px 0 0 #14151830; transform-origin: 0 50%; animation-name: flap-left; }
     .home.motion .is-unbox .product-image::after { content: "in" / ""; right: 0; justify-content: flex-start; padding-left: .12em; border-radius: 0 14px 14px 0; transform-origin: 100% 50%; animation-name: flap-right; }
 
@@ -348,7 +348,7 @@
 .cursor-companion { position: fixed; top: 0; left: 0; z-index: 2147483000; pointer-events: none; opacity: 0; transition: opacity 240ms ease; }
 .cursor-companion[data-shown] { opacity: 1; }
 .cursor-companion > span { position: absolute; display: grid; place-items: center; width: 12px; height: 12px; background: var(--accent); border: 1.5px solid var(--ink); border-radius: 999px; translate: -50% -50%; transition: width 420ms cubic-bezier(.2, .9, .25, 1.2), height 420ms cubic-bezier(.2, .9, .25, 1.2), background 220ms ease, border-color 220ms ease, scale 160ms ease; }
-.cursor-companion b { font-size: 13px; font-weight: 700; letter-spacing: .01em; color: var(--accent); opacity: 0; scale: .5; transition: opacity 200ms ease, scale 300ms cubic-bezier(.2, .9, .25, 1.2); }
+.cursor-companion b { font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--accent); opacity: 0; scale: .5; transition: opacity 200ms ease, scale 300ms cubic-bezier(.2, .9, .25, 1.2); }
 .cursor-companion[data-mode="ring"] > span { width: 44px; height: 44px; background: #f3d87047; }
 .cursor-companion[data-mode="label"] > span { width: 76px; height: 76px; background: var(--ink); border-color: var(--ink); }
 .cursor-companion[data-mode="label"] b { opacity: 1; scale: 1; transition-delay: 80ms; }

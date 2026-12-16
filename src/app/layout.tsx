@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 import { BRAND, MINIMUM_AGE } from "@/lib/products";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
 });
 
+// Only the VapologyX logo text uses Bricolage, to match the official logo.
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${instrumentSans.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${geist.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

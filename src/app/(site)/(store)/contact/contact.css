@@ -11,9 +11,9 @@
 /* A soft raised fill shows behind a row on hover. */
 a.contact-line::before { content: ""; position: absolute; inset: 6px -12px; z-index: -1; background: var(--ink-raised); border-radius: 16px; opacity: 0; scale: .97; transition: opacity 250ms ease, scale 250ms ease; }
 a.contact-line:hover::before { opacity: 1; scale: 1; }
-.contact-line-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.contact-line-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .contact-line-value { display: grid; gap: 3px; min-width: 0; }
-.contact-line-value b { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.contact-line-value b { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .contact-line-value small { font-size: 13px; color: var(--muted-on-dark); }
 .contact-line i { display: grid; place-items: center; width: 44px; height: 44px; font-size: 16px; font-style: normal; border: 1px solid #f6f7f340; border-radius: 50%; transition: color 250ms ease, background 250ms ease, border-color 250ms ease, translate 250ms ease; }
 /* The first row (WhatsApp, or Call when there is no WhatsApp) is the quickest way, so its button is lime. */
@@ -26,7 +26,7 @@ a.contact-line:hover i { translate: 2px -2px; }
 
 .contact-form { display: grid; align-content: start; gap: 18px; padding: 44px 36px 36px; }
 .contact-form-head { margin-bottom: 8px; }
-.contact-form h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.contact-form h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .contact-form-head p { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); }
 .contact-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .contact-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
@@ -48,7 +48,7 @@ a.contact-line:hover i { translate: 2px -2px; }
 /* The pin drops onto the map once the panel has risen in. */
 .contact-find .home-map-pin { animation: contact-pin 700ms cubic-bezier(.3, 1.4, .5, 1) 1100ms both; }
 .contact-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 0 12px 14px; }
-.contact-facts dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.contact-facts dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .contact-facts dd { margin-top: 6px; font-size: 15px; line-height: 1.5; }
 .contact-facts small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 

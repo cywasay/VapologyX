@@ -13,9 +13,9 @@
 /* SHARED --------------------------------------------------------------------------------------------------- */
 .guides-part { padding-top: 120px; }
 .info-hero + .guides-part { padding-top: var(--space-inner); }
-.guides-pill, .guides-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
-.guides-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
-.guides-topic { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.guides-pill, .guides-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.guides-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+.guides-topic { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .guides [id] { scroll-margin-top: 120px; }
 
 
@@ -27,7 +27,7 @@
 .guides-feature-art .art { width: auto; height: 260px; }
 .guides-feature-copy { display: grid; align-content: center; justify-items: start; gap: 20px; padding: 48px 44px; }
 .guides-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.guides-feature h2 { font-size: clamp(34px, 4vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.guides-feature h2 { font-size: clamp(34px, 4vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
 .guides-feature p { max-width: 32rem; font-size: 17px; line-height: 1.6; color: var(--muted); }
 .guides-feature-link { margin-top: 8px; }
 .guides-feature-link i { font-style: normal; transition: translate var(--motion); }
@@ -57,9 +57,9 @@
 .guides-row { position: relative; z-index: 0; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 52px; align-items: center; gap: 28px; padding: 32px 20px 32px 0; border-radius: var(--radius-card); transition: color 300ms ease, padding 400ms cubic-bezier(.2, .8, .2, 1); }
 /* The dark fill that rises on hover, like About's shelf rows. */
 .guides-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; scale: 1 0; transform-origin: 50% 100%; transition: scale 420ms cubic-bezier(.2, .8, .2, 1); }
-.guides-row-num { font-family: var(--font-display); font-size: clamp(44px, 5vw, 68px); font-weight: 800; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color 300ms ease, -webkit-text-stroke-color 300ms ease; }
+.guides-row-num { font-family: var(--font-display); font-size: clamp(44px, 5vw, 68px); font-weight: 700; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color 300ms ease, -webkit-text-stroke-color 300ms ease; }
 .guides-row-copy { display: grid; justify-items: start; gap: 8px; min-width: 0; }
-.guides-row h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; }
+.guides-row h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; }
 .guides-row-text { max-width: 32rem; font-size: 15px; line-height: 1.55; color: var(--muted); transition: color 300ms ease; }
 .guides-row-cta { margin-top: 4px; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .guides-row .guides-topic { transition: color 300ms ease; }
@@ -85,7 +85,7 @@
 .guides-shelves > li:last-child .guides-shelf { margin-right: 0; }
 .guides-shelf-art { display: grid; place-items: center; height: 168px; margin-bottom: 12px; }
 .guides-shelf-art .art { width: auto; height: 100%; transition: rotate 420ms cubic-bezier(.2, .8, .2, 1), scale 420ms cubic-bezier(.2, .8, .2, 1); }
-.guides-shelf-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+.guides-shelf-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -.035em; }
 .guides-shelf-name i { display: grid; place-items: center; flex: none; width: 40px; height: 40px; font-size: 15px; font-style: normal; border: 1.5px solid currentColor; border-radius: 50%; rotate: -45deg; transition: rotate 420ms cubic-bezier(.2, .8, .2, 1), background 300ms ease, border-color 300ms ease; }
 .guides-shelf-text { font-size: 15px; line-height: 1.5; color: var(--muted); }
 @media (hover: hover) {

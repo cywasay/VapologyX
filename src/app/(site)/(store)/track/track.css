@@ -13,9 +13,9 @@
 /* 1. THE FORM: inside the dark panel ------------------------------------------------------------------------ */
 .track-finder { display: grid; gap: 18px; padding: 28px; background: #ffffff08; border: 1px solid #ffffff17; border-radius: 24px; box-shadow: inset 0 1px 0 #ffffff12; animation: track-up 900ms cubic-bezier(.2, .8, .2, 1) 420ms both; }
 .track-field { display: grid; gap: 8px; }
-.track-field label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
+.track-field label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
 .track-field input { width: 100%; min-height: 60px; padding: 14px 18px; font-size: 18px; color: var(--on-dark); background: #ffffff0d; border: 1.5px solid #ffffff29; border-radius: 14px; transition: border-color var(--motion), background var(--motion), box-shadow var(--motion); }
-.track-field input.is-code { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: .06em; }
+.track-field input.is-code { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: .06em; }
 .track-field input::placeholder { color: #ffffff47; }
 .track-field input:hover { border-color: #ffffff4d; }
 .track-field input:focus { outline: none; background: #ffffff12; border-color: var(--accent); box-shadow: 0 0 0 4px #f3d8702e; }
@@ -24,7 +24,7 @@
 .track-field input:-webkit-autofill:focus { box-shadow: 0 0 0 100px #222327 inset, 0 0 0 4px #f3d8702e; }
 .track-field-error { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--danger-on-dark); }
 
-.track-submit { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; margin-top: 4px; padding: 8px 8px 8px 26px; font-size: 16px; font-weight: 700; color: var(--ink); background: var(--accent); border-radius: var(--radius-pill); transition: background var(--motion); }
+.track-submit { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; margin-top: 4px; padding: 8px 8px 8px 26px; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--accent); border-radius: var(--radius-pill); transition: background var(--motion); }
 .track-submit:hover { background: var(--accent-hover); }
 .track-submit:disabled { cursor: progress; background: #f3d870cc; }
 .track-submit i { display: grid; place-items: center; width: 44px; height: 44px; font-size: 18px; font-style: normal; color: var(--accent); background: var(--ink); border-radius: 50%; transition: translate var(--motion); }
@@ -41,13 +41,13 @@
 /* Before a lookup: the four steps in a row, split by fine lines. */
 .track-guide { padding: 44px 36px 36px; animation: track-up 1000ms cubic-bezier(.2, .8, .2, 1) 450ms both; }
 .track-guide-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px; }
-.track-guide-head h2 { max-width: 20ch; font-size: clamp(30px, 3vw, 42px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.track-guide-head h2 { max-width: 20ch; font-size: clamp(30px, 3vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .track-guide-head p { max-width: 24rem; font-size: 16px; line-height: 1.5; color: var(--muted); }
 .track-guide-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 36px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .track-guide-list li { display: grid; align-content: start; gap: 10px; padding: 24px 24px 4px; animation: track-up 800ms cubic-bezier(.2, .8, .2, 1) calc(650ms + var(--k) * 90ms) both; }
 .track-guide-list li:first-child { padding-left: 0; }
 .track-guide-list li + li { border-left: 1px solid var(--line); }
-.track-guide-step { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: 50%; }
+.track-guide-step { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; border-radius: 50%; }
 .track-guide-list li:first-child .track-guide-step { background: var(--accent); border-color: var(--accent); }
 .track-guide-list h3 { font-size: 22px; letter-spacing: -.03em; }
 .track-guide-list p { font-size: 15px; line-height: 1.5; color: var(--muted); }
@@ -59,8 +59,8 @@
 .track-status::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(32rem 20rem at 100% 0%, #f3d8701f, #f3d87000 70%), repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 72px); mask-image: linear-gradient(#000 0 40%, #0000 100%); }
 .track-status :focus-visible { outline-color: var(--accent); }
 .track-status-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.track-status-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.track-status-title { display: flex; align-items: center; gap: 14px; margin-top: 32px; font-size: clamp(34px, 4.2vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.track-status-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.track-status-title { display: flex; align-items: center; gap: 14px; margin-top: 32px; font-size: clamp(34px, 4.2vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .track-status-title i { flex-shrink: 0; width: 14px; height: 14px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 6px #f3d87024; }
 .is-cancelled .track-status-title i { background: var(--danger-on-dark); box-shadow: 0 0 0 6px #ff8a8024; }
 .track-status-note { max-width: 40rem; margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--muted-on-dark); }
@@ -71,13 +71,13 @@
 .track-steps::before { background: #ffffff1f; }
 .track-steps::after { background: var(--accent); transform-origin: 0 50%; scale: var(--p) 1; }
 .track-steps li { display: grid; justify-items: center; align-content: start; gap: 14px; padding-inline: 6px; text-align: center; }
-.track-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; font-size: 14px; font-weight: 700; color: var(--muted-on-dark); background: var(--ink); border: 1.5px solid #ffffff2e; border-radius: 50%; }
+.track-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; font-size: 14px; font-weight: 600; color: var(--muted-on-dark); background: var(--ink); border: 1.5px solid #ffffff2e; border-radius: 50%; }
 .track-dot svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .track-steps .is-done .track-dot { background: var(--accent); border-color: var(--accent); }
 .track-steps .is-current .track-dot { color: var(--ink); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px #f3d87029; }
 .track-step-label { font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--muted-on-dark); }
 .track-steps .is-done .track-step-label { color: var(--on-dark); }
-.track-steps .is-current .track-step-label { font-weight: 700; color: var(--on-dark); }
+.track-steps .is-current .track-step-label { font-weight: 600; color: var(--on-dark); }
 
 
 /* 4. DETAILS AND RECEIPT under the status card -------------------------------------------------------------- */
@@ -100,7 +100,7 @@
 .track-receipt-totals dd { margin: 0; font-weight: 600; text-align: right; }
 .track-receipt-total { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
 .track-receipt-total dt { font-weight: 600; color: var(--ink); }
-.track-receipt-total dd { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.track-receipt-total dd { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
 .track-receipt-note { font-size: 13px; line-height: 1.45; color: var(--muted); }
 .track-points { display: grid; gap: 2px; padding: 12px 14px; font-size: 13px; line-height: 1.4; color: var(--ink); background: var(--accent); border-radius: 12px; }
 .track-points b { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }

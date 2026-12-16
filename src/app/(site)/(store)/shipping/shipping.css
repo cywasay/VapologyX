@@ -25,12 +25,12 @@
 .ship-ends { display: flex; justify-content: space-between; gap: 24px; margin-top: -8px; }
 .ship-ends p { display: grid; gap: 4px; min-width: 0; }
 .ship-ends p:last-child { text-align: right; }
-.ship-ends small, .ship-fees dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
-.ship-ends b { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ship-ends small, .ship-fees dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-dark); }
+.ship-ends b { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
 
 .ship-fees { margin: 0; border-top: 1px solid var(--line-dark); }
 .ship-fees > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line-dark); }
-.ship-fees dd { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+.ship-fees dd { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
 .ship-fees .is-free dd { padding: 4px 14px; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink); background: var(--accent); border-radius: var(--radius-pill); }
 
 /* Opening motion, once on load: the route draws from the store, your door lights up, then the fee rows rise. */
@@ -55,8 +55,8 @@
 
 /* PARTS ------------------------------------------------------------------------------------------------------ */
 .ship-part { padding-top: 120px; }
-.ship-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
-.ship-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.ship-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.ship-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
 
 
 /* 2. 01 AFTER YOU ORDER: the lime panel ------------------------------------------------------------------------ */
@@ -65,7 +65,7 @@
 /* The line that joins the four numbers, from the first to the last. */
 .ship-steps ol::before { content: ""; position: absolute; top: 27px; left: 28px; right: calc((100% - 96px) / 4 - 28px); height: 1.5px; background: var(--ink); transform-origin: 0 50%; }
 .ship-steps li { position: relative; display: grid; align-content: start; gap: 12px; }
-.ship-step-mark { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 14px; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--accent); background: var(--ink); border-radius: 50%; box-shadow: 0 0 0 8px var(--accent); }
+.ship-step-mark { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 14px; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--accent); background: var(--ink); border-radius: 50%; box-shadow: 0 0 0 8px var(--accent); }
 .ship-steps h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.03em; }
 .ship-steps li p { max-width: 18rem; font-size: 16px; line-height: 1.55; color: #141518b3; }
 
@@ -87,7 +87,7 @@
 .ship-rows > li { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 13rem) minmax(0, 1fr); align-items: baseline; gap: 12px 28px; padding-block: 32px; }
 .ship-rows > li::before, .ship-rows > li:last-child::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #14151826; transform-origin: 0 50%; }
 .ship-rows > li:last-child::after { inset: auto 0 0; }
-.ship-row-num { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--muted); }
+.ship-row-num { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--muted); }
 .ship-rows h3 { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
 .ship-rows p { max-width: 34rem; font-size: 17px; line-height: 1.6; color: var(--muted); }
 

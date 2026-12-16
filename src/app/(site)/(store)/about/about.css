@@ -14,8 +14,8 @@
 .about-part { padding-top: 120px; }
 .about-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 48px; }
 .about-split .about-head { position: sticky; top: 120px; }
-.about-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
-.about-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.about-num { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding-inline: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; border-radius: var(--radius-pill); }
+.about-head h2 { margin-top: 18px; font-size: clamp(36px, 4.2vw, 58px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
 
 /* Rows with a fine line above each one and below the last. */
 .about-rows { margin: 0; padding: 0; list-style: none; }
@@ -26,7 +26,7 @@
 
 /* 01 OUR STORY ---------------------------------------------------------------------------------------------- */
 .about-timeline > li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: baseline; gap: 32px; padding-block: 40px; }
-.about-year { position: relative; display: block; font-family: var(--font-display); font-size: clamp(52px, 6.4vw, 92px); font-weight: 800; line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
+.about-year { position: relative; display: block; font-family: var(--font-display); font-size: clamp(52px, 6.4vw, 92px); font-weight: 700; line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
 .about-timeline h3 { font-size: 26px; line-height: 1.15; letter-spacing: -.025em; }
 .about-timeline p { max-width: 32rem; margin-top: 10px; font-size: 17px; line-height: 1.55; color: var(--muted); }
 
@@ -35,7 +35,7 @@
 .about-values { padding: 64px; color: var(--ink); background: var(--accent); border-radius: var(--radius-panel); }
 .about-values ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 40px 32px; margin: 72px 0 0; padding: 0; list-style: none; }
 .about-values li { display: grid; align-content: start; gap: 12px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
-.about-values li > span { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.about-values li > span { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
 .about-values h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; letter-spacing: -.03em; }
 .about-values p { max-width: 22rem; font-size: 16px; line-height: 1.55; color: #141518b3; }
 
@@ -47,9 +47,9 @@
 .about-shelf-art { display: grid; place-items: center; height: 104px; padding: 12px; background: var(--white); border-radius: 18px; transition: background 300ms ease; }
 .about-shelf-art .art { width: auto; height: 100%; transition: rotate 420ms cubic-bezier(.2, .8, .2, 1), scale 420ms cubic-bezier(.2, .8, .2, 1); }
 .about-shelf-copy { display: grid; gap: 6px; }
-.about-shelf h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.about-shelf h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .about-shelf-copy span { max-width: 30rem; font-size: 15px; line-height: 1.5; color: var(--muted); transition: color 300ms ease; }
-.about-shelf-count { padding: 6px 14px; font-size: 13px; font-weight: 700; white-space: nowrap; border: 1.5px solid currentColor; border-radius: var(--radius-pill); transition: color 300ms ease, background 300ms ease, border-color 300ms ease; }
+.about-shelf-count { padding: 6px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; border: 1.5px solid currentColor; border-radius: var(--radius-pill); transition: color 300ms ease, background 300ms ease, border-color 300ms ease; }
 .about-shelf-go { display: grid; place-items: center; width: 52px; height: 52px; font-size: 18px; border: 1.5px solid currentColor; border-radius: 50%; transition: color 300ms ease, background 300ms ease, border-color 300ms ease, rotate 420ms cubic-bezier(.2, .8, .2, 1); rotate: -45deg; }
 @media (hover: hover) {
   .about-shelf:hover { padding-left: 20px; color: var(--on-dark); }

@@ -13,7 +13,7 @@
 .info-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; font-size: 13px; font-weight: 600; background: var(--ink-raised); border-radius: var(--radius-pill); }
 .info-chip i { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 
-.info-title { margin-top: 28px; font-size: clamp(44px, 8.4vw, 118px); font-weight: 800; line-height: .94; letter-spacing: -.05em; text-wrap: balance; }
+.info-title { margin-top: 28px; font-size: clamp(44px, 8.4vw, 118px); font-weight: 700; line-height: .94; letter-spacing: -.05em; text-wrap: balance; }
 .has-side .info-title { font-size: clamp(42px, 5.6vw, 82px); }
 /* Each word is clipped, so it can rise from below its own line. */
 .info-title > span { display: inline-block; padding: .04em 0 .12em; margin: -.04em 0 -.12em; overflow: clip; vertical-align: top; }
