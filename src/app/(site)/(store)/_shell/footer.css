@@ -115,34 +115,36 @@
 /* 5. MOTION ---------------------------------------------------------------------------------------------------
    The dark panel's parts move as they scroll in. The lime panel's letters follow the dark panel's bottom edge
    (--lid): they start rising the moment it passes the bottom of the screen. */
-@supports (animation-timeline: view()) {
-  .site-footer { timeline-scope: --lid; }
-  .footer-body { view-timeline: --lid; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .site-footer { timeline-scope: --lid; }
+    .footer-body { view-timeline: --lid; }
 
-  .footer-help { view-timeline: --ask; }
-  .footer-chip { animation: foot-pop linear both; animation-timeline: --ask; animation-range: cover 4% cover 16%; }
-  .footer-help h2 > span > span { animation: foot-line linear both; animation-timeline: --ask; animation-range: cover 6% cover 22%; }
-  .footer-help h2 > span + span > span { animation-range: cover 10% cover 26%; }
-  .footer-help h2 em::before { transform-origin: 0 50%; animation: foot-swipe linear both; animation-timeline: --ask; animation-range: cover 20% cover 32%; }
-  .footer-help-copy > :is(p, .footer-actions) { animation: foot-up linear both; animation-timeline: --ask; animation-range: cover 14% cover 28%; }
-  .footer-help-copy > .footer-actions { animation-range: cover 18% cover 32%; }
-  /* The chat: the card swings up, the question pops in, the shop types for a moment, then the reply pops in. */
-  .footer-chat { animation: chat-in linear both; animation-timeline: --ask; animation-range: cover 6% cover 26%; }
-  .chat-msg.is-them { animation: bubble linear both; animation-timeline: --ask; animation-range: cover 18% cover 25%; }
-  .chat-typing { display: flex; animation: typing-show linear both; animation-timeline: --ask; animation-range: cover 24% cover 40%; }
-  .chat-msg.is-us { animation: bubble linear both; animation-timeline: --ask; animation-range: cover 37% cover 44%; }
+    .footer-help { view-timeline: --ask; }
+    .footer-chip { animation: foot-pop linear both; animation-timeline: --ask; animation-range: cover 4% cover 16%; }
+    .footer-help h2 > span > span { animation: foot-line linear both; animation-timeline: --ask; animation-range: cover 6% cover 22%; }
+    .footer-help h2 > span + span > span { animation-range: cover 10% cover 26%; }
+    .footer-help h2 em::before { transform-origin: 0 50%; animation: foot-swipe linear both; animation-timeline: --ask; animation-range: cover 20% cover 32%; }
+    .footer-help-copy > :is(p, .footer-actions) { animation: foot-up linear both; animation-timeline: --ask; animation-range: cover 14% cover 28%; }
+    .footer-help-copy > .footer-actions { animation-range: cover 18% cover 32%; }
+    /* The chat: the card swings up, the question pops in, the shop types for a moment, then the reply pops in. */
+    .footer-chat { animation: chat-in linear both; animation-timeline: --ask; animation-range: cover 6% cover 26%; }
+    .chat-msg.is-them { animation: bubble linear both; animation-timeline: --ask; animation-range: cover 18% cover 25%; }
+    .chat-typing { display: flex; animation: typing-show linear both; animation-timeline: --ask; animation-range: cover 24% cover 40%; }
+    .chat-msg.is-us { animation: bubble linear both; animation-timeline: --ask; animation-range: cover 37% cover 44%; }
 
-  /* --c staggers the columns, from the markup: 1 to 3 for the link groups, 4 for the store card. */
-  .footer-brand, .footer-col, .footer-visit { animation: foot-up linear both; animation-timeline: view(); animation-range: entry calc(var(--c, 0) * 8%) entry calc(70% + var(--c, 0) * 8%); }
-  .footer-visit { --c: 4; }
-  .footer-visit { view-timeline: --visit; }
-  .map-pin { animation: footer-pin-drop linear both; animation-timeline: --visit; animation-range: cover 14% cover 30%; }
+    /* --c staggers the columns, from the markup: 1 to 3 for the link groups, 4 for the store card. */
+    .footer-brand, .footer-col, .footer-visit { animation: foot-up linear both; animation-timeline: view(); animation-range: entry calc(var(--c, 0) * 8%) entry calc(70% + var(--c, 0) * 8%); }
+    .footer-visit { --c: 4; }
+    .footer-visit { view-timeline: --visit; }
+    .map-pin { animation: footer-pin-drop linear both; animation-timeline: --visit; animation-range: cover 14% cover 30%; }
 
-  /* The giant letters rise out of the lime one after another, and the X turns as it lands. They start once the
-     dark panel has lifted past them (--from) and take a share of the letter size (--f), so the last one has landed
-     before the page runs out, at every width. */
-  .footer-giant span { animation: giant-rise linear both; animation-timeline: --lid; animation-range: entry-crossing calc(100% + var(--from) + var(--i) * var(--f) * .04) entry-crossing calc(100% + var(--from) + var(--i) * var(--f) * .04 + var(--f) * .42); }
-  .footer-giant .giant-x { animation-name: giant-x; }
+    /* The giant letters rise out of the lime one after another, and the X turns as it lands. They start once the
+       dark panel has lifted past them (--from) and take a share of the letter size (--f), so the last one has landed
+       before the page runs out, at every width. */
+    .footer-giant span { animation: giant-rise linear both; animation-timeline: --lid; animation-range: entry-crossing calc(100% + var(--from) + var(--i) * var(--f) * .04) entry-crossing calc(100% + var(--from) + var(--i) * var(--f) * .04 + var(--f) * .42); }
+    .footer-giant .giant-x { animation-name: giant-x; }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .footer-chip i { animation: chip-ping 2.4s ease-out infinite; }

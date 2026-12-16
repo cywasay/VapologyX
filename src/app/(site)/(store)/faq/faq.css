@@ -82,12 +82,14 @@
 .faq-row:nth-child(-n + 3)::before { animation: faq-draw 1000ms cubic-bezier(.6, 0, .2, 1) calc(520ms + var(--k) * 90ms) both; }
 
 /* Further down: each line draws from the left and its row rises as it scrolls into view. */
-@supports (animation-timeline: view()) {
-  .faq-page .faq-row:nth-child(n + 4)::before, .faq-page .faq-row:nth-child(n + 4):last-child::after { animation: faq-draw linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-  .faq-page .faq-row:nth-child(n + 4) > details { animation: faq-up linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
-  /* The lime panel opens out from slightly inset, then its words rise. */
-  .faq-page .faq-ask { animation: faq-page-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .faq-page :is(.faq-ask-copy > *, .faq-ask-actions) { animation: faq-up linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .faq-page .faq-row:nth-child(n + 4)::before, .faq-page .faq-row:nth-child(n + 4):last-child::after { animation: faq-draw linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .faq-page .faq-row:nth-child(n + 4) > details { animation: faq-up linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
+    /* The lime panel opens out from slightly inset, then its words rise. */
+    .faq-page .faq-ask { animation: faq-page-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .faq-page :is(.faq-ask-copy > *, .faq-ask-actions) { animation: faq-up linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+  }
 }
 
 @keyframes faq-up { from { opacity: 0; translate: 0 32px; } }

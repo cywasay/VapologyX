@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { useAgeVerified } from "@/components/age-gate";
 import { BottleArt, CoilArt, DeviceArt, DisposableArt } from "@/components/art";
-import { usePhoneLayout } from "@/lib/phone-layout";
+import { usePhoneLayout, usePlainPage } from "@/lib/phone-layout";
 import { LIME, type Category } from "@/lib/products";
 
 export type ShelfCounts = Record<Category, number>;
@@ -26,7 +26,8 @@ export function HeroStage({ counts }: { counts: ShelfCounts }) {
   const [move, setMove] = useState<Move>({ active: 0, previous: null, forward: true });
   const [held, setHeld] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
-  const running = !phone && verified && !held;
+  // The shape changes on its own only on a computer. Phones and tablets keep it still.
+  const running = !usePlainPage() && verified && !held;
 
   // The stage leans toward the pointer anywhere over the hero, as if it were a real object on the glass. Only for a
   // mouse or trackpad; the lean itself is CSS (home-motion.css), this just passes where the pointer is, once a frame.

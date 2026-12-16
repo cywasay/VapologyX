@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useAgeVerified } from "@/components/age-gate";
-import { usePhoneLayout } from "@/lib/phone-layout";
+import { usePlainPage } from "@/lib/phone-layout";
 import { CursorCompanion } from "./CursorCompanion";
 // All of the landing page's scroll motion lives in this one file, section by section, so any part can be taken out.
 import "./home-motion.css";
@@ -17,7 +17,7 @@ export const useHomePhase = () => useContext(PhaseContext);
 // Plays the home intro once, after the age check, and not again when the visitor comes back to the page.
 export function HomeMotion({ children }: { children: ReactNode }) {
   const verified = useAgeVerified();
-  const phone = usePhoneLayout();
+  const phone = usePlainPage();
   const [settled, setSettled] = useState(false);
 
   useEffect(() => {

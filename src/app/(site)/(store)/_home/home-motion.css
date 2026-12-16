@@ -2,8 +2,9 @@
    LANDING PAGE MOTION: vapor, heat, liquid and glass.
 
    Every part of the home page acts out what it is about instead of just fading in. Almost all of it is tied
-   to the scroll (scroll-driven animations), so it plays forward and back with the page, never runs ahead of
-   the visitor, and is driven by the browser off the main thread. Moves are transforms, opacity and clips only.
+   to the scroll (scroll-driven animations). ScrollReveal.tsx then moves each one onto the clock, so it plays once,
+   when its part of the page comes into view, and never plays backwards. Moves are transforms, opacity and clips only.
+   Computers only: every effect sits inside @media (min-width: 901px) and (hover: hover) and (pointer: fine).
 
    Browsers without scroll-driven animations (older Firefox) get the plain page: every scroll effect, and
    every layer that only exists for an effect, sits inside @supports (animation-timeline: view()).
@@ -30,11 +31,13 @@
       slides in and its arrow overshoots. (Markup: <Words> inside the h2, .home-heading on the row.) ---------- */
 .home .word { display: inline-block; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; vertical-align: top; }
 .home .word > span { display: inline-block; transform-origin: 0 100%; }
-@supports (animation-timeline: view()) {
-  .home.motion .home-heading { view-timeline: --head; }
-  .home.motion .home-heading .word > span { animation: word-rise linear both; animation-timeline: --head; animation-range: cover calc(2% + var(--w) * 3%) cover calc(18% + var(--w) * 3%); }
-  .home.motion .home-heading > :not(h2) { animation: aside-in linear both; animation-timeline: --head; animation-range: cover 8% cover 24%; }
-  .home.motion .home-heading .view-all i { display: inline-block; animation: arrow-kick linear both; animation-timeline: --head; animation-range: cover 14% cover 30%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .home-heading { view-timeline: --head; }
+    .home.motion .home-heading .word > span { animation: word-rise linear both; animation-timeline: --head; animation-range: cover calc(2% + var(--w) * 3%) cover calc(18% + var(--w) * 3%); }
+    .home.motion .home-heading > :not(h2) { animation: aside-in linear both; animation-timeline: --head; animation-range: cover 8% cover 24%; }
+    .home.motion .home-heading .view-all i { display: inline-block; animation: arrow-kick linear both; animation-timeline: --head; animation-range: cover 14% cover 30%; }
+  }
 }
 @keyframes word-rise { from { translate: 0 112%; rotate: 8deg; } }
 @keyframes aside-in { from { opacity: 0; translate: 36px 0; } }
@@ -49,66 +52,68 @@
       .is-pour   bottles: lime liquid fills up behind the bottle with a moving wave, bubbles rise, then it drains.
       .is-heat   coils: the coil twists into place, a heat glow blooms behind it and a ring pulses out.
       (Markup: the class on the section, set by the row's motion prop.) ---------------------------------------- */
-@supports (animation-timeline: view()) {
-  .home.motion .home-featured .product { view-timeline: --card; animation: card-rise linear both; animation-timeline: view(); animation-range: entry calc(var(--k, 0) * 5%) entry calc(55% + var(--k, 0) * 5%); }
-  .home.motion .home-featured .product-image { overflow: clip; isolation: isolate; }
-  .home.motion .home-featured .product-image::before, .home.motion .home-featured .product-image::after { pointer-events: none; animation-timeline: --card; animation-fill-mode: both; animation-timing-function: linear; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .home-featured .product { view-timeline: --card; animation: card-rise linear both; animation-timeline: view(); animation-range: entry calc(var(--k, 0) * 5%) entry calc(55% + var(--k, 0) * 5%); }
+    .home.motion .home-featured .product-image { overflow: clip; isolation: isolate; }
+    .home.motion .home-featured .product-image::before, .home.motion .home-featured .product-image::after { pointer-events: none; animation-timeline: --card; animation-fill-mode: both; animation-timing-function: linear; }
 
-  /* Power on */
-  .home.motion .is-power .product-image::before, .home.motion .is-power .product-image::after { content: ""; position: absolute; left: 0; right: 0; z-index: 3; height: 50.5%; background: var(--ink); animation-range: cover calc(5% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
-  .home.motion .is-power .product-image::before { top: 0; border-bottom: 2px solid var(--accent); animation-name: screen-top; }
-  .home.motion .is-power .product-image::after { bottom: 0; border-top: 2px solid var(--accent); box-shadow: 0 -8px 22px -4px #f3d870d9, 0 -2px 8px #f3d870; animation-name: screen-bottom; }
-  .home.motion .is-power .product-image .art { animation: screen-art linear both; animation-timeline: --card; animation-range: cover calc(14% + var(--k, 0) * 2%) cover calc(32% + var(--k, 0) * 2%); }
+    /* Power on */
+    .home.motion .is-power .product-image::before, .home.motion .is-power .product-image::after { content: ""; position: absolute; left: 0; right: 0; z-index: 3; height: 50.5%; background: var(--ink); animation-range: cover calc(5% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
+    .home.motion .is-power .product-image::before { top: 0; border-bottom: 2px solid var(--accent); animation-name: screen-top; }
+    .home.motion .is-power .product-image::after { bottom: 0; border-top: 2px solid var(--accent); box-shadow: 0 -8px 22px -4px #f3d870d9, 0 -2px 8px #f3d870; animation-name: screen-bottom; }
+    .home.motion .is-power .product-image .art { animation: screen-art linear both; animation-timeline: --card; animation-range: cover calc(14% + var(--k, 0) * 2%) cover calc(32% + var(--k, 0) * 2%); }
 
-  /* Unbox */
-  .home.motion .is-unbox .product-image { overflow: visible; perspective: 900px; }
-  .home.motion .is-unbox .product-image::before, .home.motion .is-unbox .product-image::after { position: absolute; top: 0; bottom: 0; z-index: 3; display: flex; align-items: center; width: 50%; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.04em; color: var(--ink); background: var(--accent); backface-visibility: hidden; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
-  .home.motion .is-unbox .product-image::before { content: "New" / ""; left: 0; justify-content: flex-end; padding-right: .12em; border-radius: 14px 0 0 14px; box-shadow: inset -1px 0 0 #14151830; transform-origin: 0 50%; animation-name: flap-left; }
-  .home.motion .is-unbox .product-image::after { content: "in" / ""; right: 0; justify-content: flex-start; padding-left: .12em; border-radius: 0 14px 14px 0; transform-origin: 100% 50%; animation-name: flap-right; }
+    /* Unbox */
+    .home.motion .is-unbox .product-image { overflow: visible; perspective: 900px; }
+    .home.motion .is-unbox .product-image::before, .home.motion .is-unbox .product-image::after { position: absolute; top: 0; bottom: 0; z-index: 3; display: flex; align-items: center; width: 50%; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.04em; color: var(--ink); background: var(--accent); backface-visibility: hidden; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
+    .home.motion .is-unbox .product-image::before { content: "New" / ""; left: 0; justify-content: flex-end; padding-right: .12em; border-radius: 14px 0 0 14px; box-shadow: inset -1px 0 0 #14151830; transform-origin: 0 50%; animation-name: flap-left; }
+    .home.motion .is-unbox .product-image::after { content: "in" / ""; right: 0; justify-content: flex-start; padding-left: .12em; border-radius: 0 14px 14px 0; transform-origin: 100% 50%; animation-name: flap-right; }
 
-  /* Price drop */
-  .home.motion .is-drop .product { animation-name: card-drop; }
-  .home.motion .is-drop .badge { transform-origin: 16px 2px; animation: tag-swing linear both; animation-timeline: --card; animation-range: cover calc(10% + var(--k, 0) * 2%) cover calc(34% + var(--k, 0) * 2%); }
-  .home.motion .is-drop .price-was { position: relative; text-decoration: none; }
-  .home.motion .is-drop .price-was::after { content: ""; position: absolute; top: 54%; left: -2px; right: -2px; height: 1.5px; background: currentColor; transform-origin: 0 50%; animation: strike linear both; animation-timeline: --card; animation-range: cover calc(20% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
+    /* Price drop */
+    .home.motion .is-drop .product { animation-name: card-drop; }
+    .home.motion .is-drop .badge { transform-origin: 16px 2px; animation: tag-swing linear both; animation-timeline: --card; animation-range: cover calc(10% + var(--k, 0) * 2%) cover calc(34% + var(--k, 0) * 2%); }
+    .home.motion .is-drop .price-was { position: relative; text-decoration: none; }
+    .home.motion .is-drop .price-was::after { content: ""; position: absolute; top: 54%; left: -2px; right: -2px; height: 1.5px; background: currentColor; transform-origin: 0 50%; animation: strike linear both; animation-timeline: --card; animation-range: cover calc(20% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
 
-  /* Puff */
-  .home.motion .is-puff .product-image::after {
-    content: ""; position: absolute; inset: -16% -22%; z-index: 3;
-    background:
-      radial-gradient(30% 26% at 34% 64%, #fffffff2, #fff0),
-      radial-gradient(34% 28% at 64% 58%, #f7fbdff0, #f7fbdf00),
-      radial-gradient(30% 26% at 50% 40%, #ffffffe6, #fff0),
-      radial-gradient(22% 18% at 24% 42%, #ffffffc4, #fff0),
-      radial-gradient(22% 18% at 77% 36%, #ffffffbc, #fff0),
-      radial-gradient(40% 30% at 50% 78%, #ffffffd0, #fff0);
-    animation-name: puff; animation-range: cover calc(4% + var(--k, 0) * 2%) cover calc(36% + var(--k, 0) * 2%);
+    /* Puff */
+    .home.motion .is-puff .product-image::after {
+      content: ""; position: absolute; inset: -16% -22%; z-index: 3;
+      background:
+        radial-gradient(30% 26% at 34% 64%, #fffffff2, #fff0),
+        radial-gradient(34% 28% at 64% 58%, #f7fbdff0, #f7fbdf00),
+        radial-gradient(30% 26% at 50% 40%, #ffffffe6, #fff0),
+        radial-gradient(22% 18% at 24% 42%, #ffffffc4, #fff0),
+        radial-gradient(22% 18% at 77% 36%, #ffffffbc, #fff0),
+        radial-gradient(40% 30% at 50% 78%, #ffffffd0, #fff0);
+      animation-name: puff; animation-range: cover calc(4% + var(--k, 0) * 2%) cover calc(36% + var(--k, 0) * 2%);
+    }
+    .home.motion .is-puff .product-image .art { animation: emerge linear both; animation-timeline: --card; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
+
+    /* Pour */
+    .home.motion .is-pour .product-image .art { position: relative; z-index: 1; }
+    .home.motion .is-pour .product-image::before {
+      content: ""; position: absolute; bottom: 0; left: 0; z-index: 0; width: 200%; height: 112%;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M0 8Q15 0 30 8T60 8T90 8T120 8V16H0Z' fill='%23e8f78b'/%3E%3C/svg%3E") 0 0 / 120px 16px repeat-x,
+        linear-gradient(var(--accent), var(--accent)) 0 15px / 100% 100% no-repeat;
+      animation-name: pour; animation-range: cover calc(4% + var(--k, 0) * 2%) cover calc(40% + var(--k, 0) * 2%);
+    }
+    .home.motion .is-pour .product-image::after {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(5px 5px at 30% 82%, #fff0 45%, #ffffffe0 55%, #fff0 75%),
+        radial-gradient(4px 4px at 64% 90%, #fff0 45%, #ffffffe0 55%, #fff0 75%),
+        radial-gradient(6px 6px at 47% 96%, #fff0 45%, #ffffffd0 55%, #fff0 75%),
+        radial-gradient(3px 3px at 72% 76%, #fff0 40%, #ffffffd0 55%, #fff0 75%);
+      animation-name: bubbles; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(34% + var(--k, 0) * 2%);
+    }
+
+    /* Heat */
+    .home.motion .is-heat .product-image .art { position: relative; z-index: 1; transform-origin: 50% 55%; animation: coil-twist linear both; animation-timeline: --card; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(26% + var(--k, 0) * 2%); }
+    .home.motion .is-heat .product-image::before { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 125%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #ffd79a, #ffab66 16%, #fbefc4 42%, #f3d87000 72%); translate: -50% -50%; animation-name: heat-glow; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(38% + var(--k, 0) * 2%); }
+    .home.motion .is-heat .product-image::after { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 46%; aspect-ratio: 1; border: 2px solid #f6a564; border-radius: 50%; translate: -50% -50%; animation-name: heat-ring; animation-range: cover calc(18% + var(--k, 0) * 2%) cover calc(36% + var(--k, 0) * 2%); }
   }
-  .home.motion .is-puff .product-image .art { animation: emerge linear both; animation-timeline: --card; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(30% + var(--k, 0) * 2%); }
-
-  /* Pour */
-  .home.motion .is-pour .product-image .art { position: relative; z-index: 1; }
-  .home.motion .is-pour .product-image::before {
-    content: ""; position: absolute; bottom: 0; left: 0; z-index: 0; width: 200%; height: 112%;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M0 8Q15 0 30 8T60 8T90 8T120 8V16H0Z' fill='%23e8f78b'/%3E%3C/svg%3E") 0 0 / 120px 16px repeat-x,
-      linear-gradient(var(--accent), var(--accent)) 0 15px / 100% 100% no-repeat;
-    animation-name: pour; animation-range: cover calc(4% + var(--k, 0) * 2%) cover calc(40% + var(--k, 0) * 2%);
-  }
-  .home.motion .is-pour .product-image::after {
-    content: ""; position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(5px 5px at 30% 82%, #fff0 45%, #ffffffe0 55%, #fff0 75%),
-      radial-gradient(4px 4px at 64% 90%, #fff0 45%, #ffffffe0 55%, #fff0 75%),
-      radial-gradient(6px 6px at 47% 96%, #fff0 45%, #ffffffd0 55%, #fff0 75%),
-      radial-gradient(3px 3px at 72% 76%, #fff0 40%, #ffffffd0 55%, #fff0 75%);
-    animation-name: bubbles; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(34% + var(--k, 0) * 2%);
-  }
-
-  /* Heat */
-  .home.motion .is-heat .product-image .art { position: relative; z-index: 1; transform-origin: 50% 55%; animation: coil-twist linear both; animation-timeline: --card; animation-range: cover calc(6% + var(--k, 0) * 2%) cover calc(26% + var(--k, 0) * 2%); }
-  .home.motion .is-heat .product-image::before { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 125%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #ffd79a, #ffab66 16%, #fbefc4 42%, #f3d87000 72%); translate: -50% -50%; animation-name: heat-glow; animation-range: cover calc(12% + var(--k, 0) * 2%) cover calc(38% + var(--k, 0) * 2%); }
-  .home.motion .is-heat .product-image::after { content: ""; position: absolute; top: 52%; left: 50%; z-index: 0; width: 46%; aspect-ratio: 1; border: 2px solid #f6a564; border-radius: 50%; translate: -50% -50%; animation-name: heat-ring; animation-range: cover calc(18% + var(--k, 0) * 2%) cover calc(36% + var(--k, 0) * 2%); }
 }
 @keyframes card-rise { from { opacity: 0; translate: 0 56px; } }
 @keyframes screen-top { 0%, 34% { translate: 0 0; } 100% { translate: 0 -104%; } }
@@ -130,13 +135,15 @@
 
 /* 3. BRANDS: the tiles flip down one after another like a departure board, each one dark while it is still
       turning and lighting up as it lands. (Markup: --k on each tile, from BrandTiles.) ------------------------ */
-@supports (animation-timeline: view()) {
-  .home.motion .home-brands { view-timeline: --brands; }
-  .home.motion .home-brands .brand-grid { perspective: 1100px; }
-  /* --at: when this tile starts. Across a row the tiles follow each other; each grid row waits until it is on screen. */
-  .home.motion .home-brands .brand-grid li { --at: calc(var(--k, 0) * 2.6%); transform-origin: 50% 0; animation: flap-down linear both; animation-timeline: --brands; animation-range: cover calc(4% + var(--at) + var(--at-row, 0%)) cover calc(18% + var(--at) + var(--at-row, 0%)); }
-  .home.motion .home-brands .brand-grid a { position: relative; isolation: isolate; }
-  .home.motion .home-brands .brand-grid a::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--ink); border-radius: inherit; pointer-events: none; animation: flap-shade linear both; animation-timeline: --brands; animation-range: cover calc(4% + var(--at) + var(--at-row, 0%)) cover calc(18% + var(--at) + var(--at-row, 0%)); }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .home-brands { view-timeline: --brands; }
+    .home.motion .home-brands .brand-grid { perspective: 1100px; }
+    /* --at: when this tile starts. Across a row the tiles follow each other; each grid row waits until it is on screen. */
+    .home.motion .home-brands .brand-grid li { --at: calc(var(--k, 0) * 2.6%); transform-origin: 50% 0; animation: flap-down linear both; animation-timeline: --brands; animation-range: cover calc(4% + var(--at) + var(--at-row, 0%)) cover calc(18% + var(--at) + var(--at-row, 0%)); }
+    .home.motion .home-brands .brand-grid a { position: relative; isolation: isolate; }
+    .home.motion .home-brands .brand-grid a::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--ink); border-radius: inherit; pointer-events: none; animation: flap-shade linear both; animation-timeline: --brands; animation-range: cover calc(4% + var(--at) + var(--at-row, 0%)) cover calc(18% + var(--at) + var(--at-row, 0%)); }
+  }
 }
 @media (min-width: 1001px) {
   .home .home-brands .brand-grid li:nth-child(4n + 1) { --at: 0%; }
@@ -161,23 +168,18 @@
       wake up. Everywhere else the steps scroll normally and each number spins in and draws its line on.
       (Markup: .steps-scroll, .steps-pin, .steps-board and .steps-track in HowItWorks.) ------------------------ */
 .home .steps-track { display: none; }
-@supports (animation-timeline: view()) {
-  .home.motion .steps-board { animation: pill-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .home.motion .step-list li { view-timeline: --step; }
-  .home.motion .step-number { position: relative; z-index: 1; isolation: isolate; animation: step-spin linear both; animation-timeline: --step; animation-range: cover calc(10% + var(--d) * 6%) cover calc(22% + var(--d) * 6%); }
-  .home.motion .step-list li > div { animation: step-wake linear both; animation-timeline: --step; animation-range: cover calc(12% + var(--d) * 6%) cover calc(28% + var(--d) * 6%); }
-  .home.motion .step-list li:not(:last-child)::after { transform-origin: 0 50%; animation: line-on linear both; animation-timeline: --step; animation-range: cover calc(16% + var(--d) * 6%) cover calc(28% + var(--d) * 6%); }
-}
-@media (max-width: 900px) {
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   @supports (animation-timeline: view()) {
-    .home.motion .step-list li:not(:last-child)::after { transform-origin: 50% 0; animation-name: line-down; }
+    .home.motion .steps-board { animation: pill-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .home.motion .step-list li { view-timeline: --step; }
+    .home.motion .step-number { position: relative; z-index: 1; isolation: isolate; animation: step-spin linear both; animation-timeline: --step; animation-range: cover calc(10% + var(--d) * 6%) cover calc(22% + var(--d) * 6%); }
+    .home.motion .step-list li > div { animation: step-wake linear both; animation-timeline: --step; animation-range: cover calc(12% + var(--d) * 6%) cover calc(28% + var(--d) * 6%); }
+    .home.motion .step-list li:not(:last-child)::after { transform-origin: 0 50%; animation: line-on linear both; animation-timeline: --step; animation-range: cover calc(16% + var(--d) * 6%) cover calc(28% + var(--d) * 6%); }
   }
 }
 @media (min-width: 1000px) and (min-height: 640px) and (hover: hover) {
   @supports (animation-timeline: view()) {
-    .home.motion .steps-scroll { height: 210vh; view-timeline: --journey; }
-    /* The heading and steps hold in the middle of the screen at their own height, so nothing blank is left above or below. */
-    .home.motion .steps-pin { position: sticky; top: max(104px, calc(50vh - 190px)); }
+    .home.motion .steps-scroll { view-timeline: --journey; }
     .home.motion .steps-board { position: relative; }
     .home.motion .steps-track { position: absolute; top: calc(40px + 27px); left: calc(40px + 28px); z-index: 0; display: block; width: calc((100% - 80px - 2 * var(--space-group)) * 2 / 3 + 2 * var(--space-group)); height: 2px; background: repeating-linear-gradient(90deg, #14151840 0 6px, transparent 6px 12px); }
     .home.motion .steps-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; animation: journey-fill linear both; animation-timeline: --journey; animation-range: contain 8% contain 88%; }
@@ -192,7 +194,6 @@
 @keyframes step-spin { 0% { scale: 0; rotate: -150deg; } 70% { scale: 1.14; } 100% { scale: 1; rotate: 0deg; } }
 @keyframes step-wake { from { opacity: 0; translate: 0 22px; } }
 @keyframes line-on { from { scale: 0 1; } }
-@keyframes line-down { from { scale: 1 0; } }
 @keyframes journey-fill { from { scale: 0 1; } }
 @keyframes journey-ride { from { translate: 0 0; } to { translate: 100% 0; } }
 @keyframes parcel-bump { 0%, 50%, 100% { translate: 0 0; rotate: 0deg; } 14%, 64% { translate: 0 -7px; rotate: -10deg; } 30%, 80% { translate: 0 0; rotate: 4deg; } }
@@ -203,15 +204,17 @@
 /* 5. PAYMENT GLASS: the black glass stands up out of the page, a streak of light slides across it as it passes,
       the headline rises word by word and the two ways to pay are dealt out of one stack, like cards from a
       wallet. ----------------------------------------------------------------------------------------------- */
-@supports (animation-timeline: view()) {
-  .home.motion .pay-panel { view-timeline: --pay; transform-origin: 50% 100%; animation: slab-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-  .home.motion .pay-panel::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; z-index: 0; width: 36%; background: linear-gradient(100deg, #fff0 18%, #ffffff17 40%, #ffffff38 50%, #ffffff12 60%, #fff0 82%); rotate: 12deg; pointer-events: none; animation: glass-sheen linear both; animation-timeline: --pay; animation-range: cover 8% cover 82%; }
-  .home.motion .pay-copy .word > span { animation: word-rise linear both; animation-timeline: --pay; animation-range: cover calc(8% + var(--w) * 2.4%) cover calc(22% + var(--w) * 2.4%); }
-  .home.motion .pay-copy > :not(h2) { animation: from-left linear both; animation-timeline: --pay; animation-range: cover calc(10% + var(--i, 0) * 4%) cover calc(24% + var(--i, 0) * 4%); }
-  .home.motion .pay-copy > :nth-child(3) { --i: 1; }
-  .home.motion .pay-copy > :nth-child(4) { --i: 2; }
-  .home.motion .pay-methods li { --from-y: 0px; animation: wallet-deal linear both; animation-timeline: --pay; animation-range: cover calc(14% + var(--i, 0) * 5%) cover calc(32% + var(--i, 0) * 5%); }
-  .home.motion .pay-methods li:nth-child(2) { --i: 1; --from-y: calc(-100% - var(--space-inner)); }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .pay-panel { view-timeline: --pay; transform-origin: 50% 100%; animation: slab-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .home.motion .pay-panel::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; z-index: 0; width: 36%; background: linear-gradient(100deg, #fff0 18%, #ffffff17 40%, #ffffff38 50%, #ffffff12 60%, #fff0 82%); rotate: 12deg; pointer-events: none; animation: glass-sheen linear both; animation-timeline: --pay; animation-range: cover 8% cover 82%; }
+    .home.motion .pay-copy .word > span { animation: word-rise linear both; animation-timeline: --pay; animation-range: cover calc(8% + var(--w) * 2.4%) cover calc(22% + var(--w) * 2.4%); }
+    .home.motion .pay-copy > :not(h2) { animation: from-left linear both; animation-timeline: --pay; animation-range: cover calc(10% + var(--i, 0) * 4%) cover calc(24% + var(--i, 0) * 4%); }
+    .home.motion .pay-copy > :nth-child(3) { --i: 1; }
+    .home.motion .pay-copy > :nth-child(4) { --i: 2; }
+    .home.motion .pay-methods li { --from-y: 0px; animation: wallet-deal linear both; animation-timeline: --pay; animation-range: cover calc(14% + var(--i, 0) * 5%) cover calc(32% + var(--i, 0) * 5%); }
+    .home.motion .pay-methods li:nth-child(2) { --i: 1; --from-y: calc(-100% - var(--space-inner)); }
+  }
 }
 @keyframes slab-up { from { opacity: .4; transform: perspective(1600px) rotateX(26deg) scale(.9); } }
 @keyframes glass-sheen { from { translate: -150% 0; } to { translate: 340% 0; } }
@@ -224,18 +227,20 @@
 .home .why-icon { position: relative; }
 .home .why-icon svg { overflow: visible; }
 .home .why-dot { fill: var(--ink); stroke: none; }
-@supports (animation-timeline: view()) {
-  .home.motion .why-list { perspective: 1200px; }
-  .home.motion .why-list li { view-timeline: --why; transform-origin: 50% 100%; animation: card-stand linear both; animation-timeline: view(); animation-range: entry calc(var(--d) * 10%) entry calc(65% + var(--d) * 10%); }
-  .home.motion .why-icon { animation: tile-pop linear both; animation-timeline: --why; animation-range: cover calc(10% + var(--d) * 3%) cover calc(22% + var(--d) * 3%); }
-  .home.motion .why-icon [pathLength] { stroke-dasharray: 1; animation: draw-on linear both; animation-timeline: --why; animation-range: cover calc(12% + var(--d) * 3%) cover calc(28% + var(--d) * 3%); }
-  .home.motion .why-icon .why-tick { animation-range: cover calc(27% + var(--d) * 3%) cover calc(35% + var(--d) * 3%); }
-  .home.motion .why-rays { transform-box: view-box; transform-origin: 12px 9px; animation: rays-out linear both; animation-timeline: --why; animation-range: cover calc(27% + var(--d) * 3%) cover calc(38% + var(--d) * 3%); }
-  .home.motion .is-icon-1 .why-icon::after { content: ""; position: absolute; inset: -5px; border: 2px solid var(--accent); border-radius: 20px; animation: glow-out linear both; animation-timeline: --why; animation-range: cover calc(28% + var(--d) * 3%) cover calc(42% + var(--d) * 3%); }
-  .home.motion .why-dot { transform-box: fill-box; transform-origin: center; animation: dot-hop linear both; animation-timeline: --why; animation-range: cover calc(27% + var(--dot) * 3% + var(--d) * 3%) cover calc(33% + var(--dot) * 3% + var(--d) * 3%); }
-  .home.motion .why-list li:hover .why-dot { animation: typing 1s ease-in-out infinite; animation-delay: calc(var(--dot) * 140ms); }
-  .home.motion .why-list li:hover .why-rays { animation: rays-pulse 1.2s ease-in-out infinite; }
-  .home.motion .why-list li:hover .why-tick { animation: draw-on 520ms cubic-bezier(.3, .7, .2, 1) both; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .why-list { perspective: 1200px; }
+    .home.motion .why-list li { view-timeline: --why; transform-origin: 50% 100%; animation: card-stand linear both; animation-timeline: view(); animation-range: entry calc(var(--d) * 10%) entry calc(65% + var(--d) * 10%); }
+    .home.motion .why-icon { animation: tile-pop linear both; animation-timeline: --why; animation-range: cover calc(10% + var(--d) * 3%) cover calc(22% + var(--d) * 3%); }
+    .home.motion .why-icon [pathLength] { stroke-dasharray: 1; animation: draw-on linear both; animation-timeline: --why; animation-range: cover calc(12% + var(--d) * 3%) cover calc(28% + var(--d) * 3%); }
+    .home.motion .why-icon .why-tick { animation-range: cover calc(27% + var(--d) * 3%) cover calc(35% + var(--d) * 3%); }
+    .home.motion .why-rays { transform-box: view-box; transform-origin: 12px 9px; animation: rays-out linear both; animation-timeline: --why; animation-range: cover calc(27% + var(--d) * 3%) cover calc(38% + var(--d) * 3%); }
+    .home.motion .is-icon-1 .why-icon::after { content: ""; position: absolute; inset: -5px; border: 2px solid var(--accent); border-radius: 20px; animation: glow-out linear both; animation-timeline: --why; animation-range: cover calc(28% + var(--d) * 3%) cover calc(42% + var(--d) * 3%); }
+    .home.motion .why-dot { transform-box: fill-box; transform-origin: center; animation: dot-hop linear both; animation-timeline: --why; animation-range: cover calc(27% + var(--dot) * 3% + var(--d) * 3%) cover calc(33% + var(--dot) * 3% + var(--d) * 3%); }
+    .home.motion .why-list li:hover .why-dot { animation: typing 1s ease-in-out infinite; animation-delay: calc(var(--dot) * 140ms); }
+    .home.motion .why-list li:hover .why-rays { animation: rays-pulse 1.2s ease-in-out infinite; }
+    .home.motion .why-list li:hover .why-tick { animation: draw-on 520ms cubic-bezier(.3, .7, .2, 1) both; }
+  }
 }
 @keyframes card-stand { from { opacity: 0; rotate: x 34deg; translate: 0 60px; } }
 @keyframes tile-pop { 0% { scale: 0; rotate: -24deg; } 70% { scale: 1.16; } 100% { scale: 1; rotate: 0deg; } }
@@ -255,18 +260,20 @@
 .home .roll-size { visibility: hidden; }
 .home .roll-strip { position: absolute; top: 0; left: -1em; right: -1em; display: flex; flex-direction: column; align-items: center; translate: 0 calc((-10 - var(--n)) * 1.05em); }
 .home .roll-strip > span { height: 1.05em; }
-@supports (animation-timeline: view()) {
-  .home.motion .loyalty-panel { view-timeline: --loyalty; animation: circle-open linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
-  .home.motion .loyalty-panel::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; z-index: 0; width: 32%; background: linear-gradient(100deg, #fff0 18%, #ffffff40 44%, #ffffff8c 50%, #ffffff33 56%, #fff0 82%); rotate: 12deg; pointer-events: none; animation: glass-sheen linear both; animation-timeline: --loyalty; animation-range: cover 22% cover 86%; }
-  .home.motion .loyalty-copy .home-chip { animation: chip-pop linear both; animation-timeline: --loyalty; animation-range: cover 10% cover 20%; }
-  .home.motion .loyalty-copy .word > span { animation: word-rise linear both; animation-timeline: --loyalty; animation-range: cover calc(14% + var(--w) * 2.4%) cover calc(28% + var(--w) * 2.4%); }
-  .home.motion .loyalty-copy > :is(p, a) { animation: from-left linear both; animation-timeline: --loyalty; animation-range: cover 20% cover 34%; }
-  .home.motion .loyalty-copy > a { animation-range: cover 24% cover 38%; }
-  .home.motion .loyalty-facts { perspective: 900px; }
-  .home.motion .loyalty-facts div { view-timeline: --fact; transform-origin: 50% 100%; animation: fact-up linear both; animation-timeline: --loyalty; animation-range: cover calc(20% + var(--i, 0) * 4%) cover calc(34% + var(--i, 0) * 4%); }
-  .home.motion .loyalty-facts div:nth-child(2) { --i: 1; }
-  .home.motion .loyalty-facts div:nth-child(3) { --i: 2; }
-  .home.motion .roll-strip { animation: roll linear both; animation-timeline: --fact; animation-range: cover calc(16% + var(--p) * 3%) cover calc(40% + var(--p) * 3%); }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .loyalty-panel { view-timeline: --loyalty; animation: circle-open linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .home.motion .loyalty-panel::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; z-index: 0; width: 32%; background: linear-gradient(100deg, #fff0 18%, #ffffff40 44%, #ffffff8c 50%, #ffffff33 56%, #fff0 82%); rotate: 12deg; pointer-events: none; animation: glass-sheen linear both; animation-timeline: --loyalty; animation-range: cover 22% cover 86%; }
+    .home.motion .loyalty-copy .home-chip { animation: chip-pop linear both; animation-timeline: --loyalty; animation-range: cover 10% cover 20%; }
+    .home.motion .loyalty-copy .word > span { animation: word-rise linear both; animation-timeline: --loyalty; animation-range: cover calc(14% + var(--w) * 2.4%) cover calc(28% + var(--w) * 2.4%); }
+    .home.motion .loyalty-copy > :is(p, a) { animation: from-left linear both; animation-timeline: --loyalty; animation-range: cover 20% cover 34%; }
+    .home.motion .loyalty-copy > a { animation-range: cover 24% cover 38%; }
+    .home.motion .loyalty-facts { perspective: 900px; }
+    .home.motion .loyalty-facts div { view-timeline: --fact; transform-origin: 50% 100%; animation: fact-up linear both; animation-timeline: --loyalty; animation-range: cover calc(20% + var(--i, 0) * 4%) cover calc(34% + var(--i, 0) * 4%); }
+    .home.motion .loyalty-facts div:nth-child(2) { --i: 1; }
+    .home.motion .loyalty-facts div:nth-child(3) { --i: 2; }
+    .home.motion .roll-strip { animation: roll linear both; animation-timeline: --fact; animation-range: cover calc(16% + var(--p) * 3%) cover calc(40% + var(--p) * 3%); }
+  }
 }
 @keyframes circle-open { from { clip-path: circle(2.5% at 11% 16%); } to { clip-path: circle(142% at 11% 16%); } }
 @keyframes chip-pop { 0% { opacity: 0; scale: .3; } 70% { opacity: 1; scale: 1.12; } 100% { scale: 1; } }
@@ -277,20 +284,15 @@
 /* 8. REVIEWS: the three cards start as one hand, the dark card on top, and deal out into the row; the quote
       mark swings down, then each card's five stars light one by one. (Markup: a span per star.) ------------- */
 .home .review-stars i { display: inline-block; font-style: normal; }
-@supports (animation-timeline: view()) {
-  .home.motion .review-list { view-timeline: --reviews; }
-  .home.motion .review-list li { view-timeline: --review; animation: deal-out linear both; animation-timeline: --reviews; animation-range: cover 2% cover 30%; }
-  .home.motion .review-list li:nth-child(3n + 1) { --from-x: calc(100% + var(--space-inner)); --from-r: -8deg; z-index: 1; }
-  .home.motion .review-list li:nth-child(3n + 2) { --from-x: 0px; --from-r: 0deg; z-index: 2; }
-  .home.motion .review-list li:nth-child(3n) { --from-x: calc(-100% - var(--space-inner)); --from-r: 8deg; z-index: 0; }
-  .home.motion .review-list li::before { transform-origin: 70% 30%; animation: quote-swing linear both; animation-timeline: --review; animation-range: cover 14% cover 32%; }
-  .home.motion .review-stars i { animation: star-pop linear both; animation-timeline: --review; animation-range: cover calc(18% + var(--s) * 2.4%) cover calc(25% + var(--s) * 2.4%); }
-}
-@media (max-width: 900px) {
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   @supports (animation-timeline: view()) {
-    .home.motion .review-list li { animation-timeline: view(); animation-range: entry 0% entry 75%; }
-    .home.motion .review-list li:nth-child(odd) { --from-x: -56px; --from-r: -5deg; }
-    .home.motion .review-list li:nth-child(even) { --from-x: 56px; --from-r: 5deg; }
+    .home.motion .review-list { view-timeline: --reviews; }
+    .home.motion .review-list li { view-timeline: --review; animation: deal-out linear both; animation-timeline: --reviews; animation-range: cover 2% cover 30%; }
+    .home.motion .review-list li:nth-child(3n + 1) { --from-x: calc(100% + var(--space-inner)); --from-r: -8deg; z-index: 1; }
+    .home.motion .review-list li:nth-child(3n + 2) { --from-x: 0px; --from-r: 0deg; z-index: 2; }
+    .home.motion .review-list li:nth-child(3n) { --from-x: calc(-100% - var(--space-inner)); --from-r: 8deg; z-index: 0; }
+    .home.motion .review-list li::before { transform-origin: 70% 30%; animation: quote-swing linear both; animation-timeline: --review; animation-range: cover 14% cover 32%; }
+    .home.motion .review-stars i { animation: star-pop linear both; animation-timeline: --review; animation-range: cover calc(18% + var(--s) * 2.4%) cover calc(25% + var(--s) * 2.4%); }
   }
 }
 @keyframes deal-out { 0% { opacity: 0; translate: var(--from-x) 70px; rotate: var(--from-r); } 24% { opacity: 1; translate: var(--from-x) 34px; rotate: var(--from-r); } 100% { opacity: 1; translate: 0 0; rotate: 0deg; } }
@@ -300,18 +302,20 @@
 
 /* 9. QUESTIONS: the questions unfold downwards one under another like folded paper, and the help card pops up
       from its corner like a chat bubble while its lime sun rises. ------------------------------------------- */
-@supports (animation-timeline: view()) {
-  .home.motion .home-faq .faq { view-timeline: --faq; perspective: 1400px; }
-  .home.motion .home-faq .faq details { transform-origin: 50% 0; animation: unfold linear both; animation-timeline: --faq; animation-range: cover calc(6% + var(--i, 0) * 3.5%) cover calc(20% + var(--i, 0) * 3.5%); }
-  .home.motion .home-faq .faq details:nth-child(2) { --i: 1; }
-  .home.motion .home-faq .faq details:nth-child(3) { --i: 2; }
-  .home.motion .home-faq .faq details:nth-child(4) { --i: 3; }
-  .home.motion .home-faq .faq-help { view-timeline: --help; transform-origin: 0 100%; animation: bubble-pop linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-  .home.motion .home-faq .faq-help::before { animation: sun-rise linear both; animation-timeline: --help; animation-range: cover 14% cover 40%; }
-  .home.motion .home-faq .faq-help > * { animation: step-wake linear both; animation-timeline: --help; animation-range: cover calc(14% + var(--i, 0) * 3%) cover calc(28% + var(--i, 0) * 3%); }
-  .home.motion .home-faq .faq-help > :nth-child(2) { --i: 1; }
-  .home.motion .home-faq .faq-help > :nth-child(3) { --i: 2; }
-  .home.motion .home-faq .faq-help > :nth-child(4) { --i: 3; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home.motion .home-faq .faq { view-timeline: --faq; perspective: 1400px; }
+    .home.motion .home-faq .faq details { transform-origin: 50% 0; animation: unfold linear both; animation-timeline: --faq; animation-range: cover calc(6% + var(--i, 0) * 3.5%) cover calc(20% + var(--i, 0) * 3.5%); }
+    .home.motion .home-faq .faq details:nth-child(2) { --i: 1; }
+    .home.motion .home-faq .faq details:nth-child(3) { --i: 2; }
+    .home.motion .home-faq .faq details:nth-child(4) { --i: 3; }
+    .home.motion .home-faq .faq-help { view-timeline: --help; transform-origin: 0 100%; animation: bubble-pop linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .home.motion .home-faq .faq-help::before { animation: sun-rise linear both; animation-timeline: --help; animation-range: cover 14% cover 40%; }
+    .home.motion .home-faq .faq-help > * { animation: step-wake linear both; animation-timeline: --help; animation-range: cover calc(14% + var(--i, 0) * 3%) cover calc(28% + var(--i, 0) * 3%); }
+    .home.motion .home-faq .faq-help > :nth-child(2) { --i: 1; }
+    .home.motion .home-faq .faq-help > :nth-child(3) { --i: 2; }
+    .home.motion .home-faq .faq-help > :nth-child(4) { --i: 3; }
+  }
 }
 @keyframes unfold { 0% { opacity: 0; rotate: x -88deg; } 55% { opacity: 1; rotate: x 9deg; } 78% { rotate: x -3deg; } 100% { rotate: x 0deg; } }
 @keyframes bubble-pop { 0% { opacity: 0; scale: .3; rotate: -7deg; } 68% { opacity: 1; scale: 1.04; rotate: 1deg; } 100% { scale: 1; rotate: 0deg; } }
@@ -352,16 +356,4 @@
 .cursor-companion[data-pressed] > span { scale: .82; }
 
 
-/* 13. PHONES: the slides, flips, rolls and product effects all stay, but the panel openings (clips, which would
-       repaint while scrolling) and the hero vapor are left out, and product cards still show at once, as before. */
-@media (width < 600px) and (hover: none) and (pointer: coarse) {
-  .home.motion :is(.steps-board, .loyalty-panel) { animation: none; }
-  .home.motion .home-featured .product { animation: none; }
-  .home .stage-vapor { display: none; }
-}
-/* Where the payment and loyalty panels stack, their lower panes time themselves as they scroll in. */
-@media (max-width: 900px) {
-  @supports (animation-timeline: view()) {
-    .home.motion :is(.pay-methods li, .loyalty-facts div) { animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 5%); }
-  }
-}
+/* 13. PHONES AND TABLETS: no effects at all. See "PLAIN PAGE" at the end of globals.css. */

@@ -139,24 +139,26 @@
 
 
 /* MOTION: tied to the scroll -------------------------------------------------------------------------------- */
-@supports (animation-timeline: view()) {
-  .loy .loy-head { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .loy .loy-head { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 
-  /* Each step's line draws from the left, its dot pops, then the step rises and its number rolls. */
-  .loy .loy-steps li { view-timeline: --loy-step; }
-  .loy .loy-steps li::before { animation: loy-draw linear both; animation-timeline: --loy-step; animation-range: entry calc(10% + var(--k) * 8%) entry calc(60% + var(--k) * 8%); }
-  .loy .loy-step-mark { animation: loy-pop linear both; animation-timeline: --loy-step; animation-range: entry calc(20% + var(--k) * 8%) entry calc(50% + var(--k) * 8%); }
-  .loy .loy-steps li > :not(.loy-step-mark) { animation: loy-up linear both; animation-timeline: --loy-step; animation-range: entry calc(25% + var(--k) * 8%) entry calc(85% + var(--k) * 8%); }
-  .loy .loy-steps .roll-strip { animation: loy-roll linear both; animation-timeline: --loy-step; animation-range: entry calc(30% + var(--p) * 6%) cover calc(45% + var(--p) * 4%); }
+    /* Each step's line draws from the left, its dot pops, then the step rises and its number rolls. */
+    .loy .loy-steps li { view-timeline: --loy-step; }
+    .loy .loy-steps li::before { animation: loy-draw linear both; animation-timeline: --loy-step; animation-range: entry calc(10% + var(--k) * 8%) entry calc(60% + var(--k) * 8%); }
+    .loy .loy-step-mark { animation: loy-pop linear both; animation-timeline: --loy-step; animation-range: entry calc(20% + var(--k) * 8%) entry calc(50% + var(--k) * 8%); }
+    .loy .loy-steps li > :not(.loy-step-mark) { animation: loy-up linear both; animation-timeline: --loy-step; animation-range: entry calc(25% + var(--k) * 8%) entry calc(85% + var(--k) * 8%); }
+    .loy .loy-steps .roll-strip { animation: loy-roll linear both; animation-timeline: --loy-step; animation-range: entry calc(30% + var(--p) * 6%) cover calc(45% + var(--p) * 4%); }
 
-  /* The lime panel opens out, the result box rises inside it. */
-  .loy .loy-calc { animation: loy-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .loy .loy-result { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; }
+    /* The lime panel opens out, the result box rises inside it. */
+    .loy .loy-calc { animation: loy-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .loy .loy-result { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; }
 
-  .loy .loy-rows li::before, .loy .loy-rows li:last-child::after { animation: loy-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
-  .loy .loy-rows li > * { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+    .loy .loy-rows li::before, .loy .loy-rows li:last-child::after { animation: loy-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    .loy .loy-rows li > * { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
 
-  .loy .loy-close { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .loy .loy-close { animation: loy-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
 }
 @keyframes loy-up { from { opacity: 0; translate: 0 40px; } }
 @keyframes loy-draw { from { scale: 0 1; } }
@@ -188,12 +190,6 @@
   .loy-steps li:last-child::before { display: none; }
   .loy-steps h3 { margin-top: 6px; }
 }
-@media (max-width: 860px) {
-  @supports (animation-timeline: view()) {
-    .loy .loy-steps li::before { animation-name: loy-draw-down; }
-  }
-}
-@keyframes loy-draw-down { from { scale: 1 0; } }
 @media (max-width: 600px) {
   .loy-part { padding-top: 64px; }
   .loy-head h2 { margin-top: 14px; font-size: 34px; }

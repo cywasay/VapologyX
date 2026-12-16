@@ -120,15 +120,17 @@
 .payment-card { animation: payment-rise 1000ms cubic-bezier(.2, .8, .2, 1) calc(700ms + var(--k) * 120ms) both; }
 .payment-front::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; z-index: 0; width: 36%; pointer-events: none; background: linear-gradient(100deg, #fff0 18%, #ffffff14 40%, #ffffff30 50%, #ffffff10 60%, #fff0 82%); rotate: 12deg; translate: -150% 0; animation: payment-sheen 1600ms cubic-bezier(.4, 0, .2, 1) calc(1300ms + var(--k) * 160ms) both; }
 
-@supports (animation-timeline: view()) {
-  .payment .payment-costs-top, .payment .payment-split .payment-head { animation: payment-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  /* The lime panel opens out, then each cost rises a little after the one before. */
-  .payment .payment-costs { animation: payment-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .payment .payment-costs dl > div { animation: payment-up linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--k) * 10%) entry calc(70% + var(--k) * 10%); }
-  /* Lines draw from the left, rows rise after them. */
-  .payment .payment-rows > li::before, .payment .payment-rows > li:last-child::after { animation: payment-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
-  .payment .payment-rows > li > * { animation: payment-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
-  .payment .payment-rows > li > p { animation-range: entry 30% entry 100%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .payment .payment-costs-top, .payment .payment-split .payment-head { animation: payment-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    /* The lime panel opens out, then each cost rises a little after the one before. */
+    .payment .payment-costs { animation: payment-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .payment .payment-costs dl > div { animation: payment-up linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--k) * 10%) entry calc(70% + var(--k) * 10%); }
+    /* Lines draw from the left, rows rise after them. */
+    .payment .payment-rows > li::before, .payment .payment-rows > li:last-child::after { animation: payment-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    .payment .payment-rows > li > * { animation: payment-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+    .payment .payment-rows > li > p { animation-range: entry 30% entry 100%; }
+  }
 }
 @keyframes payment-up { from { opacity: 0; translate: 0 40px; } }
 @keyframes payment-rise { from { opacity: 0; translate: 0 56px; } }

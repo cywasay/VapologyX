@@ -63,18 +63,20 @@
 
 
 /* MOTION: tied to the scroll -------------------------------------------------------------------------------- */
-@supports (animation-timeline: view()) {
-  .returns .ret-head { animation: ret-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  /* The lime panel opens out, then each step rises a moment after the one before. */
-  .returns .ret-steps { animation: ret-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .returns .ret-steps li { animation: ret-up linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--k) * 10%) entry calc(70% + var(--k) * 10%); }
-  .returns .ret-step-num { animation: ret-pop linear both; animation-timeline: view(); animation-range: entry calc(30% + var(--k) * 10%) entry calc(90% + var(--k) * 10%); }
-  /* Lines draw from the left, rows rise after them. */
-  .returns .ret-rows > li::before, .returns .ret-rows > li:last-child::after { animation: ret-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
-  .returns .ret-rows > li > * { animation: ret-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
-  .returns .ret-rows > li > p { animation-range: entry 30% entry 100%; }
-  .returns .ret-help { animation: ret-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .returns .ret-help-actions .button { animation: ret-in linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .returns .ret-head { animation: ret-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    /* The lime panel opens out, then each step rises a moment after the one before. */
+    .returns .ret-steps { animation: ret-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .returns .ret-steps li { animation: ret-up linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--k) * 10%) entry calc(70% + var(--k) * 10%); }
+    .returns .ret-step-num { animation: ret-pop linear both; animation-timeline: view(); animation-range: entry calc(30% + var(--k) * 10%) entry calc(90% + var(--k) * 10%); }
+    /* Lines draw from the left, rows rise after them. */
+    .returns .ret-rows > li::before, .returns .ret-rows > li:last-child::after { animation: ret-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    .returns .ret-rows > li > * { animation: ret-up linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+    .returns .ret-rows > li > p { animation-range: entry 30% entry 100%; }
+    .returns .ret-help { animation: ret-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .returns .ret-help-actions .button { animation: ret-in linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+  }
 }
 @keyframes ret-up { from { opacity: 0; translate: 0 40px; } }
 @keyframes ret-in { from { opacity: 0; translate: 32px 0; } }

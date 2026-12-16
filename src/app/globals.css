@@ -461,8 +461,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .fact-tiles li, .deal-empty { animation: fade-up 650ms cubic-bezier(.2, .8, .2, 1) 300ms both; }
 .fact-tiles li:nth-child(2) { animation-delay: 400ms; }
 .fact-tiles li:nth-child(3) { animation-delay: 500ms; }
-@supports (animation-timeline: view()) {
-  .brand-grid:not(.is-row) li { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .brand-grid:not(.is-row) li { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
 }
 @keyframes art-rise { from { opacity: 0; translate: 0 70px; rotate: 6deg; } }
 
@@ -603,13 +605,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .home.is-intro .stage { animation: stage-in 1100ms cubic-bezier(.2, .8, .2, 1) 650ms both; }
 
 /* Scroll-linked motion, where the browser supports it. Elsewhere everything simply shows. */
-@supports (animation-timeline: view()) {
-  .home-hero { animation: hero-tuck linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-  .home-reveal, .home-featured .product, .rail-panel { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  .home-featured .product:nth-child(4n + 2), .rail-panel:nth-child(2) { animation-range: entry 8% entry 78%; }
-  .home-featured .product:nth-child(4n + 3), .rail-panel:nth-child(3) { animation-range: entry 16% entry 86%; }
-  .home-featured .product:nth-child(4n + 4), .rail-panel:nth-child(4) { animation-range: entry 24% entry 94%; }
-  .home-sheet { animation: pill-open linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .home-hero { animation: hero-tuck linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .home-reveal, .home-featured .product, .rail-panel { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .home-featured .product:nth-child(4n + 2), .rail-panel:nth-child(2) { animation-range: entry 8% entry 78%; }
+    .home-featured .product:nth-child(4n + 3), .rail-panel:nth-child(3) { animation-range: entry 16% entry 86%; }
+    .home-featured .product:nth-child(4n + 4), .rail-panel:nth-child(4) { animation-range: entry 24% entry 94%; }
+    .home-sheet { animation: pill-open linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
+  }
 }
 
 
@@ -1750,4 +1754,82 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
   .account-order-actions .button { flex: 1; }
   .account-balances { gap: 8px; }
   .account-balance { padding: var(--space-inner); }
+}
+
+/* PLAIN PAGE: phones and tablets (anything that isn't a computer with a mouse) get no special effects at all, so
+   the page just shows, as it is. Scroll effects are already desktop-only (each sits in a desktop @media block); this
+   switches off the timed ones too, and shows at once anything that waits hidden for an entrance. Small feedback
+   (buttons, the cart drawer, loading shimmers) keeps its transitions. Keep in sync with EFFECTS_MEDIA. */
+@media not ((min-width: 901px) and (hover: hover) and (pointer: fine)) {
+  .store-frame :not(.loader, .loader *, .skeleton, .sk, .keep-motion, .keep-motion *),
+  .store-frame :not(.loader, .loader *, .skeleton, .sk, .keep-motion, .keep-motion *)::before,
+  .store-frame :not(.loader, .loader *, .skeleton, .sk, .keep-motion, .keep-motion *)::after { animation: none !important; }
+  .stage-vapor, .home-pin-ripple { display: none; }
+  .home .stage-frame { transform: none; transition: none; }
+  .finder-track:not(.is-seen) .product { translate: none; }
+  .finder-track:not(.is-seen) :is(.finder-device-inner, .finder-empty, .finder-more-tile) { opacity: 1; }
+  .home-visit-panel:not(.is-seen) :is(.home-visit-copy > *, .store-details > div, .home-map, .home-map-route, .home-pin) { opacity: 1; }
+  .home-visit-panel:not(.is-seen) :is(.home-map-streets path, .home-map-route) { stroke-dashoffset: 0; }
+}
+
+/* PHONE POLISH: tighter, swipeable layouts for narrow screens. */
+@media (max-width: 600px) {
+  /* Home product rows swipe sideways instead of stacking eight cards; "View all" opens the full shelf. */
+  .home-featured .product-grid {
+    grid-auto-columns: 46%;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    margin-inline: calc(var(--space-related) * -1);
+    padding: 2px var(--space-related) 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--space-related);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .home-featured .product-grid::-webkit-scrollbar { display: none; }
+  .home-featured .product-grid > * { scroll-snap-align: start; }
+
+  /* Why buy from us: icon beside the words, not stacked above them. */
+  .why-list { gap: 8px; }
+  .why-list li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 16px; }
+  .why-icon { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; border-radius: 13px; }
+  .why-icon svg { width: 22px; height: 22px; }
+  .why-list h3 { align-self: end; font-size: 18px; }
+  .why-list p { font-size: 14px; }
+
+  /* Coil finder: devices are a row of chips to swipe through, then the chosen device and its coils. */
+  .finder { gap: 14px; }
+  .finder .finder-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 12px -16px 0;
+    padding: 0 16px 2px;
+    overflow-x: auto;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .finder .finder-list::-webkit-scrollbar { display: none; }
+  .finder .finder-list button, .finder .finder-list button:last-child {
+    flex: none;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 15px;
+    white-space: nowrap;
+    color: var(--on-dark);
+    background: #ffffff14;
+    border: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px #ffffff1c;
+    scroll-snap-align: start;
+  }
+  .finder .finder-list .is-current { color: var(--ink); background: var(--accent); box-shadow: none; }
+  .finder .finder-list :is(i, em) { display: none; }
+  .finder-more { margin-top: 10px; }
+  .finder-track { gap: 8px; }
+  .finder-more-tile { gap: 6px; padding: 14px; }
+  .finder-more-tile strong { font-size: 18px; }
+  .finder-more-tile > span:not(.finder-device-tag) { font-size: 13px; }
 }
