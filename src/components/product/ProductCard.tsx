@@ -28,13 +28,13 @@ export function ProductCard({ item, meta, style }: { item: Product; meta?: strin
     <Link href={href} className={`product-image ${item.image_url ? "has-photo" : ""}`} aria-label={`View ${item.name}`} tabIndex={-1}>
       {soldOut ? <span className="badge is-sold">Sold out</span> : saleTag(item) ? <span className="badge is-sale">{saleTag(item)}</span> : item.badge && <span className="badge">{item.badge}</span>}
       <ProductArt item={item} phoneSizes="calc(38vw - 27px)" />
+      {few && <span className="stock-note is-on-art">Only {few} left</span>}
     </Link>
     <WishButton productId={item.id} name={item.name} />
     <span className="product-meta">{meta ?? (item.type || shelfOf(item.category).singular)}</span>
     <h3><Link href={href}>{item.name}</Link></h3>
     <p className="product-specs">{cardSummary(item)}</p>
     <p className="phone-only product-brief">{meta || item.specs.find(spec => spec.value)?.value || item.type || item.description || shelfOf(item.category).singular}</p>
-    {few && <p className="stock-note">Only {few} left</p>}
     {item.category === "device" && <Link className="text-link" href={`/coils?fits=${item.id}`} prefetch={false}>View compatible coils</Link>}
     <div className="product-buy">
       <strong>{hasVarieties && "From "}{money(Math.min(item.price, ...item.variants.map(variety => variety.price ?? item.price)))}{item.compare_price && !hasVarieties ? <s className="price-was"><span className="sr-only">, was </span>{money(item.compare_price)}</s> : null}</strong>

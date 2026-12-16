@@ -1834,3 +1834,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
   .finder-more-tile strong { font-size: 18px; }
   .finder-more-tile > span:not(.finder-device-tag) { font-size: 13px; }
 }
+
+/* COMPACT PRODUCT CARD: square art, stock tag on the art, tighter text and buy row. */
+.product { padding: 10px; }
+.product-image { aspect-ratio: 1; padding: 9% 20% 5%; margin-bottom: 12px; border-radius: 12px; }
+.product-image .badge { top: 8px; left: 8px; padding: 3px 10px; font-size: 11px; }
+.product .stock-note.is-on-art { position: absolute; bottom: 8px; left: 8px; z-index: 1; margin: 0; padding: 3px 10px; font-size: 11px; }
+.product-meta, .product h3, .product-specs, .product .text-link, .product-buy { margin-inline: 4px; }
+.product-meta { font-size: 11px; }
+.product h3 { margin-top: 2px; font-size: 17px; line-height: 1.25; }
+.product-specs { overflow: hidden; margin-top: 2px; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.product-specs:empty { display: none; }
+.product .text-link { margin-top: 6px; font-size: 13px; text-decoration-color: #14151840; }
+.product .text-link:hover { text-decoration-color: currentColor; }
+.product-buy { padding-top: 12px; padding-bottom: 2px; }
+.product-buy strong { font-size: 17px; }
+.product-buy .button-add { min-height: 36px; padding: 6px 14px; font-size: 13px; }
+@media (max-width: 600px) {
+  .product { padding: 8px; }
+  .product-image { margin-bottom: 8px; }
+  .product .stock-note.is-on-art { display: inline-block; bottom: 6px; left: 6px; padding: 2px 8px; font-size: 10px; }
+  .product-meta, .product h3, .product-brief, .product-buy { margin-inline: 2px; }
+  .product h3 { font-size: 15px; }
+  .product-buy .button { min-height: 40px; }
+}
