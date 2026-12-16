@@ -1,13 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { money } from "@/lib/products";
 import { AssetsCard } from "./AssetsCard";
 import { closingApi, type MonthInputs, type MonthReport } from "./closingApi";
+import { ClosingTabs } from "./ClosingTabs";
+import { rs, shopToday } from "./format";
 
-// Whole rupees, with a minus sign when below zero.
-const rs = (value: number) => `${value < 0 ? "−" : ""}${money(Math.abs(Math.round(value)))}`;
-const thisMonth = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi" }).format(new Date()).slice(0, 7);
+const thisMonth = () => shopToday().slice(0, 7);
 const shift = (month: string, by: number) => {
   const [year, number] = month.split("-").map(Number);
   const date = new Date(Date.UTC(year, number - 1 + by, 1));
@@ -92,7 +91,7 @@ export function ClosingView() {
 
   return <>
     <div className="admin-page-head">
-      <h1 className="admin-title is-small">Monthly closing</h1>
+      <div className="cl-heading"><h1 className="admin-title is-small">Monthly closing</h1><ClosingTabs current="monthly" /></div>
       <div className="admin-head-actions cl-month">
         <button className="button button-outline" onClick={() => setMonth(shift(month, -1))} aria-label="Previous month">‹</button>
         <strong>{monthName(month)}</strong>
@@ -107,7 +106,7 @@ export function ClosingView() {
           ? <><span>{report.closed ? "Close again with today's figures?" : "Close the month?"}</span><button className="button button-black" disabled={busy} onClick={() => act(() => closingApi.close(`${month}-01`, false), "Month closed.")}>Yes, close</button><button className="button button-outline" onClick={() => setConfirming(null)}>Cancel</button></>
           : confirming === "lock"
           ? <><span>Lock forever? It can never be changed again.</span><button className="button button-black" disabled={busy} onClick={() => act(() => closingApi.close(`${month}-01`, true), "Month locked.")}>Yes, lock it</button><button className="button button-outline" onClick={() => setConfirming(null)}>Cancel</button></>
-          : <><button className="button button-black" onClick={() => setConfirming("close")}>{report.closed ? "Close again" : "Close the month"}</button>{report.closed && <button className="button button-outline" onClick={() => setConfirming("lock")}>Lock month</button>}</>}
+          : <><button className="button button-black" onClick={() => setConfirming("close")}>{report.closed ? "Close again" : "Close the month"}</button>{report.closed && (month < thisMonth() ? <button className="button button-outline" onClick={() => setConfirming("lock")}>Lock month</button> : <span>You can lock it once the month is over.</span>)}</>}
       </div>}
     </div>}
     <p className="form-status" role="status">{status}</p>

@@ -398,6 +398,17 @@
 .cl-total { display: flex; justify-content: space-between; margin: 0; padding-top: 8px; font-weight: 800; border-top: 2px solid var(--ink); }
 .cl-form { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; align-items: end; }
 .cl-adjusted { padding: 0; }
+.cl-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.cl-tabs { display: flex; gap: 6px; }
+.cl-date { min-width: 0; height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: inherit; background: var(--surface); border: 0; border-radius: 999px; }
+.cl-ref { display: block; margin-top: 1px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.cl-warn { margin: 0; padding: 10px 14px; font-size: 13px; font-weight: 600; background: var(--accent); border-radius: 12px; }
+.cl-table .cl-current :is(th, td) { font-weight: 800; }
+.cl-table tbody .cl-link { padding: 6px 0; font-weight: inherit; white-space: nowrap; }
+.cl-day-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.cl-day-form :is(.is-wide, .cl-check) { grid-column: 1 / -1; }
+.cl-day-form .button { justify-self: start; }
+.cl-check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 @media (max-width: 1100px) { .cl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .cl-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 380px) { .cl-fieldset { grid-template-columns: minmax(0, 1fr); } }

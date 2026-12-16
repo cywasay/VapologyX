@@ -4,6 +4,8 @@ import type { Bottle, CashOut, CounterItem, Expense, ExpenseKind, Member, Member
 // Everything the counter screen needs when it opens.
 export type CounterState = {
   day: string;
+  // Days of the last week that were never closed.
+  unclosed?: string[];
   opening: number;
   closed: boolean;
   locked: boolean;
@@ -25,7 +27,9 @@ function friendly(message: string) {
   const [code, detail = ""] = message.split(": ");
   switch (code) {
     case "day_closed":
-    case "day_locked": return "Today is locked. Nothing can change.";
+    case "day_locked": return "This day is locked. Nothing can change.";
+    case "month_locked": return "This month is locked. Nothing can change.";
+    case "invalid_day": return "That day hasn't come yet.";
     case "close_first": return "Close the day first, then lock it.";
     case "out_of_stock": return `${detail || "That item"} doesn't have enough left in stock.`;
     case "unavailable": return "That item can't be sold from here.";
@@ -52,6 +56,7 @@ async function call<T>(fn: string, args?: Record<string, unknown>): Promise<Repl
   return error ? { ok: false, error: friendly(error.message) } : { ok: true, data: data as T };
 }
 
+// The drawer and expense actions take the day they belong to, so a till left open past midnight still saves to the right day.
 export const counterApi = {
   state: () => call<CounterState>("counter_state"),
   sell: (pay: Pay, received: number | null, lines: { productId: string; quantity: number }[], loyalty: { phone: string; name: string; points: number }) =>
@@ -59,18 +64,18 @@ export const counterApi = {
   lookup: (phone: string) => call<Member>("loyalty_lookup", { p_phone: phone }),
   search: (query: string) => call<MemberMatch[]>("loyalty_search", { p_query: query }),
   belowCost: (received: number, lines: { productId: string; quantity: number }[]) => call<boolean>("counter_below_cost", { draft: { received: String(received), lines } }),
-  lockDay: () => call<{ locked: boolean }>("counter_lock_day"),
+  lockDay: (day: string) => call<{ locked: boolean }>("counter_lock_day", { p_day: day }),
   voidSale: (id: string) => call<Sale>("counter_void", { p_sale: id, p_reason: "" }),
   openBottle: (productId: string) => call<Bottle>("counter_open_bottle", { p_product: productId }),
   addRefill: (bottleId: string, amount: number) => call<Bottle>("counter_add_refill", { p_bottle: bottleId, p_amount: amount }),
   undoRefill: (bottleId: string) => call<Bottle>("counter_undo_refill", { p_bottle: bottleId }),
   finishBottle: (bottleId: string) => call<Bottle>("counter_finish_bottle", { p_bottle: bottleId }),
-  setOpening: (amount: number) => call<number>("counter_set_opening", { p_amount: amount }),
-  addCashOut: (amount: number, note: string) => call<CashOut>("counter_add_cash_out", { p_amount: amount, p_note: note }),
+  setOpening: (amount: number, day: string) => call<number>("counter_set_opening", { p_amount: amount, p_day: day }),
+  addCashOut: (amount: number, note: string, day: string) => call<CashOut>("counter_add_cash_out", { p_amount: amount, p_note: note, p_day: day }),
   removeCashOut: (id: string) => call<null>("counter_remove_cash_out", { p_id: id }),
-  addExpense: (kind: ExpenseKind, amount: number, note: string, fromDrawer: boolean) => call<Expense>("counter_add_expense", { p_kind: kind, p_amount: amount, p_note: note, p_from_drawer: fromDrawer }),
+  addExpense: (kind: ExpenseKind, amount: number, note: string, fromDrawer: boolean, day: string) => call<Expense>("counter_add_expense", { p_kind: kind, p_amount: amount, p_note: note, p_from_drawer: fromDrawer, p_day: day }),
   removeExpense: (id: string) => call<null>("counter_remove_expense", { p_id: id }),
   restock: (productId: string, quantity: number, note: string, supplierId: string | null) => call<number>("counter_restock", { p_product: productId, p_quantity: quantity, p_note: note, p_supplier: supplierId }),
   writeOff: (productId: string, quantity: number, note: string) => call<number>("counter_write_off", { p_product: productId, p_quantity: quantity, p_note: note }),
-  closeDay: (counted: number) => call<Closing>("counter_close_day", { p_counted: counted }),
+  closeDay: (counted: number, day: string) => call<Closing>("counter_close_day", { p_counted: counted, p_day: day }),
 };

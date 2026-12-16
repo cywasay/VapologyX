@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader } from "@/components/loader/Loader";
 import type { Mode } from "../types";
+import { dayName } from "../../dashboard/closing/format";
 import { useCounter } from "../useCounter";
 import { ClosingPanel } from "./ClosingPanel";
 import { CounterTopBar } from "./CounterTopBar";
@@ -44,11 +45,12 @@ export function CounterApp() {
   return <>
     <CounterTopBar mode={mode} onMode={setMode} counter={counter} dark={dark} onDark={() => setDark(value => !value)} full={full} onFull={toggleFull} />
     {counter.problem && <p className="ct-alert" role="alert">{counter.problem}<button className="ct-link" onClick={counter.dismissProblem}>Dismiss</button></p>}
+    {counter.unclosed.length > 0 && <p className="ct-alert">{counter.unclosed.length === 1 ? `${dayName(counter.unclosed[0])} was never closed.` : `${counter.unclosed.length} days were never closed, the first is ${dayName(counter.unclosed[0])}.`}<a className="ct-link" href={`/admin/dashboard/closing/daily?day=${counter.unclosed[0]}`} target="_blank" rel="noreferrer">Close it now</a></p>}
     <main className="ct-main">
       {mode === "sell" && <SellPanel counter={counter} />}
       {mode === "refill" && <RefillPanel counter={counter} />}
       {mode === "sales" && <SalesPanel counter={counter} />}
-      {mode === "closing" && <ClosingPanel counter={counter} />}
+      {mode === "closing" && <ClosingPanel key={counter.day} counter={counter} />}
       {mode === "restock" && <RestockPanel onChanged={counter.refresh} />}
     </main>
     {counter.receipt && <ReceiptDialog key={counter.receipt.id} sale={counter.receipt} onClose={counter.closeReceipt} />}

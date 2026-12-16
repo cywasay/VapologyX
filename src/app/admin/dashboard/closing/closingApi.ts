@@ -30,6 +30,7 @@ export type Reply<T> = { ok: true; data: T } | { ok: false; error: string };
 
 function friendly(message: string) {
   if (message.includes("month_locked")) return "This month is locked. Nothing can change.";
+  if (message.includes("month_not_over")) return "You can lock a month once it is over. Closing it now is fine.";
   if (message.includes("close_first")) return "Close the month first, then lock it.";
   if (message.includes("invalid_percent")) return "Charity % must be a number from 0 to 100.";
   if (message.includes("invalid")) return "Please type whole rupees in every box.";

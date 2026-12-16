@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { counterApi, type Closing, type CounterState, type Reply } from "./counterApi";
 import { maxPointsFor, pointsFor } from "@/lib/loyalty";
+import { shopToday } from "../dashboard/closing/format";
 import type { Bottle, CashOut, CounterItem, Expense, ExpenseKind, Member, MemberMatch, Pay, Sale } from "./types";
 
 export const earnedFrom = (bottle: Bottle) => bottle.entries.reduce((sum, amount) => sum + amount, 0);
@@ -13,6 +14,8 @@ const swap = (bottles: Bottle[], next: Bottle) => bottles.map(bottle => bottle.i
 // The database holds the truth. Each action is saved first, and the screen changes only once the database has accepted it.
 export function useCounter() {
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [day, setDay] = useState("");
+  const [unclosed, setUnclosed] = useState<string[]>([]);
   const [items, setItems] = useState<CounterItem[]>([]);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [pay, setPay] = useState<Pay>("Cash");
@@ -45,6 +48,8 @@ export function useCounter() {
   const working = useRef(false);
 
   const apply = useCallback((state: CounterState) => {
+    setDay(state.day);
+    setUnclosed(state.unclosed ?? []);
     setItems(state.items);
     setSales(state.sales);
     setBottles(state.bottles);
@@ -81,6 +86,16 @@ export function useCounter() {
     });
     return () => { stale = true; };
   }, [apply]);
+
+  // A till left open past midnight moves to the new day by itself. Coming back to this tab also checks whether a missed day was closed.
+  useEffect(() => {
+    if (!day) return;
+    const check = () => { if (shopToday() > day && !working.current) refresh(); };
+    const back = () => { if (document.visibilityState === "visible" && (unclosed.length > 0 || shopToday() > day)) refresh(); };
+    const timer = setInterval(check, 30_000);
+    document.addEventListener("visibilitychange", back);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", back); };
+  }, [day, unclosed.length, refresh]);
 
   // Runs one saved action at a time, so a double tap can't ring up the same thing twice.
   async function run<T>(action: () => Promise<Reply<T>>, onDone: (data: T) => void, onError?: (message: string) => void) {
@@ -269,16 +284,16 @@ export function useCounter() {
 
   // The opening cash is typed freely, then saved once the field is left.
   // This doesn't take the "one action at a time" lock, so it never swallows the tap that made the field lose focus.
-  const saveOpening = () => { counterApi.setOpening(opening).then(reply => { if (!reply.ok) setProblem(reply.error); }); };
+  const saveOpening = () => { counterApi.setOpening(opening, day).then(reply => { if (!reply.ok) setProblem(reply.error); }); };
 
   async function addCashOut(amount: number, text: string) {
     if (!Number.isInteger(amount) || amount < 1) return;
-    await run(() => counterApi.addCashOut(amount, text), entry => setCashOuts(current => [...current, entry]));
+    await run(() => counterApi.addCashOut(amount, text, day), entry => setCashOuts(current => [...current, entry]));
   }
 
   async function addExpense(kind: ExpenseKind, amount: number, text: string, fromDrawer: boolean) {
     if (!Number.isInteger(amount) || amount < 1) return false;
-    return run(() => counterApi.addExpense(kind, amount, text, fromDrawer), entry => setExpenses(current => [...current, entry]));
+    return run(() => counterApi.addExpense(kind, amount, text, fromDrawer, day), entry => setExpenses(current => [...current, entry]));
   }
 
   const removeExpense = (id: string) => run(() => counterApi.removeExpense(id), () => setExpenses(current => current.filter(entry => entry.id !== id)));
@@ -287,17 +302,17 @@ export function useCounter() {
 
   // Saves the opening cash again first, so the closing sum always uses the figure on screen.
   const closeDay = (counted: number) => run(async () => {
-    const saved = await counterApi.setOpening(opening);
-    return saved.ok ? counterApi.closeDay(counted) : saved;
+    const saved = await counterApi.setOpening(opening, day);
+    return saved.ok ? counterApi.closeDay(counted, day) : saved;
   }, result => {
     setClosing(result);
     setClosed(true);
   });
 
-  const lockDay = () => run(() => counterApi.lockDay(), () => setLocked(true));
+  const lockDay = () => run(() => counterApi.lockDay(day), () => setLocked(true));
 
   return {
-    status, reload: load, refresh, problem, dismissProblem: () => setProblem(""), busy,
+    status, day, unclosed, reload: load, refresh, problem, dismissProblem: () => setProblem(""), busy,
     items, lines, total, pay, setPay, received, setReceived, adjustment, add, scan, setQuantity, completeSale, clearSale, note,
     phone, setPhone, matches, memberName, setMemberName, member, lookingUp, pointsText, setPoints, pointsMax, pointsUsed, pointsValid, payable, pointsToEarn,
     sales, salesToday, byPay, voidSale, receipt, closeReceipt: () => setReceipt(null), openReceipt: setReceipt,
